@@ -1,0 +1,3246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LogBuch</title>
+<meta name="theme-color" content="#edf1f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LogBuch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="LogBuch">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&amp;display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogIDxkZWZzPgogICAgPCEtLSBIaW50ZXJncnVuZCBkZXMgQ2FudmFzIC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmMmY2ZmIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTNlY2Y2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgoKICAgIDwhLS0gR2xhcy1HcnVuZGZsYWVjaGUgLS0+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdsYXNzIiBjeD0iMC4zNSIgY3k9IjAuMjgiIHI9IjAuOTUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC44NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC40MiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkZmU5ZjUiIHN0b3Atb3BhY2l0eT0iMC41NSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KCiAgICA8IS0tIFNwZWt1bGFyZXIgR2xhbnogb2JlbiBsaW5rcyAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3BlYyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC4xNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KCiAgICA8IS0tIFNjaGxhZ3NjaGF0dGVuIC0tPgogICAgPGZpbHRlciBpZD0ic29mdCIgeD0iLTQwJSIgeT0iLTQwJSIgd2lkdGg9IjE4MCUiIGhlaWdodD0iMTgwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxOCIgc3RkRGV2aWF0aW9uPSIyOCIgZmxvb2QtY29sb3I9IiMzZDVhODAiIGZsb29kLW9wYWNpdHk9IjAuMjgiLz4KICAgIDwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iYmx1ckJsb2IiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQ2Ii8+PC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJibHVyU20iPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjYiLz48L2ZpbHRlcj4KCiAgICA8IS0tIEthdGVnb3JpZWZhcmJlbiAtLT4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0dyZWVuIiBjeD0iMC4zNSIgY3k9IjAuMyIgcj0iMC45Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGFkZTgwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTZhMzRhIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnUmVkIiBjeD0iMC4zNSIgY3k9IjAuMyIgcj0iMC45Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjg3MTcxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGMyNjI2Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnWWVsbG93IiBjeD0iMC4zNSIgY3k9IjAuMyIgcj0iMC45Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmRlMDQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWFiMzA4Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnQmx1ZSIgY3g9IjAuMzUiIGN5PSIwLjMiIHI9IjAuOSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzYwYTVmYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYm9vayIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkYmU3ZjMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvb2tTcGluZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiOWNjZTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4ZmE5YzQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIEhpbnRlcmdydW5kIC0tPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHJ4PSIxMjAiIGZpbGw9InVybCgjYmcpIi8+CgogIDwhLS0gPT09PT0gS3JlaXMtTG9nbyA9PT09PSAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc29mdCkiPgogICAgPCEtLSBHbGFzLUtyZWlzIC0tPgogICAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNDUyIiByPSIzMzAiIGZpbGw9InVybCgjZ2xhc3MpIi8+CiAgICA8IS0tIEZhcmItQmxvYnMgaGludGVyIEdsYXMgKEdsYXNzbW9ycGhpc20pIC0tPgogICAgPGcgY2xpcC1wYXRoPSJjaXJjbGUoMzMwcHggYXQgNTEyIDQ1MikiPgogICAgICA8Y2lyY2xlIGN4PSIzODAiIGN5PSIzMzAiIHI9IjE1MCIgZmlsbD0iIzIyYzU1ZSIgb3BhY2l0eT0iMC41NSIgZmlsdGVyPSJ1cmwoI2JsdXJCbG9iKSIvPgogICAgICA8Y2lyY2xlIGN4PSI2NTAiIGN5PSIzMDAiIHI9IjE0MCIgZmlsbD0iI2VmNDQ0NCIgb3BhY2l0eT0iMC41MCIgZmlsdGVyPSJ1cmwoI2JsdXJCbG9iKSIvPgogICAgICA8Y2lyY2xlIGN4PSI2NjAiIGN5PSI2MDAiIHI9IjE1MCIgZmlsbD0iI2ZhY2MxNSIgb3BhY2l0eT0iMC41MCIgZmlsdGVyPSJ1cmwoI2JsdXJCbG9iKSIvPgogICAgICA8Y2lyY2xlIGN4PSIzNzAiIGN5PSI2MTAiIHI9IjE0NSIgZmlsbD0iIzNiODJmNiIgb3BhY2l0eT0iMC41MCIgZmlsdGVyPSJ1cmwoI2JsdXJCbG9iKSIvPgogICAgICA8IS0tIEZyb3N0ZWQgT3ZlcmxheSAtLT4KICAgICAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNDUyIiByPSIzMzAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMzAiLz4KICAgICAgPCEtLSBTcGVrdWxhcmVyIEdsYW56IC0tPgogICAgICA8ZWxsaXBzZSBjeD0iNDMwIiBjeT0iMzAwIiByeD0iMjMwIiByeT0iMTIwIiBmaWxsPSJ1cmwoI3NwZWMpIiBmaWx0ZXI9InVybCgjYmx1clNtKSIvPgogICAgPC9nPgogICAgPCEtLSBHbGFzLVJhbmQgLS0+CiAgICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI0NTIiIHI9IjMzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC44NSIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iNTEyIiBjeT0iNDUyIiByPSIzMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMzUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDwvZz4KCiAgPCEtLSA9PT09PSBTeW1ib2w6IE5vdGl6YnVjaCBtaXQgU3ByZWNoYmxhc2UgPT09PT0gLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEyIDQ1MikiPgogICAgPCEtLSBOb3RpemJ1Y2ggLS0+CiAgICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNikiPgogICAgICA8cmVjdCB4PSItMTUwIiB5PSItMTA1IiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjIzMCIgcng9IjI2IiBmaWxsPSJ1cmwoI2Jvb2spIiBzdHJva2U9IiM5ZGI0Y2MiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8cmVjdCB4PSItMTUwIiB5PSItMTA1IiB3aWR0aD0iMzQiIGhlaWdodD0iMjMwIiByeD0iMTYiIGZpbGw9InVybCgjYm9va1NwaW5lKSIvPgogICAgICA8ZyBzdHJva2U9IiNjM2QzZTQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgICA8bGluZSB4MT0iLTkyIiB5MT0iLTUyIiB4Mj0iNzYiIHkyPSItNTIiLz4KICAgICAgICA8bGluZSB4MT0iLTkyIiB5MT0iLTE0IiB4Mj0iNzYiIHkyPSItMTQiLz4KICAgICAgICA8bGluZSB4MT0iLTkyIiB5MT0iMjQiIHgyPSI0OCIgeTI9IjI0Ii8+CiAgICAgICAgPGxpbmUgeDE9Ii05MiIgeTE9IjYyIiB4Mj0iNzYiIHkyPSI2MiIvPgogICAgICA8L2c+CiAgICA8L2c+CiAgICA8IS0tIFNwcmVjaGJsYXNlIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODggLTkyKSI+CiAgICAgIDxwYXRoIGQ9Ik0gLTc4IC01MiBoMTU2IGEyNCAyNCAwIDAgMSAyNCAyNCB2NTIgYTI0IDI0IDAgMCAxIC0yNCAyNCBoLTk2IGwtMzggMzQgdi0zNCBoLTIyIGEyNCAyNCAwIDAgMSAtMjQgLTI0IHYtNTIgYTI0IDI0IDAgMCAxIDI0IC0yNCB6IgogICAgICAgICAgICBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuOTIiIHN0cm9rZT0iIzhmYTljNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICAgIDwhLS0gNCBLYXRlZ29yaWVucHVua3RlIC0tPgogICAgICA8Y2lyY2xlIGN4PSItNDIiIGN5PSIwIiByPSIxNyIgZmlsbD0idXJsKCNnR3JlZW4pIi8+CiAgICAgIDxjaXJjbGUgY3g9Ii0yIiAgY3k9IjAiIHI9IjE3IiBmaWxsPSJ1cmwoI2dSZWQpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjM4IiAgY3k9IjAiIHI9IjE3IiBmaWxsPSJ1cmwoI2dZZWxsb3cpIi8+CiAgICAgIDxjaXJjbGUgY3g9Ijc4IiAgY3k9IjAiIHI9IjE3IiBmaWxsPSJ1cmwoI2dCbHVlKSIvPgogICAgPC9nPgogIDwvZz4KCiAgPCEtLSA9PT09PSBTY2hyaWZ0enVnID09PT09IC0tPgogIDx0ZXh0IHg9IjYyNS40IiB5PSI5MDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiCiAgICAgICAgZm9udC1mYW1pbHk9Ill1IEdvdGhpYywgU2Vnb2UgVUksIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMTA2IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMiI+CiAgICA8dHNwYW4gZmlsbD0iIzE2YTM0YSI+TDwvdHNwYW4+PHRzcGFuIGZpbGw9IiMyZjRhNjgiPm9nPC90c3Bhbj48dHNwYW4gZmlsbD0iI2VhYjMwOCI+QjwvdHNwYW4+PHRzcGFuIGZpbGw9IiMyZjRhNjgiPnVjaDwvdHNwYW4+PHRzcGFuIGR4PSI1NSI+IDwvdHNwYW4+PHRzcGFuIGZpbGw9IiMxMTE4MjciIGZvbnQtc2l6ZT0iNTMiPkhBUkJJPC90c3Bhbj4KICA8L3RleHQ+CiAgPHRleHQgeD0iNTEyIiB5PSI5ODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiCiAgICAgICAgZm9udC1mYW1pbHk9Ill1IEdvdGhpYywgU2Vnb2UgVUksIERlamFWdSBTYW5zLCBzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI1MDAiIGxldHRlci1zcGFjaW5nPSI2Ij4KICAgIDx0c3BhbiBmaWxsPSIjZGMyNjI2Ij5WT1JGQUxMTUVMREVSPC90c3Bhbj48dHNwYW4gZmlsbD0iIzZkODRhMCI+IFVORCA8L3RzcGFuPjx0c3BhbiBmaWxsPSIjMjU2M2ViIj5ET0tVTUVOVEFUSU9OPC90c3Bhbj4KICA8L3RleHQ+Cjwvc3ZnPg==">
+<style>
+/* ============ Grundgestaltung ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  background: #f4f7fb;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+h1 { font-size: 28px; }
+h2 { font-size: 18px; }
+
+/* Fixiertes Logo rechts oben (ca. 28 mm x 28 mm) */
+#logoFixed {
+  position: fixed; top: 10px; right: 12px; z-index: 100;
+  width: 32mm; height: 32mm; pointer-events: none; /* +15 % gegenüber 28 mm */
+}
+#logoFixed svg { width: 100%; height: 100%; }
+
+/* ============ Bereichsaufteilung 45 % / 55 % ============ */
+#topArea {
+  position: relative;
+  height: 45vh; height: 45dvh; min-height: 340px; /* dvh: passt sich der iOS-Symbolleiste an */
+  overflow-y: auto;
+  padding: 12px 16px 16px 16px;
+  border-bottom: 2px solid #c8d4e0;
+  background: #f4f7fb;
+}
+#bottomArea {
+  height: 55vh; height: 55dvh; min-height: 260px;
+  overflow-y: auto;
+  padding: 12px 16px;
+  background: #eef3f8;
+}
+#watermark {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(46vh, 420px); height: min(46vh, 420px);
+  opacity: 0.12; filter: blur(1.5px);
+  pointer-events: none; z-index: 0;
+}
+#topContent { position: relative; z-index: 1; }
+/* Fusszeile rechts buendig unter der Ueberschrift (Ende = Ende der Ueberschrift, unter dem „(g)“) */
+#fusszeile { font-size: 8pt; font-style: italic; color: #9aa4b0; text-align: right; margin: -2px 0 4px 0; white-space: nowrap; }
+
+/* ============ Schriftgroessen (Abschnitt 1.1, Stand 17.10.2026) ============ */
+input, select, textarea, button, .dd-btn { font-size: 16px; font-family: inherit; }
+label, .feldlabel { font-size: 14px; font-family: inherit; }
+.hinweis, #ergebnisListe, .dd-auswahl-anzeige { font-size: 15px; }
+
+/* ============ Zeilen / Kaskade ============ */
+.zeile { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 18px; margin: 8px 0; }
+.feld { display: inline-flex; flex-direction: column; gap: 3px; }
+.feldgruppe { display: inline-flex; align-items: flex-end; gap: 6px; }
+
+/* ============ Eingabefelder ============ */
+input[type="text"], input[type="password"], input[type="date"], textarea {
+  padding: 5px 8px; border: 1.5px solid #7a8aa0; border-radius: 5px;
+  background: #fff; color: #222;
+  field-sizing: content; min-width: 5ch;
+  line-height: 1.4; min-height: 2.2em; /* Text immer vollständig sichtbar */
+}
+select { line-height: 1.4; min-height: 2.2em; }
+input#kuerzelInp { min-width: 4ch; letter-spacing: 0.15em; }
+textarea {
+  min-width: min(60ch, 90vw); max-width: min(70ch, 95vw);
+  min-height: 5em; field-sizing: content; resize: none; display: block;
+}
+input:disabled, input.ausgegraut { background: #e4e8ee; color: #333a45; }
+input[type="date"] { min-width: 11ch; }
+
+button {
+  padding: 6px 22px; border: none; border-radius: 6px;
+  cursor: pointer; color: #fff;
+}
+button.gruen { background: #1e9e4b; }
+button.rot { background: #d32f2f; }
+button.hellgrau { background: #b9c2cd; color: #222; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ============ Blinken ============ */
+@keyframes blinkFeld {
+  0%, 100% { border-color: #cf8f8f; box-shadow: none; }
+  50% { border-color: #df625e; box-shadow: 0 0 5px rgba(224,51,46,0.28); }
+}
+.blinkt { animation: blinkFeld 1.4s ease-in-out infinite; }
+
+/* ============ Hinweis- und Statusmeldungen (Anhang Nr. 15) ============ */
+#meldung {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  z-index: 200; padding: 8px 18px; border-radius: 6px;
+  background: #fff; display: none; max-width: 90vw; text-align: center;
+}
+#meldung.aktiv { display: block; color: #d32f2f; border: 1.5px solid #d32f2f; font-size: 15px; }
+#meldung.blinkend { animation: blinkFeld 1s ease-in-out infinite; }
+#meldung.fehler { color: #d32f2f; border-color: #d32f2f; }
+
+/* ============ Eigene Dropdown-Komponente ============ */
+.dd { position: relative; display: inline-block; }
+.dd-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 10px; border: 1.5px solid #7a8aa0; border-radius: 5px;
+  background: #fff; color: #222; cursor: pointer; min-width: 9ch; text-align: left;
+  max-width: 60vw; overflow-wrap: anywhere;
+  line-height: 1.4; min-height: 2.2em;
+}
+.dd-btn::after { content: "▼"; font-size: 12px; margin-left: auto; color: #55606e; }
+.dd.auf .dd-btn { border-radius: 5px 5px 0 0; }
+.dd-liste {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 150;
+  min-width: 100%; max-width: min(92vw, 60ch);
+  background: #fff; border: 1.5px solid #7a8aa0; border-top: none;
+  border-radius: 0 0 5px 5px;
+  max-height: 45vh; overflow-y: auto; box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.dd.auf .dd-liste { display: block; }
+.dd-opt {
+  padding: 6px 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  font-size: 16px; border-left: 3px solid transparent;
+}
+.dd-opt:hover { background: #eef3f8; }
+.dd-opt.ausgewaehlt::before { content: "✓"; font-weight: bold; }
+.dd-opt.ausgewaehlt { padding-left: 2px; }
+.dd-opt[data-farbe="gruen"] { border-left-color: #16a34a; background-color: #f0fdf4; }
+.dd-opt[data-farbe="rot"] { border-left-color: #dc2626; background-color: #fef2f2; }
+.dd-opt[data-farbe="gelb"] { border-left-color: #eab308; background-color: #fefce8; }
+.dd-opt[data-farbe="blau"] { border-left-color: #2563eb; background-color: #eff6ff; }
+.dd-opt[data-farbe="orange"] { border-left-color: #ea8a1c; background-color: #fff7ed; }
+.dd-opt[data-farbe="violett"] { border-left-color: #7c3aed; background-color: #f5f3ff; }
+.dd-opt[data-farbe="petrol"] { border-left-color: #0f766e; background-color: #f0fdfa; }
+.dd-opt.gesperrt { color: #9aa4b0; background: #f2f4f7; font-style: italic; }
+.dd-opt.inaktiv { color: #9aa4b0; background: #f2f4f7; font-style: italic; cursor: not-allowed; }
+.dd-opt.freigeschaltet { color: #dc2626; font-weight: bold; }
+.dd-ck { width: 17px; height: 17px; flex: none; }
+
+/* Umrandung des geschlossenen Dropdown-Felds (per JS gesetzt) */
+.dd-btn.rand-gruen { border: 3px solid #16a34a; }
+.dd-btn.rand-rot { border: 3px solid #dc2626; }
+.dd-btn.rand-gelb { border: 3px solid #eab308; }
+.dd-btn.rand-blau { border: 3px solid #2563eb; }
+.dd-btn.rand-orange { border: 3px solid #ea8a1c; }
+.dd-btn.rand-violett { border: 3px solid #7c3aed; }
+.dd-btn.rand-petrol { border: 3px solid #0f766e; }
+.dd-btn.rot-text { color: #dc2626; font-weight: bold; }
+
+/* ============ Infofeld / Anhang ============ */
+#infoBlock { display: none; margin-top: 16px; justify-content: center; gap: 24px; flex-wrap: wrap; }
+#infoBlock.sichtbar { display: flex; }
+#anhangBox { display: flex; flex-direction: column; gap: 6px; max-width: 340px; }
+#anhangBox input[type="file"] { color: transparent; } /* native Beschriftung verbergen */
+#anhangBox input[type="file"]::file-selector-button { color: #222; }
+#anhangStatus { font-size: 15px; }
+#anhangStatus.grau { color: #8a94a0; }
+#anhangStatus.gruen { color: #1e9e4b; font-weight: bold; }
+#anhangStatus.rot { color: #d32f2f; font-weight: bold; }
+#infofeldHinweis { color: #55606e; font-size: 14px; margin-left: 6px; }
+#anhangListe { list-style: none; font-size: 15px; }
+#anhangListe li { display: flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #c8d4e0; border-radius: 4px; padding: 3px 8px; margin-top: 4px; }
+#anhangListe button { padding: 1px 8px; font-size: 14px; background: #b9c2cd; color: #222; }
+#btnZeile { display: none; justify-content: center; gap: 20px; margin-top: 16px; }
+#btnZeile.sichtbar { display: flex; }
+
+/* ============ Lernentwicklungsplanung: drei Felder ============ */
+#dreiFelder { display: flex; flex-direction: column; gap: 10px; }
+#dreiFelder .feld textarea { min-width: min(60ch, 90vw); }
+
+/* Dezentes rotes Blinken, solange ein Pflichtfeld leer bzw. zu kurz ist */
+@keyframes blinkPflicht {
+  0%, 100% { border-color: #cf8f8f; box-shadow: none; }
+  50% { border-color: #e0332e; box-shadow: 0 0 5px rgba(224,51,46,0.30); }
+}
+.feld-blink { animation: blinkPflicht 1.2s ease-in-out infinite; }
+/* Grüner Rahmen, sobald genug eingetragen ist – Blinken stoppt */
+.feld-ok { border-color: #16a34a !important; box-shadow: 0 0 4px rgba(22,163,74,0.35); animation: none !important; }
+.dd-btn.feld-ok { border: 1px solid #16a34a !important; }
+
+/* --- Lernentwicklungsplanung: kursiv/ausgegraut + Ergänzungs-Editor --- */
+.lep-block { margin-top: 4px; }
+.lep-feld { cursor: pointer; padding: 3px 0; border-radius: 4px; }
+@keyframes lepToggleBlink {
+  0%, 100% { border-color: rgba(224,51,46,0.25); box-shadow: none; }
+  50% { border-color: #e0332e; box-shadow: 0 0 5px rgba(224,51,46,0.30); }
+}
+.lep-toggle {
+  color: #7cc7f7;              /* hellblau */
+  font-size: 14px; font-style: normal; user-select: none;
+  margin-left: 8px; padding: 0 6px; border-radius: 5px;
+  border: 1.5px solid rgba(224,51,46,0.25);
+  animation: lepToggleBlink 1.6s ease-in-out infinite; /* dezentes rot umrahmtes Blinken */
+}
+.lep-feld:hover { background: #f4f7fb; }
+.lep-label { font-weight: bold; color: #333; }
+.lep-kopfzeile { font-weight: 400; font-style: italic; color: #333a45; font-size: 1.15em; text-decoration: none; }
+.lep-name { font-weight: 700; }
+.lep-inhalt { font-style: italic; color: #8a94a0; white-space: pre-wrap; }
+.nachricht-block { margin-top: 8px; }
+.nachricht-block .lep-inhalt { display: block; font-style: normal; color: #333a45; }
+.nachricht-block .lep-zeile { font-style: italic; color: #6b7280; }
+.nachricht-block .lep-label { font-style: normal; }
+.nachricht-notizzeile { margin-top: 8px; }
+.lep-kuerzel-datum { color: #000; font-style: normal; font-weight: 700; }
+.lep-zeile { display: inline-block; width: 100%; padding-left: 1.7em; text-indent: -1.7em; } /* hängender Einzug für "-"-Zeilen */
+.lep-editor { margin-top: 4px; }
+.lep-ta { width: 100%; min-height: 6em; font-size: 15px; font-family: inherit; padding: 6px 8px;
+  border: 1.5px solid #7a8aa0; border-radius: 5px; background: #fff; color: #222; }
+.lep-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+@keyframes lepHinweisBlink {
+  0%, 100% { background: #1e9e4b; border-color: rgba(224,51,46,0.35); box-shadow: none; }
+  50% { background: #27b458; border-color: #e0332e; box-shadow: 0 0 6px rgba(224,51,46,0.30); }
+}
+.lep-hinweis {
+  flex: 0 1 63.25%; width: 63.25%; min-width: 0; /* 80 % breiter als zuvor */
+  padding: 5px 14px; border: 2px solid rgba(224,51,46,0.35); border-radius: 8px;
+  background: #1e9e4b; color: #fff; font-style: normal; font-weight: 600; font-size: 14px; cursor: pointer;
+  animation: lepHinweisBlink 1.4s ease-in-out infinite;
+}
+.lep-hinweis.bereit {
+  background: #15803d; color: #fff; font-weight: 700; font-style: normal;
+  border: 2px solid rgba(224,51,46,0.30); animation: lepBtnBlinkGruen 1.4s ease-in-out infinite;
+}
+@keyframes lepBtnBlinkGruen {
+  0%, 100% { border-color: rgba(224,51,46,0.30); box-shadow: none; }
+  50% { border-color: #e0332e; box-shadow: 0 0 6px rgba(224,51,46,0.35); }
+}
+.lep-verwerfen { background: #d32f2f; color: #fff; padding: 5px 14px; font-size: 13px; border-radius: 6px; }
+@keyframes lepKuerzelBlink {
+  0%, 100% { border-color: rgba(224,51,46,0.30); box-shadow: none; }
+  50% { border-color: #e0332e; box-shadow: 0 0 5px rgba(224,51,46,0.30); }
+}
+.lep-controls .lep-kuerzel {
+  flex: 0 1 15.88%; width: 15.88%; min-width: 0; /* 25 % der bisherigen Breite */
+  padding: 5px 8px; border: 1.5px solid #7a8aa0; border-radius: 5px; font-size: 14px;
+}
+
+/* ============ Suchbereich ============ */
+#suchKriteriumZeile { display: none; }
+#suchKriteriumZeile.sichtbar { display: flex; }
+#suchBtnZeile { display: none; justify-content: center; gap: 20px; margin-top: 12px; }
+#suchBtnZeile.sichtbar { display: flex; }
+
+/* ============ Ergebnisbereich ============ */
+#ergebnisWrap { display: flex; gap: 16px; align-items: flex-start; }
+#ergebnisListe { flex: 1; }
+.eintrag {
+  background: #fff; border: 3px solid #999; border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 12px; line-height: 1.5;
+}
+.eintrag.k-gruen { border-color: #16a34a; }
+.eintrag.k-rot { border-color: #dc2626; }
+.eintrag.k-gelb { border-color: #eab308; }
+.eintrag.k-blau { border-color: #2563eb; }
+.eintrag .zeile-art { font-weight: bold; }
+.eintrag.k-gruen .zeile-art { color: #15803d; }
+.eintrag.k-rot .zeile-art { color: #dc2626; }
+.eintrag.k-gelb .zeile-art { color: #a16207; }
+.eintrag.k-blau .zeile-art { color: #2563eb; }
+.eintrag.k-violett { border-color: #7c3aed; }
+.eintrag.k-violett .zeile-art { color: #7c3aed; }
+.eintrag a { color: #1a5fb4; }
+
+/* Feld Schueler-ID */
+#schuelerIdFeld {
+  display: none; flex: none;
+  width: min(25vw, 570px); min-width: 420px;
+  background: #fff; border: 1px solid #e0e0e0; border-left: 6px solid #ea8a1c;
+  border-radius: 6px; padding: 12px 14px; font-size: 15px; line-height: 1.6;
+}
+#schuelerIdFeld.sichtbar { display: block; }
+#schuelerIdFeld h3 { font-size: 18px; margin-bottom: 8px; }
+#schuelerIdFeld .idLabel { font-weight: bold; color: #111; }
+#schuelerIdFeld .idInfo { color: #444; }
+@media (max-width: 900px) {
+  #ergebnisWrap { flex-direction: column; }
+  #schuelerIdFeld { width: 100%; min-width: 0; }
+}
+
+/* Kategorien in einer Zeile: rote iOS-Badge ueber dem Namen, Pfeil blinkt dezent */
+.kat-zeile { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 10px 0 8px 0; } /* Kategorien untereinander, eine Zeile Abstand */
+.kat-gruppe { display: flex; flex-direction: column; min-width: 0; }
+.kat-kopf2 { display: flex; flex-direction: column; cursor: pointer; user-select: none; }
+.kat-sym-wrap { position: relative; display: inline-flex; margin-left: 2px; }
+.kat-sym { font-size: 20px; line-height: 1.2; } /* Symbol passend vergrößert */
+.kat-badge {
+  position: absolute; top: -11px; right: calc(-16px - 1ch); /* 1 Zeichen nach links gerueckt, keine Ueberlappung mit dem Symbol */
+  background: #dc2626; color: #fff; border-radius: 999px;
+  min-width: 24px; height: 24px; padding: 0 8px; /* -10 % gegenüber 27 px */
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  pointer-events: none;
+}
+@keyframes badgeBlinkSanft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.kat-badge.blinkt-sanft { animation: badgeBlinkSanft 1.4s ease-in-out infinite; } /* blinkt nur, solange zugeklappt */
+.kat-namezeile { display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid #c8d4e0; padding-bottom: 3px; }
+.kat-name { font-size: 17px; font-weight: bold; } /* +15 % gegenüber 15 px */
+.kat-gruppe.k-gruen .kat-name { color: #15803d; }
+.kat-gruppe.k-rot .kat-name { color: #dc2626; }
+.kat-gruppe.k-gelb .kat-name { color: #a16207; }
+.kat-gruppe.k-violett .kat-name { color: #7c3aed; }
+.kat-pfeil {
+  margin-left: auto; color: #7cc7f7; font-size: 13px; font-style: normal;
+  border: 1.5px solid rgba(224,51,46,0.25); border-radius: 5px; padding: 0 6px;
+  animation: lepToggleBlink 1.6s ease-in-out infinite; /* dezent rot umrahmtes Blinken */
+}
+.kat-body.zugeklappt { display: none; }
+
+/* Gesuchter Schuelername im Protokolltext: blinkt und wirkt 10 % größer */
+@keyframes trefferBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.treffer-markierung {
+  font-size: 1.1em; /* +10 % gegenüber dem übrigen Text */
+  font-weight: bold;
+  color: #b91c1c;
+  animation: trefferBlink 1.2s ease-in-out infinite;
+}
+
+.kat-kopf { font-size: 15px; font-weight: bold; margin: 12px 0 8px 0; padding-bottom: 3px; border-bottom: 1.5px solid #c8d4e0; }
+.kat-kopf.k-gruen { color: #15803d; }
+.kat-kopf.k-rot { color: #dc2626; }
+.kat-kopf.k-gelb { color: #a16207; }
+.kat-kopf.k-blau { color: #2563eb; }
+.kat-kopf.k-violett { color: #7c3aed; font-size: 18px; } /* +20 % gegenüber 15 px */
+
+#letzteEintraege { margin-top: 8px; }
+#letzteEintraege .eintrag { border-width: 1.5px; }
+
+/* ============ Bericht drucken (PDF) ============ */
+#druckBereich { display: none; }
+#berichtBtnZeile { margin-bottom: 10px; }
+@keyframes glasBlink {
+  0%, 100% { background: rgba(147, 197, 253, 0.38); box-shadow: 0 2px 10px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+  50% { background: rgba(147, 197, 253, 0.68); box-shadow: 0 2px 14px rgba(59, 130, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.85); }
+}
+#berichtBtnZeile button {
+  font-size: 15px; color: #1e3a5f; cursor: pointer;
+  background: rgba(147, 197, 253, 0.42);              /* hellblau, halbtransparent */
+  border: 1px solid rgba(147, 197, 253, 0.65);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);                          /* Glaseffekt */
+  -webkit-backdrop-filter: blur(8px);
+  animation: glasBlink 4s ease-in-out infinite;        /* dezentes langsames Blinken */
+}
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; }
+  #topArea, #bottomArea, #logoFixed, #meldung, #berichtBtnZeile { display: none !important; }
+  #druckBereich { display: block; position: relative; font-size: 10.5pt; color: #111; }
+  #druckKopfZeile { display: flex; justify-content: space-between; align-items: flex-start; }
+  #druckLinks { flex: 1; padding-right: 6mm; }
+  #druckLogo { width: 50mm; height: 50mm; flex: none; }
+  #druckLogo svg { width: 100%; height: 100%; }
+  #druckCopyright { font-size: 8pt; color: #9aa4b0; }
+  #druckKopf { margin-top: 2mm; }
+  #druckKopf { margin-bottom: 7mm; }
+  #druckKopf h1 { font-size: 20pt; margin-bottom: 2mm; color: #2f4a68; }
+  #druckMeta { font-size: 10pt; color: #444; line-height: 1.55; }
+  #druckSchueler { margin: 5mm 0 6mm 0; }
+  #druckSchueler h2 { font-size: 13pt; margin-bottom: 2mm; }
+  .druck-kat { font-size: 13pt; font-weight: bold; margin: 5mm 0 3mm 0; padding-bottom: 1mm; border-bottom: 0.5mm solid #c8d4e0; page-break-after: avoid; }
+  .druck-kat.k-gruen { color: #15803d; }
+  .druck-kat.k-rot { color: #dc2626; }
+  .druck-kat.k-gelb { color: #a16207; }
+  .druck-kat.k-blau { color: #2563eb; }
+  .druck-kat.k-violett { color: #7c3aed; }
+  .druck-eintrag { border: 1px solid #c0c8d2; border-left: 1.5mm solid #999; border-radius: 2mm; padding: 3mm 4mm; margin-bottom: 4mm; page-break-inside: avoid; line-height: 1.45; }
+  .druck-eintrag .d-art { font-weight: bold; }
+  .druck-eintrag.k-gruen { border-left-color: #16a34a; } .druck-eintrag.k-gruen .d-art { color: #15803d; }
+  .druck-eintrag.k-rot { border-left-color: #dc2626; } .druck-eintrag.k-rot .d-art { color: #dc2626; }
+  .druck-eintrag.k-gelb { border-left-color: #eab308; } .druck-eintrag.k-gelb .d-art { color: #a16207; }
+  .druck-eintrag.k-blau { border-left-color: #2563eb; } .druck-eintrag.k-blau .d-art { color: #2563eb; }
+  .druck-eintrag.k-violett { border-left-color: #7c3aed; } .druck-eintrag.k-violett .d-art { color: #7c3aed; }
+  @page { size: A4; margin: 15mm; }
+}
+/* ============ iPhone / iPad (Responsive) ============ */
+html { height: -webkit-fill-available; }
+body { min-height: 100vh; min-height: 100dvh; }
+@media (max-width: 820px) {
+  #topArea, #bottomArea { padding: 8px 10px; }
+  h1 { font-size: 20px; line-height: 1.25; }
+  #watermark { width: 62vw; height: 62vw; opacity: 0.08; }
+  .zeile { gap: 6px 12px; }
+  input[type="text"], input[type="password"], input[type="date"], textarea, .dd-btn, select { font-size: 16px; }
+  textarea { min-width: min(60ch, 92vw); max-width: 95vw; }
+  #dreiFelder .feld textarea { min-width: min(60ch, 92vw); }
+  #infoBlock { gap: 12px; margin-top: 10px; }
+  #anhangBox { max-width: 95vw; }
+  .kat-zeile { gap: 10px; }
+  .eintrag { padding: 8px 10px; }
+  #meldung { font-size: 13px; max-width: 94vw; }
+  .dd-liste { max-height: 55vh; max-height: 55dvh; }
+  .lep-controls { flex-wrap: wrap; }
+  #fusszeile { font-size: 7.5pt; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 17px; }
+  .kat-name { font-size: 16px; }
+}
+
+.versteckt { display: none !important; }
+#passwortFeld input { min-width: 8ch; }
+
+/* ============ Modernes App-Layout ============ */
+:root {
+  --navy-950: oklch(0.20 0.032 232);
+  --navy-900: oklch(0.24 0.035 230);
+  --navy-800: oklch(0.30 0.04 230);
+  --orange-500: oklch(0.66 0.21 32);
+  --ink-900: oklch(0.22 0.005 90);
+  --ink-650: oklch(0.43 0.014 230);
+  --ink-500: oklch(0.50 0.014 230);
+  --paper-100: oklch(0.93 0.008 60);
+  --paper-50: oklch(0.975 0.004 60);
+  --line-200: oklch(0.855 0.012 60);
+  --line-300: oklch(0.75 0.018 230);
+  --surface-page: var(--paper-100);
+  --surface-panel: var(--paper-50);
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--ink-650);
+  --accent-primary: var(--orange-500);
+  --control-border: var(--line-300);
+  --shadow-panel: 0 12px 34px oklch(0.24 0.035 230 / 0.055);
+}
+html { height: auto; scroll-behavior: smooth; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: block; overflow-x: hidden; overflow-y: auto;
+  background: var(--surface-page); color: var(--text-primary);
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.55;
+}
+button, input, select, textarea, .dd-btn { font-family: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+.dd-btn:focus-visible, [role="button"]:focus-visible, [role="option"]:focus-visible {
+  outline: 3px solid oklch(0.66 0.21 32 / 0.34); outline-offset: 2px;
+}
+#appShell { min-height: 100vh; min-height: 100dvh; }
+#sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 40;
+  width: 232px; padding: 28px 16px 20px;
+  display: flex; flex-direction: column;
+  background: var(--navy-900); color: var(--paper-100);
+}
+.brand-row { display: flex; align-items: flex-start; justify-content: space-between; }
+.brand { padding: 0 12px 34px; }
+.brand-name { font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -0.035em; }
+.brand-subtitle { max-width: 155px; margin-top: 8px; color: oklch(0.93 0.008 60 / 0.66); font-size: 13px; line-height: 1.45; }
+.nav-section-label, .section-label, .page-kicker {
+  font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.09em; text-transform: uppercase;
+}
+.nav-section-label { padding: 0 12px 10px; color: oklch(0.93 0.008 60 / 0.50); }
+.nav-list { display: grid; gap: 6px; }
+.nav-item {
+  position: relative; width: 100%; min-height: 66px; padding: 11px 10px;
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) 7px; align-items: center; gap: 10px;
+  border: 0; border-radius: 8px; background: transparent; color: oklch(0.93 0.008 60 / 0.72);
+  text-align: left; transition: transform 160ms ease-out, opacity 160ms ease-out;
+}
+.nav-item svg, .icon-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nav-copy { display: grid; gap: 2px; }
+.nav-copy strong { font-size: 14px; font-weight: 600; }
+.nav-copy small { color: inherit; opacity: 0.66; font-size: 11.5px; line-height: 1.3; }
+.nav-item:hover { background: var(--navy-800); color: var(--paper-50); transform: translateX(2px); }
+.nav-item:active { transform: translateX(2px) scale(0.99); }
+.nav-item.aktiv { background: var(--navy-800); color: var(--paper-50); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: transparent; }
+.nav-item.aktiv .nav-dot { background: var(--accent-primary); }
+.sidebar-note { margin: 22px 12px 0; color: oklch(0.93 0.008 60 / 0.52); font-size: 12px; line-height: 1.5; }
+#fusszeile {
+  margin: auto 12px 0; padding-top: 18px; border-top: 1px solid oklch(0.93 0.008 60 / 0.13);
+  color: oklch(0.93 0.008 60 / 0.48); font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 9px; font-style: normal; line-height: 1.6; text-align: left; white-space: normal;
+}
+.icon-button {
+  width: 44px; height: 44px; padding: 10px; display: inline-grid; place-items: center;
+  border: 0; border-radius: 8px; background: transparent; color: inherit;
+}
+.icon-button:hover { background: oklch(0.93 0.008 60 / 0.09); }
+#btnMenueSchliessen { display: none; margin: -8px -4px 0 0; color: var(--paper-100); }
+#menuBackdrop { display: none; }
+.main-shell { min-height: 100vh; min-height: 100dvh; margin-left: 232px; }
+#mobileHeader { display: none; }
+#mainContent { width: min(calc(100% - 64px), 1120px); margin: 0 auto; padding: 46px 0 72px; }
+#topArea, #bottomArea {
+  height: auto; min-height: 0; overflow: visible; padding: 0;
+  border: 0; background: transparent;
+}
+#topContent { position: static; }
+.page-heading { margin-bottom: 28px; }
+.page-kicker { margin-bottom: 8px; color: var(--text-secondary); }
+.page-heading h1 { margin: 0; color: var(--text-primary); font-size: clamp(29px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.035em; font-weight: 700; }
+.page-heading p { max-width: 68ch; margin-top: 10px; color: var(--text-secondary); font-size: 16px; }
+#eingabeModus, #sucheModus {
+  padding: 6px 28px 28px; border: 1px solid var(--line-200); border-radius: 12px;
+  background: var(--surface-panel); box-shadow: var(--shadow-panel);
+}
+.form-section-heading { display: flex; align-items: baseline; gap: 12px; padding: 22px 0 8px; }
+.form-section-heading:not(:first-child) { margin-top: 10px; border-top: 1px solid var(--line-200); }
+.form-section-heading h2 { flex: none; font-size: 17px; line-height: 1.4; font-weight: 600; letter-spacing: -0.015em; }
+.form-section-heading p { color: var(--text-secondary); font-size: 13px; }
+.zeile { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 20px; margin: 0; padding: 12px 0; }
+.zeile:empty { display: none; }
+.zeile > .feld { flex: 1 1 220px; min-width: 0; }
+.feldgruppe { width: 100%; display: grid; grid-template-columns: minmax(150px, 0.55fr) minmax(240px, 1fr); align-items: end; gap: 16px; }
+.feld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+label, .feldlabel { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+input[type="text"], input[type="password"], input[type="date"], textarea, select, .dd-btn {
+  width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px;
+  border: 1px solid var(--control-border); border-radius: 8px;
+  background: var(--paper-50); color: var(--text-primary); font-size: 16px; line-height: 1.45;
+}
+input[type="date"] { min-width: 0; }
+input#kuerzelInp { min-width: 0; }
+input:disabled, input.ausgegraut { background: var(--paper-100); color: var(--text-secondary); }
+textarea, #dreiFelder .feld textarea {
+  width: 100%; min-width: 0; max-width: none; min-height: 128px; resize: vertical; field-sizing: content;
+}
+.dd { display: block; width: 100%; }
+.dd-btn { max-width: none; padding: 9px 12px; }
+.dd-btn::after { color: var(--text-secondary); }
+.dd-liste { max-width: 100%; border-color: var(--control-border); border-radius: 0 0 8px 8px; background: var(--paper-50); }
+.dd-opt { min-height: 40px; padding: 8px 12px; }
+.dd-opt:hover { background: var(--paper-100); }
+.dd-opt:focus-visible { position: relative; z-index: 1; }
+#infoBlock.sichtbar {
+  display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(230px, 0.75fr);
+  align-items: start; justify-content: stretch; gap: 24px; margin-top: 4px; padding: 12px 0;
+}
+#dreiFelder { gap: 16px; }
+#anhangBox { max-width: none; }
+#anhangBox input[type="file"] { width: 100%; color: var(--text-secondary); font-size: 13px; }
+#anhangBox input[type="file"]::file-selector-button {
+  min-height: 40px; margin-right: 10px; padding: 8px 12px; border: 1px solid var(--control-border);
+  border-radius: 7px; background: var(--paper-100); color: var(--text-primary); cursor: pointer;
+}
+#anhangListe li { border-color: var(--line-200); background: var(--paper-100); }
+#infofeldHinweis { color: var(--text-secondary); font-weight: 400; }
+#btnZeile, #suchBtnZeile {
+  justify-content: flex-start; gap: 12px; margin-top: 12px; padding-top: 20px;
+  border-top: 1px solid var(--line-200);
+}
+button { min-height: 44px; padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+button.gruen { background: #167b45; color: var(--paper-50); }
+button.gruen:hover:not(:disabled) { background: #126638; }
+button.rot { background: #c92a2a; color: var(--paper-50); }
+button.hellgrau { border: 1px solid var(--line-300); background: var(--paper-100); color: var(--text-primary); }
+button.hellgrau:hover:not(:disabled) { background: var(--line-200); }
+#btnLoeschen { border: 1px solid #c92a2a; background: transparent; color: #a61e1e; }
+#btnLoeschen:hover { background: oklch(0.95 0.025 25); }
+#suchKriteriumZeile.sichtbar { display: flex; }
+#suchWertZeile:empty { display: none; }
+#suchBtnZeile.sichtbar { display: flex; }
+#bottomArea { margin-top: 34px; }
+.results-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.results-heading h2, #letzteEintraege h2 { margin-top: 4px; font-size: 23px; letter-spacing: -0.025em; }
+#berichtBtnZeile { margin: 0; }
+#berichtBtnZeile button {
+  border: 1px solid var(--line-300); border-radius: 8px; background: var(--paper-50); color: var(--text-primary);
+  box-shadow: none; backdrop-filter: none; animation: none;
+}
+#ergebnisListe { min-width: 0; }
+#ergebnisListe:empty::before {
+  content: 'Wählen Sie oben ein Suchkriterium und starten Sie die Suche.';
+  display: block; padding: 28px 0; color: var(--text-secondary); font-size: 14px;
+}
+.eintrag {
+  margin-bottom: 12px; padding: 17px 18px; border: 1px solid var(--line-200); border-left: 3px solid #777;
+  border-radius: 8px; background: var(--surface-panel); box-shadow: none;
+}
+.eintrag.k-gruen { border-color: var(--line-200); border-left-color: #15803d; }
+.eintrag.k-rot { border-color: var(--line-200); border-left-color: #dc2626; }
+.eintrag.k-gelb { border-color: var(--line-200); border-left-color: #a16207; }
+.eintrag.k-blau { border-color: var(--line-200); border-left-color: #2563eb; }
+.eintrag.k-violett { border-color: var(--line-200); border-left-color: #7c3aed; }
+.kat-zeile { gap: 16px; }
+.kat-kopf2 { padding: 16px; border: 1px solid var(--line-200); border-radius: 8px; background: var(--surface-panel); }
+.kat-namezeile { min-height: 32px; padding-bottom: 0; border-bottom: 0; }
+.kat-name { font-size: 16px; }
+.kat-body { padding-top: 12px; }
+.kat-pfeil { min-width: 30px; min-height: 30px; display: inline-grid; place-items: center; }
+#schuelerIdFeld {
+  width: min(31%, 340px); min-width: 260px; padding: 18px;
+  border: 1px solid var(--line-200); border-left: 3px solid var(--accent-primary);
+  border-radius: 8px; background: var(--surface-panel);
+}
+#letzteEintraege { margin-top: 0; }
+#letzteEintraege h2 { margin-bottom: 18px; }
+#meldung {
+  top: 20px; padding: 12px 20px; border-radius: 8px; background: var(--paper-50);
+  box-shadow: 0 12px 36px oklch(0.20 0.032 232 / 0.18); font-weight: 500;
+}
+.lep-ta, .lep-kuerzel { background: var(--paper-50); color: var(--text-primary); }
+.nav-section-label, .section-label, .page-kicker { font-size: 12px; }
+.brand-subtitle { color: oklch(0.93 0.008 60 / 0.74); }
+.nav-copy small { font-size: 12px; }
+.sidebar-note { color: oklch(0.93 0.008 60 / 0.66); }
+#fusszeile { color: oklch(0.93 0.008 60 / 0.66); font-size: 12px; white-space: pre-line; }
+@media (max-width: 1100px) {
+  #infoBlock.sichtbar { grid-template-columns: 1fr; }
+  #ergebnisWrap { flex-direction: column; }
+  #schuelerIdFeld { width: 100%; min-width: 0; }
+}
+@media (max-width: 960px) {
+  #sidebar { transform: translateX(-102%); transition: transform 220ms ease-out; box-shadow: 16px 0 40px oklch(0.20 0.032 232 / 0.22); }
+  body.menue-offen #sidebar { transform: translateX(0); }
+  #btnMenueSchliessen { display: inline-grid; }
+  #menuBackdrop {
+    position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; min-height: 0; padding: 0;
+    border: 0; border-radius: 0; background: oklch(0.20 0.032 232 / 0.46); opacity: 0; pointer-events: none;
+    transition: opacity 180ms ease-out;
+  }
+  body.menue-offen #menuBackdrop { display: block; opacity: 1; pointer-events: auto; }
+  body.menue-offen { overflow: hidden; }
+  .main-shell { margin-left: 0; }
+  #mobileHeader {
+    position: sticky; top: 0; z-index: 20; min-height: 60px; padding: 8px 16px;
+    display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line-200);
+    background: oklch(0.93 0.008 60 / 0.94); backdrop-filter: blur(12px);
+    font-size: 19px; font-weight: 700; letter-spacing: -0.025em;
+  }
+  #mobileHeader .icon-button:hover { background: var(--line-200); }
+  #mainContent { width: min(calc(100% - 40px), 840px); padding: 30px 0 56px; }
+}
+@media (max-width: 600px) {
+  #mainContent { width: calc(100% - 28px); padding-top: 24px; }
+  .page-heading { margin-bottom: 22px; }
+  .page-heading h1 { font-size: 29px; }
+  .page-heading p { font-size: 15px; }
+  #eingabeModus, #sucheModus { padding: 4px 18px 20px; border-radius: 10px; }
+  .form-section-heading { display: block; padding-top: 20px; }
+  .form-section-heading p { margin-top: 3px; }
+  .feldgruppe { grid-template-columns: 1fr; }
+  .zeile { gap: 14px; }
+  .zeile > .feld { flex-basis: 100%; }
+  #btnZeile, #suchBtnZeile { flex-wrap: wrap; }
+  #btnZeile button, #suchBtnZeile button { flex: 1 1 150px; }
+  .results-heading { align-items: flex-start; flex-direction: column; }
+  #berichtBtnZeile, #berichtBtnZeile button { width: 100%; }
+  #meldung { top: 70px; max-width: calc(100vw - 28px); }
+  .kat-name { font-size: 16px; }
+  textarea, #dreiFelder .feld textarea { min-width: 0; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  #sidebar, #mobileHeader, #menuBackdrop, .page-heading { display: none !important; }
+  .main-shell { margin: 0; }
+  #mainContent { width: auto; margin: 0; padding: 0; }
+  #druckBereich { display: block; }
+}
+
+
+/* ============ Vertikale 25/75-Aufteilung ============ */
+body { overflow: hidden; background: #edf1f3; }
+#appShell { height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; }
+.app-header {
+  flex: 0 0 223px; min-height: 223px; padding: 10px 22px; display: flex; align-items: center; gap: 20px;
+  border-bottom: 1px solid #d6dde1; background: #fbfcfc; color: #172b35;
+}
+#logoTopLeft { width: 172.55px; height: 172.55px; flex: none; object-fit: contain; }
+.app-header #fusszeile.app-title {
+  position: relative; transform: translateY(-28.75px);
+  min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; align-items: flex-start;
+  color: #172b35; font-family: 'Montserrat', 'Segoe UI', sans-serif; font-style: normal;
+  line-height: 1.2; text-align: left; white-space: normal;
+}
+#appCopyright {
+  display: flex; align-items: baseline; gap: 9px; color: #172b35; font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.035em; white-space: nowrap;
+}
+#appCopyrightAuthor { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+.logo-copy { color: #4b5563; }
+.logo-l { color: #16803c; }
+.logo-b { color: #e67e22; }
+#appVersion {
+  margin-top: 9px; color: #586872; font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 11px;
+  font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; white-space: nowrap;
+}
+#appKlasse {
+  margin-top: 5px; color: #334b58; font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 16px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap;
+}
+#appTagline {
+  position: absolute; top: 100%; left: 0; margin-top: 25.2px;
+  max-width: calc(100vw - 210px); width: max-content;
+  color: #2d3436; font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: clamp(19.2px, 2.4vw, 33.6px); font-weight: 800; line-height: 1.25; letter-spacing: -0.055em;
+  white-space: normal;
+}
+@media (max-width: 1300px) {
+  #appTagline { max-width: calc(100vw - 220px); }
+}
+.tagline-i { color: #50b365; }
+.tagline-v { color: #ed4c44; }
+.tagline-d { color: #e67e22; }
+.tagline-lep { color: #2563eb; }
+#mainContent.workspace {
+  flex: 1; min-height: 0; width: auto; max-width: none; margin: 0; padding: 0; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 25%) minmax(0, 75%);
+}
+.entry-panel, .results-panel {
+  min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 24px 36px;
+}
+.entry-panel { border-right: 1px solid #cfd8dd; background: #f3f6f7; }
+.results-panel { background: #fbfcfc; }
+.query-panel { margin-top: 4px; padding-top: 0; border-top: 0; background: transparent; }
+#topArea, #bottomArea { height: auto; min-height: 0; overflow: visible; margin: 0; padding: 0; border: 0; background: transparent; }
+#topArea.entry-panel { padding: 18px 24px 36px; overflow-y: auto; background: #f3f6f7; }
+#bottomArea.results-panel { padding: 18px 24px 36px; overflow-y: auto; background: #fbfcfc; }
+.themen-auswahl { width: 100%; padding: 2px 0 8px; }
+#themenAuswahl { width: 100%; }
+#topContent { position: static; margin-top: 4px; padding-top: 0; border-top: 0; }
+.panel-header { min-height: 38px; display: flex; align-items: center; margin-bottom: 8px; }
+.panel-title { margin: 0; color: #172b35; font-size: 16.5px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
+#eingabeModus, #sucheModus {
+  display: block; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.form-section-heading, .form-section-heading:not(:first-child) {
+  display: block; margin: 0; padding: 17px 0 3px; border: 0;
+}
+.form-section-heading h2 { font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.zeile { gap: 12px 14px; padding: 10px 0; }
+.zeile:empty { display: none; }
+.zeile > .feld { flex: 1 1 170px; }
+#zeileDatum { flex-wrap: nowrap; }
+#zeileDatum > .datum-feld { flex: 0 0 calc(40% - 5.6px); min-width: 0; }
+#zeileDatum > .feld:not(.datum-feld) { flex: 0 0 calc(60% - 8.4px); min-width: 0; }
+.feldgruppe { grid-template-columns: minmax(110px, 0.65fr) minmax(170px, 1.35fr); gap: 12px; }
+#fachInp { width: 75%; min-width: 0; }
+@media (min-width: 601px) and (max-width: 950px) {
+  .feldgruppe { grid-template-columns: minmax(90px, 0.65fr) minmax(120px, 1.35fr); }
+}
+label, .feldlabel { color: #455761; font-size: 12px; }
+input[type="text"], input[type="password"], input[type="date"], textarea, select, .dd-btn {
+  min-height: 40px; padding: 7px 10px; border-color: #aebcc4; border-radius: 6px; background: #fbfcfc; font-size: 15px; font-weight: 400;
+}
+textarea, #dreiFelder .feld textarea { min-height: 112px; }
+.dd-btn { min-height: 40px; }
+.dd-opt { min-height: 38px; font-size: 15px; }
+#infoBlock.sichtbar { grid-template-columns: 1fr; gap: 14px; padding: 10px 0; }
+#btnZeile, #suchBtnZeile { gap: 10px; margin-top: 8px; padding-top: 14px; }
+#btnZeile button, #suchBtnZeile button { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+#btnAnhangAuswahl { width: auto; min-height: 40px; align-self: flex-start; }
+#sucheModus { padding-bottom: 0; border-bottom: 0; }
+#suchKriteriumZeile { padding-top: 4px; }
+#suchBtnZeile { padding-top: 12px; border-top: 0; }
+#bottomArea { margin-top: 0; }
+.results-heading { min-height: 54px; margin: 0; align-items: center; }
+.results-heading h2, #letzteEintraege h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+#ergebnisTitel { color: #4b5563; font-size: 21.7px; font-weight: 700; }
+.keine-weiteren-eintraege { color: #c92a2a; }
+.start-hinweis { max-width: 850px; color: #333a45; }
+.start-notenkonferenz { margin-bottom: 0; }
+#themenHinweis {
+  max-width: 100%; margin: 8px 0 0; color: #c92a2a;
+  font-size: 12px; font-style: italic; line-height: 1.65;
+}
+@keyframes themenHinweisBlink {
+  0%, 100% { opacity: 0.48; }
+  50% { opacity: 1; }
+}
+#themenHinweis.blinkend { animation: themenHinweisBlink 1.1s ease-in-out infinite; }
+#themenDropdown { display: block; width: 100%; }
+#themenDropdown .dd-btn {
+  width: 100%; max-width: none; min-height: 40px; padding: 7px 10px;
+  font-size: 15px; font-weight: 400;
+}
+#themenDropdown .dd-liste { position: static; width: 100%; max-width: 100%; }
+#themenDropdown .dd-opt {
+  width: 100%; min-height: 40px; padding: 8px 10px; border-top: 0; border-right: 0; border-bottom: 0;
+  background: #fff; color: #222; font-size: 15px; text-align: left;
+}
+#themenDropdown .dd-opt:hover, #themenDropdown .dd-opt:focus-visible { background: #eef3f8; }
+#themenDropdown .dd-opt:focus-visible { outline: 2px solid #7b8b95; outline-offset: -2px; }
+#themenSucheKopf { width: 100%; }
+#themenBlock, #abfrageKriteriumNebenThema { min-width: 0; }
+#themenSucheKopf.abfrage-aktiv {
+  display: grid; grid-template-columns: minmax(0, calc(50% - 1ch)) minmax(0, calc(50% - 1ch));
+  column-gap: 2ch; align-items: start;
+}
+#themenSucheKopf.abfrage-aktiv #suchKriteriumZeile { height: auto; margin: 0; padding: 0; }
+#themenSucheKopf.abfrage-aktiv #suchKriteriumZeile > .feld {
+  width: 100%; height: auto; display: flex; flex-direction: column; gap: 0;
+}
+#themenSucheKopf.abfrage-aktiv #suchKriteriumZeile .feldlabel {
+  flex: none; min-height: 47px; margin: 0; display: flex; align-items: center;
+}
+#themenSucheKopf.abfrage-aktiv #suchenNachSel { width: 100%; margin-bottom: 8px; }
+#suchWertZeile > .feld:first-child { flex: 5 1 0; min-width: 0; }
+#suchWertZeile > .feld:nth-child(2) { flex: 3 1 0; min-width: 0; }
+@keyframes notenkonferenzBlink {
+  0%, 100% { background-color: #fff8e9; border-color: #d7a04a; }
+  50% { background-color: #ffedc7; border-color: #e2b568; }
+}
+#btnNotenkonferenz {
+  min-height: 44px; padding: 9px 16px; border-color: #d7a04a; background: #fff8e9;
+  color: #6b4415; font-size: 17px; box-shadow: 0 1px 2px rgba(23,43,53,0.08);
+  animation: notenkonferenzBlink 2.4s ease-in-out infinite;
+}
+#btnNotenkonferenz:hover:not(:disabled), #btnNotenkonferenz:focus:not(:disabled) {
+  background: #fff2d7; animation-play-state: paused;
+}
+#notenkonferenzBereich { width: 100%; max-width: none; color: #263b46; }
+.nk-kopf {
+  position: sticky; top: -18px; z-index: 15;
+  margin: -18px -24px 18px; padding: 18px 24px 14px;
+  border-bottom: 1px solid #d6dde1; background: rgba(251, 252, 252, 0.98);
+}
+.nk-kopfzeile { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.nk-kopf h2 { margin: 0; color: #4b5563; font-size: 16px; font-weight: 700; }
+.nk-schloss {
+  display: inline-block; margin-left: 2px; transform-origin: 50% 65%;
+  animation: nkSchlossWackeln 2.8s ease-in-out infinite;
+}
+@keyframes nkSchlossWackeln {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  78% { transform: rotate(-7deg); }
+  84% { transform: rotate(6deg); }
+  90% { transform: rotate(-4deg); }
+  96% { transform: rotate(2deg); }
+}
+.nk-aktionen { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px 0; }
+@keyframes nkProtokollBlink {
+  0%, 100% { border-color: #8bbbd4; background-color: #eef8fd; }
+  50% { border-color: #4b9bc4; background-color: #dceffa; }
+}
+@keyframes nkSchliessenBlink {
+  0%, 100% { border-color: #d9a2a2; background-color: #fff7f7; }
+  50% { border-color: #cf6767; background-color: #fde9e9; }
+}
+#btnNkProtokoll {
+  min-height: 38px; margin-right: 2ch; padding: 7px 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #8bbbd4; border-radius: 8px; background: #eef8fd;
+  color: #245b78; font-family: inherit; font-size: 13px; font-weight: 700;
+  line-height: 1.25; text-decoration: none; cursor: pointer;
+  animation: nkProtokollBlink 2.6s ease-in-out infinite;
+}
+#btnNotenkonferenzSchliessen {
+  min-height: 38px; padding: 7px 12px; border-color: #d9a2a2;
+  background: #fff7f7; color: #9e3131; font-size: 13px;
+  animation: nkSchliessenBlink 2.4s ease-in-out infinite;
+}
+#btnNkProtokoll:hover, #btnNkProtokoll:focus,
+#btnNotenkonferenzSchliessen:hover:not(:disabled),
+#btnNotenkonferenzSchliessen:focus:not(:disabled) { animation-play-state: paused; }
+.nk-pinbox { max-width: 590px; padding: 20px; border: 1px solid #cfd8dd; border-radius: 8px; background: #fff; }
+.nk-pinbox label { display: block; margin-bottom: 9px; color: #334b58; font-size: 14px; font-weight: 600; }
+.nk-pinzeile { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+#notenkonferenzPin {
+  width: 126px; min-height: 48px; padding: 6px 12px; text-align: center;
+  font-size: 25px; font-weight: 700; letter-spacing: 0.28em; line-height: 1;
+}
+#notenkonferenzPin::placeholder { color: #6b7280; letter-spacing: 0.20em; opacity: 1; }
+#btnNotenkonferenzLaden { min-height: 48px; }
+.nk-pinhinweis { margin: 11px 0 0; color: #6b7280; font-size: 12px; line-height: 1.5; }
+#notenkonferenzPinFehler { margin: 10px 0 0; color: #c92a2a; font-size: 13px; font-weight: 600; }
+#notenkonferenzErgebnis { margin-top: 4px; }
+.nk-anzahl { margin: 14px 0 0; color: #586872; font-size: 13.5px; font-weight: 600; }
+.nk-tabellen-scroll {
+  width: 100%; overflow-x: auto; border: 1px solid #cfd8dd; border-radius: 8px; background: #fff;
+}
+.nk-tabelle {
+  width: 100%; min-width: 680px; border-collapse: collapse; table-layout: fixed;
+  color: #263b46; font-size: 13px; line-height: 1.5;
+}
+.nk-tabelle th, .nk-tabelle td {
+  padding: 12px 14px; border-bottom: 1px solid #e1e6e9;
+  text-align: left; vertical-align: top; overflow-wrap: anywhere;
+}
+.nk-tabelle thead th { background: #edf1f3; color: #334b58; font-size: 12.5px; font-weight: 700; }
+.nk-tabelle thead th:nth-child(1) { width: 20%; }
+.nk-tabelle thead th:nth-child(2) { width: 13%; }
+.nk-tabelle thead th:nth-child(3) { width: 23%; }
+.nk-tabelle tbody { border-top: 2px solid #cbd5da; }
+.nk-tabelle tbody:first-of-type { border-top: 0; }
+.nk-tabelle tbody tr:last-child > * { border-bottom: 0; }
+.nk-tabelle th[scope="rowgroup"] { background: #f7f9fa; color: #172b35; font-size: 14px; font-weight: 700; }
+.nk-datum { white-space: nowrap; }
+.nk-kategorie { font-weight: 700; }
+.nk-wert { display: block; color: #111827; }
+.nk-info { display: block; margin-top: 3px; color: #5f6b76; font-style: italic; white-space: pre-wrap; }
+.nk-leer { padding: 18px 0; color: #6b7280; font-size: 14px; }
+@media (max-width: 900px) {
+  .nk-kopf { top: 223px; margin: -18px -22px 18px; padding: 18px 22px 14px; }
+}
+@media (max-width: 600px) {
+  .nk-kopf { top: 191px; margin: -15px -14px 14px; padding: 15px 14px 12px; }
+  .nk-kopfzeile { align-items: flex-start; flex-direction: column; }
+  .nk-kopf h2 { font-size: 16px; }
+  .nk-aktionen { justify-content: flex-start; }
+  .nk-pinbox { padding: 16px; }
+  .nk-pinzeile { align-items: stretch; }
+  #btnNotenkonferenzLaden { flex: 1 1 190px; }
+}
+#berichtBtnZeile button { min-height: 36px; padding: 7px 11px; font-size: 12px; }
+#ergebnisWrap { flex-direction: column; align-items: stretch; gap: 12px; }
+#ergebnisListe { width: 100%; }
+#ergebnisListe:empty::before { content: 'Keine Suchergebnisse.'; padding: 16px 0; font-size: 13px; }
+.eintrag { margin-bottom: 9px; padding: 12px 13px; border-radius: 6px; font-size: 14px; line-height: 1.45; }
+.kat-zeile { gap: 12px; margin-top: 4px; }
+.kat-kopf2 { padding: 11px 12px; border-radius: 6px; }
+.kat-name { font-size: 15px; }
+.kat-body { padding-top: 8px; }
+#schuelerIdFeld { width: 100%; min-width: 0; padding: 13px; border-radius: 6px; font-size: 14px; }
+#letzteEintraege { margin-top: 22px; padding-top: 16px; border-top: 1px solid #cfd8dd; }
+#letzteEintraege h2 { margin-bottom: 10px; }
+#meldung { top: 12px; }
+button:not(:disabled) { transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease; }
+button:not(:disabled):hover,
+button:not(:disabled):focus,
+#berichtBtnZeile button:not(:disabled):hover,
+#berichtBtnZeile button:not(:disabled):focus {
+  transform: translateY(-2px); box-shadow: 0 7px 17px rgba(23, 43, 53, 0.26);
+}
+button:not(:disabled):active,
+#berichtBtnZeile button:not(:disabled):active {
+  transform: translateY(-4px); box-shadow: 0 10px 22px rgba(23, 43, 53, 0.30);
+}
+
+/* ============ Einheitliches modernes Button-System ============ */
+:root {
+  --button-primary: #167b45;
+  --button-primary-hover: #116537;
+  --button-danger: #c92a2a;
+  --button-danger-hover: #a91f26;
+  --button-neutral: #fbfcfc;
+  --button-neutral-hover: #edf1f3;
+  --button-border: #aebcc4;
+}
+button,
+#berichtBtnZeile button,
+#btnZeile button,
+#suchBtnZeile button,
+.lep-verwerfen {
+  min-height: 42px;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(23, 43, 53, 0.10);
+}
+#suchBtnZeile #btnSuchen, #suchBtnZeile #btnVerwerfen, .lep-verwerfen { font-size: 15px; }
+button.gruen,
+#btnSpeichern,
+#btnSuchen {
+  border-color: var(--button-primary);
+  background: var(--button-primary);
+  color: #fff;
+}
+button.gruen:hover:not(:disabled),
+#btnSpeichern:hover:not(:disabled),
+#btnSuchen:hover:not(:disabled) {
+  border-color: var(--button-primary-hover);
+  background: var(--button-primary-hover);
+}
+button.rot,
+#btnLoeschen,
+#btnVerwerfen,
+.lep-verwerfen {
+  border-color: var(--button-danger);
+  background: var(--button-danger);
+  color: #fff;
+}
+button.rot:hover:not(:disabled),
+#btnLoeschen:hover:not(:disabled),
+#btnVerwerfen:hover:not(:disabled),
+.lep-verwerfen:hover:not(:disabled) {
+  border-color: var(--button-danger-hover);
+  background: var(--button-danger-hover);
+  color: #fff;
+}
+button.hellgrau,
+#btnAnhangAuswahl,
+#btnBericht,
+#berichtBtnZeile button {
+  border-color: var(--button-border);
+  background: var(--button-neutral);
+  color: #263b46;
+}
+button.hellgrau:hover:not(:disabled),
+#btnAnhangAuswahl:hover:not(:disabled),
+#btnBericht:hover:not(:disabled),
+#berichtBtnZeile button:hover:not(:disabled) {
+  border-color: #879ba5;
+  background: var(--button-neutral-hover);
+  color: #172b35;
+}
+@keyframes berichtRandBlink {
+  0%, 100% { border-color: rgba(234, 88, 28, 0.38); }
+  50% { border-color: rgba(211, 47, 47, 0.95); }
+}
+#btnBericht,
+#berichtBtnZeile button {
+  background: #dceffa;
+  color: #1e3a5f;
+  animation: berichtRandBlink 1.8s ease-in-out infinite;
+}
+#btnBericht:hover:not(:disabled),
+#btnBericht:focus:not(:disabled),
+#berichtBtnZeile button:hover:not(:disabled),
+#berichtBtnZeile button:focus:not(:disabled) {
+  background: #cfe8f7;
+  color: #172b35;
+}
+button:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.30);
+  outline-offset: 2px;
+}
+#anhangListe button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 5px 8px;
+  flex: none;
+  border: 1px solid #e1a6aa;
+  border-radius: 7px;
+  background: #fff5f5;
+  color: #a91f26;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: none;
+}
+#anhangListe button:hover:not(:disabled) {
+  border-color: var(--button-danger);
+  background: #fde8e8;
+  color: #8f1820;
+}
+.lep-hinweis {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+button:not(:disabled):hover,
+button:not(:disabled):focus,
+#berichtBtnZeile button:not(:disabled):hover,
+#berichtBtnZeile button:not(:disabled):focus,
+#btnZeile button:not(:disabled):hover,
+#btnZeile button:not(:disabled):focus,
+#suchBtnZeile button:not(:disabled):hover,
+#suchBtnZeile button:not(:disabled):focus,
+#anhangListe button:not(:disabled):hover,
+#anhangListe button:not(:disabled):focus {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(23, 43, 53, 0.26);
+}
+button:not(:disabled):active,
+#berichtBtnZeile button:not(:disabled):active,
+#btnZeile button:not(:disabled):active,
+#suchBtnZeile button:not(:disabled):active,
+#anhangListe button:not(:disabled):active {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(23, 43, 53, 0.30);
+}
+@media (max-width: 600px) {
+  button,
+  #berichtBtnZeile button,
+  #btnZeile button,
+  #suchBtnZeile button,
+  .lep-verwerfen,
+  .lep-hinweis { min-height: 44px; }
+  #anhangListe button { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 900px) {
+  body { overflow-y: auto; }
+  #appShell { height: auto; min-height: 100dvh; }
+  .app-header { position: sticky; top: 0; z-index: 20; }
+  #appTagline { max-width: calc(100vw - 275px); font-size: 15.6px; white-space: normal; }
+  #mainContent.workspace { display: block; flex: none; overflow: visible; }
+  .entry-panel, .results-panel, #topArea.entry-panel, #bottomArea.results-panel { overflow: visible; padding: 18px 22px 30px; }
+  .entry-panel { border-right: 0; border-bottom: 1px solid #cfd8dd; }
+}
+@media (max-width: 600px) {
+  #zeileDatum { flex-wrap: wrap; }
+  #themenSucheKopf.abfrage-aktiv { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #suchWertZeile > .feld:first-child,
+  #suchWertZeile > .feld:nth-child(2),
+  #zeileDatum > .datum-feld,
+  #zeileDatum > .feld:not(.datum-feld) { flex: 1 1 100%; min-width: 0; }
+  .app-header { flex-basis: 191px; min-height: 191px; padding: 8px 6px; gap: 8px; }
+  #logoTopLeft { width: 148.75px; height: 148.75px; }
+  #appCopyright { gap: 5px; font-size: clamp(9px, 3.2vw, 12px); }
+  #appVersion { margin-top: 6px; font-size: clamp(4.8px, 1.708vw, 6.4px); }
+  #appKlasse { margin-top: 4px; font-size: 10px; }
+  .app-header #fusszeile.app-title { transform: translateY(-12px); }
+  #appTagline { max-width: calc(100vw - 203px); margin-top: 18px; font-size: clamp(8.4px, 2.64vw, 12px); }
+  .entry-panel, .results-panel, #topArea.entry-panel, #bottomArea.results-panel { padding: 15px 14px 26px; }
+  .feldgruppe { grid-template-columns: 1fr; }
+  .results-heading { align-items: flex-start; flex-direction: column; padding: 12px 0; gap: 8px; }
+  #berichtBtnZeile, #berichtBtnZeile button { width: 100%; }
+}
+@media print {
+  html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+  #appShell, #druckLogoVorlage, #meldung { display: none !important; }
+  #druckBereich {
+    display: block !important; position: static !important; width: 100% !important;
+    margin: 0 !important; padding: 0 !important; break-before: auto !important; page-break-before: auto !important;
+  }
+}
+
+/* ============ iPhone/iPad: Home-Bildschirm-App und Safe Areas ============ */
+html { background: #edf1f3; -webkit-text-size-adjust: 100%; }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+button, .dd-btn, .dd-opt, [role="button"] { touch-action: manipulation; }
+.app-header {
+  flex-basis: calc(223px + env(safe-area-inset-top, 0px));
+  min-height: calc(223px + env(safe-area-inset-top, 0px));
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-right: calc(22px + env(safe-area-inset-right, 0px));
+  padding-left: calc(22px + env(safe-area-inset-left, 0px));
+}
+#meldung {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  max-width: calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+}
+@media (max-width: 900px) {
+  input[type="text"], input[type="password"], input[type="date"], textarea, select, .dd-btn { font-size: 16px; }
+  .nk-kopf { top: calc(223px + env(safe-area-inset-top, 0px)); }
+  .entry-panel, .results-panel, #topArea.entry-panel, #bottomArea.results-panel {
+    padding-right: calc(22px + env(safe-area-inset-right, 0px));
+    padding-left: calc(22px + env(safe-area-inset-left, 0px));
+  }
+}
+@media (max-width: 600px) {
+  .app-header {
+    flex-basis: calc(191px + env(safe-area-inset-top, 0px));
+    min-height: calc(191px + env(safe-area-inset-top, 0px));
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    padding-right: calc(6px + env(safe-area-inset-right, 0px));
+    padding-left: calc(6px + env(safe-area-inset-left, 0px));
+  }
+  .nk-kopf { top: calc(191px + env(safe-area-inset-top, 0px)); }
+  .entry-panel, .results-panel, #topArea.entry-panel, #bottomArea.results-panel {
+    padding-right: calc(14px + env(safe-area-inset-right, 0px));
+    padding-left: calc(14px + env(safe-area-inset-left, 0px));
+  }
+}
+@media (pointer: coarse) {
+  input[type="text"], input[type="password"], input[type="date"], textarea, select, .dd-btn { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div id="appShell">
+  <header class="app-header">
+    <img id="logoTopLeft" alt="LogBuch Logo">
+    <div id="fusszeile" class="app-title" aria-label="Copyright, Versionsinformation und Anwendungsbeschreibung">
+      <div id="appCopyright"><span id="appCopyrightName"></span><span id="appCopyrightAuthor"></span></div>
+      <div id="appVersion"></div>
+      <div id="appKlasse"></div>
+      <div id="appTagline"></div>
+    </div>
+  </header>
+  <main id="mainContent" class="workspace">
+    <section id="topArea" class="entry-panel" aria-labelledby="themaTitel">
+      <div id="themenSucheKopf">
+        <div id="themenBlock">
+          <div class="panel-header"><h1 id="themaTitel" class="panel-title">Wähle dein Thema</h1></div>
+          <div class="themen-auswahl">
+            <select id="themenAuswahl" class="blinkt" aria-label="Thema auswählen">
+              <option value="">--- bitte w&auml;hlen ---</option>
+              <option value="eingeben">✏️  Daten eingeben</option>
+              <option value="abrufen">🔍  Daten abrufen</option>
+            </select>
+          </div>
+        </div>
+        <div id="abfrageKriteriumNebenThema" class="versteckt">
+          <div class="zeile sichtbar" id="suchKriteriumZeile">
+            <div class="feld">
+              <label class="feldlabel" for="suchenNachSel">Suchen nach</label>
+              <select id="suchenNachSel" class="blinkt">
+                <option value="">--- bitte w&auml;hlen ---</option>
+                <option value="schueler">Sch&uuml;ler</option>
+                <option value="art">Art des Eintrags</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="themenHinweis" class="versteckt" role="status" aria-live="polite"></p>
+      <div id="topContent" class="versteckt">
+    <!-- ===== EINGABEMODUS ===== -->
+    <div id="eingabeModus">
+      <!-- Zeile 1: Lehrerkuerzel + Schulfach -->
+      <div class="zeile" id="zeileLehrer"></div>
+      <!-- Zeile 2: Art des Eintrags (+ Passwort) -->
+      <div class="zeile" id="zeileArt"></div>
+      <!-- Zeile 3: Datum + Klasse + Schueler -->
+      <div class="zeile" id="zeileDatum"></div>
+      <!-- Zeile 4: Sonderauswahl + Unterauswahl -->
+      <div class="zeile" id="zeileSonder"></div>
+      <!-- Infofeld + Dateianhang -->
+      <div id="infoBlock">
+        <div class="feld" id="infofeldFeld">
+          <label class="feldlabel" for="infofeld">Infofeld bzw. erg&auml;nzende Nachricht<span id="infofeldHinweis"> * mindestens 5 Zeichen</span></label>
+          <textarea id="infofeld" rows="4" spellcheck="true"></textarea>
+        </div>
+        <div id="dreiFelder" class="versteckt">
+          <div class="feld">
+            <label class="feldlabel" for="feldPlanung">Planung</label>
+            <textarea id="feldPlanung" rows="4" spellcheck="true"></textarea>
+          </div>
+          <div class="feld">
+            <label class="feldlabel" for="feldMassnahme">Maßnahme</label>
+            <textarea id="feldMassnahme" rows="4" spellcheck="true"></textarea>
+          </div>
+          <div class="feld">
+            <label class="feldlabel" for="feldBeobachtung">Beobachtung</label>
+            <textarea id="feldBeobachtung" rows="4" spellcheck="true"></textarea>
+          </div>
+        </div>
+        <div id="anhangBox" class="feld">
+          <label class="feldlabel" for="btnAnhangAuswahl">Dateianhang (optional)</label>
+          <button type="button" id="btnAnhangAuswahl" class="hellgrau">Dateien ausw&auml;hlen</button>
+          <input type="file" id="anhangInput" class="versteckt" multiple>
+          <span id="anhangStatus" class="grau">Keine Datei ausgew&auml;hlt</span>
+          <ul id="anhangListe"></ul>
+        </div>
+      </div>
+    <div id="btnZeile">
+      <button id="btnSpeichern" class="gruen">Eintrag speichern</button>
+      <button id="btnLoeschen" class="rot">Eingaben l&ouml;schen</button>
+      </div>
+    </div>
+
+
+
+      </div>
+      <div id="letzteEintraege" class="versteckt"><h2>Zuletzt gespeichert</h2><div id="letzteListe"></div></div>
+      <section id="abfrageBereich" class="query-panel versteckt" aria-label="Abfrage">
+        <!-- ===== ABFRAGEMODUS ===== -->
+        <div id="sucheModus">
+          <div class="zeile" id="suchWertZeile"></div>
+          <div id="suchBtnZeile">
+            <button id="btnSuchen" class="gruen" disabled>Suchen</button>
+            <button id="btnVerwerfen" class="rot">Verwerfen</button>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section id="bottomArea" class="results-panel" aria-label="Informationen und Suchergebnisse">
+      <div id="startHinweis" class="start-hinweis">
+        <section class="start-notenkonferenz">
+          <button id="btnNotenkonferenz" type="button">📌 Notenkonferenz</button>
+        </section>
+      </div>
+      <div id="notenkonferenzBereich" class="versteckt" aria-label="Notenkonferenz">
+        <div class="nk-kopf">
+          <div class="nk-kopfzeile">
+            <h2>🏫 Notenkonferenz <span class="nk-schloss" aria-hidden="true">🔐</span></h2>
+            <div class="nk-aktionen">
+              <a id="btnNkProtokoll" href="https://docs.google.com/document/d/1owsKrmtdoVFNwVpXktdW3OXaF5GDTDC1/edit?usp=sharing&amp;ouid=112927443310288840034&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">📄 NK-Protokoll</a>
+              <button id="btnNotenkonferenzSchliessen" type="button" class="hellgrau">Übersicht schließen</button>
+            </div>
+          </div>
+          <p id="nkAnzahl" class="nk-anzahl versteckt"></p>
+        </div>
+        <div id="notenkonferenzPinBox" class="nk-pinbox">
+          <label for="notenkonferenzPin">PIN eingeben</label>
+          <div class="nk-pinzeile">
+            <input id="notenkonferenzPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off" aria-describedby="notenkonferenzPinHinweis notenkonferenzPinFehler">
+            <button id="btnNotenkonferenzLaden" type="button" class="gruen">Übersicht anzeigen</button>
+          </div>
+          <p id="notenkonferenzPinHinweis" class="nk-pinhinweis">Bitte die vierstellige PIN eingeben.</p>
+          <p id="notenkonferenzPinFehler" role="alert"></p>
+        </div>
+        <div id="notenkonferenzErgebnis" class="versteckt" aria-live="polite"></div>
+      </div>
+      <div id="suchErgebnisBereich">
+        <div class="results-heading">
+          <h2 id="ergebnisTitel">Ergebnisse</h2>
+          <div id="berichtBtnZeile" class="versteckt">
+            <button id="btnBericht" type="button" class="hellgrau">Bericht drucken (PDF)</button>
+          </div>
+        </div>
+        <div id="ergebnisWrap">
+          <div id="ergebnisListe"></div>
+          <aside id="schuelerIdFeld" aria-label="Schüler-ID"><h3>Schüler-ID</h3><div id="schuelerIdInhalt"></div></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="druckLogoVorlage" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Hintergrund des Canvas -->
+    <linearGradient id="dr_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6fb"/>
+      <stop offset="1" stop-color="#e3ecf6"/>
+    </linearGradient>
+
+    <!-- Glas-Grundflaeche -->
+    <radialGradient id="dr_glass" cx="0.35" cy="0.28" r="0.95">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#dfe9f5" stop-opacity="0.55"/>
+    </radialGradient>
+
+    <!-- Spekularer Glanz oben links -->
+    <linearGradient id="dr_spec" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Schlagschatten -->
+    <filter id="dr_soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#3d5a80" flood-opacity="0.28"/>
+    </filter>
+    <filter id="dr_blurBlob"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="dr_blurSm"><feGaussianBlur stdDeviation="6"/></filter>
+
+    <!-- Kategoriefarben -->
+    <radialGradient id="dr_gGreen" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/>
+    </radialGradient>
+    <radialGradient id="dr_gRed" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/>
+    </radialGradient>
+    <radialGradient id="dr_gYellow" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#eab308"/>
+    </radialGradient>
+    <radialGradient id="dr_gBlue" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/>
+    </radialGradient>
+    <linearGradient id="dr_book" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe7f3"/>
+    </linearGradient>
+    <linearGradient id="dr_bookSpine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9cce0"/><stop offset="1" stop-color="#8fa9c4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hintergrund -->
+  <rect width="1024" height="1024" rx="120" fill="url(#dr_bg)"/>
+
+  <!-- ===== Kreis-Logo ===== -->
+  <g filter="url(#dr_soft)">
+    <!-- Glas-Kreis -->
+    <circle cx="512" cy="452" r="330" fill="url(#dr_glass)"/>
+    <!-- Farb-Blobs hinter Glas (Glassmorphism) -->
+    <g clip-path="circle(330px at 512 452)">
+      <circle cx="380" cy="330" r="150" fill="#22c55e" opacity="0.55" filter="url(#dr_blurBlob)"/>
+      <circle cx="650" cy="300" r="140" fill="#ef4444" opacity="0.50" filter="url(#dr_blurBlob)"/>
+      <circle cx="660" cy="600" r="150" fill="#facc15" opacity="0.50" filter="url(#dr_blurBlob)"/>
+      <circle cx="370" cy="610" r="145" fill="#3b82f6" opacity="0.50" filter="url(#dr_blurBlob)"/>
+      <!-- Frosted Overlay -->
+      <circle cx="512" cy="452" r="330" fill="#ffffff" opacity="0.30"/>
+      <!-- Spekularer Glanz -->
+      <ellipse cx="430" cy="300" rx="230" ry="120" fill="url(#dr_spec)" filter="url(#dr_blurSm)"/>
+    </g>
+    <!-- Glas-Rand -->
+    <circle cx="512" cy="452" r="330" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="10"/>
+    <circle cx="512" cy="452" r="316" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+  </g>
+
+  <!-- ===== Symbol: Notizbuch mit Sprechblase ===== -->
+  <g transform="translate(512 452)">
+    <!-- Notizbuch -->
+    <g transform="rotate(-6)">
+      <rect x="-150" y="-105" width="260" height="230" rx="26" fill="url(#dr_book)" stroke="#9db4cc" stroke-width="5"/>
+      <rect x="-150" y="-105" width="34" height="230" rx="16" fill="url(#dr_bookSpine)"/>
+      <g stroke="#c3d3e4" stroke-width="7" stroke-linecap="round">
+        <line x1="-92" y1="-52" x2="76" y2="-52"/>
+        <line x1="-92" y1="-14" x2="76" y2="-14"/>
+        <line x1="-92" y1="24" x2="48" y2="24"/>
+        <line x1="-92" y1="62" x2="76" y2="62"/>
+      </g>
+    </g>
+    <!-- Sprechblase -->
+    <g transform="translate(88 -92)">
+      <path d="M -78 -52 h156 a24 24 0 0 1 24 24 v52 a24 24 0 0 1 -24 24 h-96 l-38 34 v-34 h-22 a24 24 0 0 1 -24 -24 v-52 a24 24 0 0 1 24 -24 z"
+            fill="#ffffff" fill-opacity="0.92" stroke="#8fa9c4" stroke-width="5"/>
+      <!-- 4 Kategorienpunkte -->
+      <circle cx="-42" cy="0" r="17" fill="url(#dr_gGreen)"/>
+      <circle cx="-2"  cy="0" r="17" fill="url(#dr_gRed)"/>
+      <circle cx="38"  cy="0" r="17" fill="url(#dr_gYellow)"/>
+      <circle cx="78"  cy="0" r="17" fill="url(#dr_gBlue)"/>
+    </g>
+  </g>
+
+  <!-- ===== Schriftzug ===== -->
+  <text x="625.4" y="908" text-anchor="middle"
+        font-family="Montserrat, Segoe UI, DejaVu Sans, sans-serif"
+        font-size="106" font-weight="800" letter-spacing="2">
+    <tspan fill="#16a34a">L</tspan><tspan fill="#2f4a68">og</tspan><tspan fill="#eab308">B</tspan><tspan fill="#2f4a68">uch</tspan><tspan dx="55"> </tspan><tspan fill="#111827" font-size="53">HARBI</tspan>
+  </text>
+  <text x="512" y="985" text-anchor="middle"
+        font-family="Montserrat, Segoe UI, DejaVu Sans, sans-serif"
+        font-size="34" font-weight="500" letter-spacing="6">
+    <tspan fill="#dc2626">VORFALLMELDER</tspan><tspan fill="#6d84a0"> UND </tspan><tspan fill="#2563eb">DOKUMENTATION</tspan>
+  </text>
+</svg></div>
+
+<div id="druckBereich"></div>
+
+<div id="meldung" role="status"></div>
+
+<script>
+"use strict";
+/* ================= Konfiguration ================= */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxSANH91HNwnCeQllSMFhaoq5zH68FhjT8w53N79WiWVzPa9VNI842bEOf8NRjKX4NB/exec';
+const PASSWORT_SB = "1971";
+
+const SCHUELERLISTE = [
+  "Amuzu, Prince","Arfe, Selya","Bernsdorf, Emily","Beskardes (Beşkardeş), Efe",
+  "Dagtekin (Dağtekin), Ahmet","El Arrag, Hidaya","El Yachaoui, Moussa","Faizi, Fereshte",
+  "Galali, Bahoz","Große, Jayden","Hafiane, Yassmine","Kremsier, Philipp",
+  "Kusi Oppong, Jayden","Labahn, Fabienne","Mehmed, Neriman","Mpanzu, Ambrósio",
+  "Othman, Helin","Pawlak, Alisha","Raulf, Celina","Saighani, Sorosch",
+  "Sarpong, Susana","Schwarzbrunn, Cheyenne","Shaker, Shaker","Shutcha, Amour",
+  "Strek, Emilia Sophie","Tserkovna, Alisa","Ural, Umut"
+];
+const ARTE = [
+  { wert:"Inklusion", farbe:"gruen" },
+  { wert:"Vorfallmelder", farbe:"rot" },
+  { wert:"Elterngespräch", farbe:"gelb" },
+  { wert:"Lernentwicklungsplanung", farbe:"violett" },
+  { wert:"Schülerbesonderheit", farbe:"blau" }
+];
+const ARTE_SUCHE = ARTE.filter(a => a.wert !== 'Schülerbesonderheit'); // inkl. Lernentwicklungsplanung, weiterhin ohne Schülerbesonderheit
+const NACHRICHT_ERGAENZBAR = ['Inklusion', 'Vorfallmelder', 'Elterngespräch'];
+const SONDER = [
+  { wert:"BUT", farbe:"gruen" }, { wert:"Förderbedarf", farbe:"orange" },
+  { wert:"LRS", farbe:"violett" }, { wert:"Nachteilsausgleich", farbe:"petrol" },
+  { wert:"Merkmal", farbe:"blau" }
+];
+const FOERDER = ["LE","GE","ESE","SQ","KME","ASS"];
+const FARBE_KLASSE = { gruen:"k-gruen", rot:"k-rot", gelb:"k-gelb", blau:"k-blau", violett:"k-violett" };
+
+/* ================= Zustand ================= */
+let zustand = {
+  modus:null, kuerzel:"", schulfach:"", art:"", artFarbe:"",
+  sbFreigeschaltet:false, sonderTyp:"", sonderWert:"",
+  schuelerAuswahl:[], datum:"", klasse:"",
+  anhaenge:[], anhangFehler:false, schuelerBlinkAus:false
+};
+let letzteEintraege = [];
+let letzteTreffer = [];
+
+/* ================= Hilfsfunktionen ================= */
+function el(tag, attrs, parent){
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function zeigeMeldung(text, opt){
+  opt = opt || {};
+  const m = document.getElementById('meldung');
+  m.textContent = text;
+  m.className = 'aktiv' + (opt.blinkend !== false ? ' blinkend' : '') + (opt.fehler ? ' fehler' : '');
+  clearTimeout(m._t);
+  if (!opt.dauerhaft) m._t = setTimeout(()=>{ m.className=''; m.textContent=''; }, opt.ms || 4000);
+}
+function berechneKlasse(isoDatum){
+  const d = new Date(isoDatum + "T00:00:00");
+  const jahr = d.getFullYear(), monat = d.getMonth(), tag = d.getDate(); // Monat 0-basiert
+  // Klassenwechsel jeweils am 30.07.; Buchstabe C bleibt bestehen (exakt nach Anweisung Abschnitt 6)
+  let stufe = 6 + (jahr - 2027) + ((monat > 6 || (monat === 6 && tag >= 30)) ? 1 : 0);
+  if (stufe < 1) stufe = 1;
+  return stufe + "C";
+}
+function isoZuDeutsch(d){
+  if(!d) return "";
+  d = String(d).trim();
+  let m = d.match(/(\d{4})-(\d{2})-(\d{2})/);            // ISO, auch mit Zeitanteil
+  if (m) return m[3]+"."+m[2]+"."+m[1];
+  if (/^\d{2}\.\d{2}\.\d{4}/.test(d)) return d;         // bereits TT.MM.JJJJ
+  const dt = new Date(d);                                    // z. B. "Tue Nov 25 2025 09:00:00 GMT+0100 ..."
+  if (!isNaN(dt)) return String(dt.getDate()).padStart(2,'0') + "." + String(dt.getMonth()+1).padStart(2,'0') + "." + dt.getFullYear();
+  return d;
+}
+function alsIsoDatum(d){
+  d = String(d || '').trim();
+  var m = d.match(/^(\d{4})-(\d{2})-(\d{2})/);   // ISO JJJJ-MM-TT
+  if (m) return m[1]+'-'+m[2]+'-'+m[3];
+  m = d.match(/^(\d{2})\.(\d{2})\.(\d{4})/);   // TT.MM.JJJJ
+  if (m) return m[3]+'-'+m[2]+'-'+m[1];
+  var dt = new Date(d);                            // Sheet-Datumsobjekte, z. B. "Tue Nov 25 2025 ..."
+  if (!isNaN(dt)) return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+  return d;
+}
+function farbeZuRand(farbe){ return farbe ? "rand-"+farbe : ""; }
+
+/* ============ Eigene Dropdown-Komponente ============ */
+function setzeFeldStatus(feld, ausgefuellt, optional){
+  if (!feld) return;
+  feld.classList.remove('feld-blink');
+  feld.classList.toggle('feld-ok', !!ausgefuellt);
+  feld.classList.toggle('blinkt', !ausgefuellt && !optional);
+}
+
+/* opts: { label, placeholder, optionen:[{wert, farbe, gesperrt, freigeschaltet}],
+   multi, onChange(ausgewaehltArray) } */
+function erstelleDropdown(parent, opts){
+  const feld = el('div', {class:'feld'}, parent);
+  if (opts.label) el('label', {class:'feldlabel'}, feld).textContent = opts.label;
+  const dd = el('div', {class:'dd'}, feld);
+  const btn = el('button', {type:'button', class:'dd-btn blinkt'}, dd);
+  btn.textContent = opts.placeholder || "--- bitte wählen ---";
+  const liste = el('div', {class:'dd-liste', role:'listbox'}, dd);
+  const auswahl = [];
+
+  opts.optionen.forEach(opt=>{
+    const o = el('div', {class:'dd-opt', role:'option', tabindex:'0'}, liste);
+    o.dataset.wert = opt.wert;
+    if (opt.farbe) o.dataset.farbe = opt.farbe;
+    if (opt.gesperrt) o.classList.add('gesperrt');
+    if (opt.freigeschaltet) o.classList.add('freigeschaltet');
+    if (opt.inaktivIf ? opt.inaktivIf() : opt.inaktiv) o.classList.add('inaktiv');
+    if (opts.multi) {
+      const ck = el('input', {type:'checkbox', class:'dd-ck'}, o);
+      ck.addEventListener('click', e=>e.stopPropagation());
+      ck.addEventListener('change', ()=>{
+        if (ck.checked) { if(!auswahl.includes(opt.wert)) auswahl.push(opt.wert); }
+        else { const i = auswahl.indexOf(opt.wert); if(i>-1) auswahl.splice(i,1); }
+        o.classList.toggle('ausgewaehlt', ck.checked);
+        btn.textContent = auswahl.length ? auswahl.join("; ") : (opts.placeholder || "--- bitte wählen ---");
+        setzeFeldStatus(btn, auswahl.length > 0);
+        opts.onChange(auswahl.slice());
+      });
+      o.appendChild(document.createTextNode(opt.wert));
+    } else {
+      o.textContent = opt.wert;
+      o.addEventListener('keydown', e=>{
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); o.click(); }
+      });
+      o.addEventListener('click', ()=>{
+        if (opt.inaktivIf ? opt.inaktivIf() : opt.inaktiv) return; // ohne GUB: Eintrag ohne Funktion
+        auswahl.length = 0; auswahl.push(opt.wert);
+        liste.querySelectorAll('.dd-opt').forEach(x=>x.classList.remove('ausgewaehlt'));
+        o.classList.add('ausgewaehlt');
+        btn.textContent = opt.wert;
+        setzeFeldStatus(btn, true);
+        dd.classList.remove('auf');
+        opts.onChange(auswahl.slice());
+      });
+    }
+  });
+
+  btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    // Inaktiv-Status aller Optionen frisch pruefen (z. B. Lernentwicklungsplanung erst ab Kürzel GUB)
+    opts.optionen.forEach(o=>{
+      const elO = liste.querySelector('[data-wert="'+o.wert+'"]');
+      if (elO) elO.classList.toggle('inaktiv', o.inaktivIf ? o.inaktivIf() : !!o.inaktiv);
+    });
+    document.querySelectorAll('.dd.auf').forEach(x=>{ if(x!==dd) x.classList.remove('auf'); });
+    dd.classList.toggle('auf');
+  });
+  dd.addEventListener('keydown', e=>{
+    if (e.key === 'Escape') dd.classList.remove('auf');
+  });
+  return {
+    element: dd, btn, auswahl,
+    setzeBtnText(t){ btn.textContent = t; },
+    setzeRand(farbe){
+      const status = ['blinkt','feld-ok','feld-blink','rot-text'].filter(k=>btn.classList.contains(k));
+      btn.className = 'dd-btn' + (farbe ? ' rand-'+farbe : '');
+      status.forEach(k=>btn.classList.add(k));
+    },
+    markiereFreigeschaltet(wert){
+      const o = liste.querySelector('[data-wert="'+wert+'"]');
+      if (o){ o.classList.remove('gesperrt'); o.classList.add('freigeschaltet'); }
+      btn.classList.add('rot-text');
+    },
+    reset(){
+      auswahl.length = 0;
+      btn.textContent = opts.placeholder || "--- bitte wählen ---";
+      btn.className = 'dd-btn blinkt';
+      liste.querySelectorAll('.dd-opt').forEach(x=>x.classList.remove('ausgewaehlt'));
+      liste.querySelectorAll('.dd-ck').forEach(c=>c.checked=false);
+    },
+    wert(){ return auswahl.slice(); }
+  };
+}
+document.addEventListener('click', e=>{
+  if (!e.target.closest('.dd')) document.querySelectorAll('.dd.auf').forEach(x=>x.classList.remove('auf'));
+});
+
+/* ================= Themenauswahl und Zwei-Spalten-Ansicht ================= */
+const themenAuswahl = document.getElementById('themenAuswahl');
+let eingabeBegonnen = false;
+let abfrageGestartet = false;
+let notenkonferenzAktiv = false;
+
+const THEMEN_HINWEISE = {
+  eingeben: 'Neuen Eintrag erstellen – Schritt für Schritt durchs Menü!',
+  abrufen: 'Einträge suchen und gefundene Daten direkt ergänzen oder erweitern!'
+};
+let themenHinweisTimer = null;
+const themenDropdown = el('div', {id:'themenDropdown', class:'dd'});
+const themenDropdownButton = el('button', {
+  type:'button', id:'themenDropdownButton', class:'dd-btn blinkt',
+  'aria-haspopup':'listbox', 'aria-expanded':'false', 'aria-label':'Thema auswählen'
+}, themenDropdown);
+const themenDropdownListe = el('div', {class:'dd-liste', role:'listbox', 'aria-label':'Themen'}, themenDropdown);
+themenAuswahl.classList.add('versteckt');
+themenAuswahl.parentElement.insertBefore(themenDropdown, themenAuswahl.nextSibling);
+
+function zeigeThemenHinweis(wert){
+  clearTimeout(themenHinweisTimer);
+  const hinweis = document.getElementById('themenHinweis');
+  const text = THEMEN_HINWEISE[wert] || '';
+  hinweis.textContent = text;
+  hinweis.classList.remove('blinkend');
+  hinweis.classList.toggle('versteckt', !text);
+  if (text){
+    void hinweis.offsetWidth;
+    hinweis.classList.add('blinkend');
+    themenHinweisTimer = setTimeout(()=>{
+      hinweis.classList.add('versteckt');
+      hinweis.classList.remove('blinkend');
+      hinweis.textContent = '';
+    }, 5000);
+  }
+}
+
+function themenDropdownSynchronisieren(){
+  const wert = themenAuswahl.value;
+  const gewaehlt = [...themenAuswahl.options].find(o=>o.value === wert) || themenAuswahl.options[0];
+  themenDropdownButton.textContent = gewaehlt ? gewaehlt.textContent : '--- bitte wählen ---';
+  themenDropdownButton.classList.toggle('blinkt', !wert);
+  themenDropdownButton.classList.toggle('feld-ok', !!wert);
+  themenDropdownListe.querySelectorAll('.dd-opt').forEach(o=>{
+    const aktiv = o.dataset.wert === wert;
+    o.classList.toggle('ausgewaehlt', aktiv);
+    o.setAttribute('aria-selected', aktiv ? 'true' : 'false');
+  });
+}
+
+function schliesseThemenDropdown(mitFokus){
+  themenDropdown.classList.remove('auf');
+  themenDropdownButton.setAttribute('aria-expanded', 'false');
+  if (mitFokus) themenDropdownButton.focus();
+}
+
+[...themenAuswahl.options].forEach((option, index, optionen)=>{
+  const eintrag = el('button', {
+    type:'button', class:'dd-opt', role:'option', tabindex:'-1',
+    'data-wert':option.value, 'aria-selected':'false'
+  }, themenDropdownListe);
+  eintrag.textContent = option.textContent;
+
+  const hinweisZeigen = ()=>zeigeThemenHinweis(option.value);
+  eintrag.addEventListener('pointerenter', e=>{
+    if (e.pointerType === 'mouse') hinweisZeigen();
+  });
+  eintrag.addEventListener('pointerdown', e=>{
+    if (e.pointerType !== 'mouse') hinweisZeigen();
+  });
+  eintrag.addEventListener('focus', hinweisZeigen);
+  eintrag.addEventListener('click', ()=>{
+    hinweisZeigen();
+    themenAuswahl.value = option.value;
+    schliesseThemenDropdown(true);
+    themenDropdownSynchronisieren();
+    themenAuswahl.dispatchEvent(new Event('change', {bubbles:true}));
+  });
+  eintrag.addEventListener('keydown', e=>{
+    if (e.key === 'Escape'){
+      e.preventDefault();
+      schliesseThemenDropdown(true);
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      const richtung = e.key === 'ArrowDown' ? 1 : -1;
+      const ziel = (index + richtung + optionen.length) % optionen.length;
+      themenDropdownListe.querySelectorAll('.dd-opt')[ziel].focus();
+    }
+  });
+});
+
+themenDropdownButton.addEventListener('click', ()=>{
+  const offen = themenDropdown.classList.toggle('auf');
+  themenDropdownButton.setAttribute('aria-expanded', offen ? 'true' : 'false');
+});
+themenDropdownButton.addEventListener('keydown', e=>{
+  if (e.key === 'ArrowDown'){
+    e.preventDefault();
+    themenDropdown.classList.add('auf');
+    themenDropdownButton.setAttribute('aria-expanded', 'true');
+    const ausgewaehlt = themenDropdownListe.querySelector('.dd-opt.ausgewaehlt') || themenDropdownListe.querySelector('.dd-opt');
+    if (ausgewaehlt) ausgewaehlt.focus();
+  } else if (e.key === 'Escape'){
+    schliesseThemenDropdown(false);
+  }
+});
+document.addEventListener('click', e=>{
+  if (!e.target.closest('#themenDropdown')) schliesseThemenDropdown(false);
+});
+themenDropdownSynchronisieren();
+
+function aktualisiereStartHinweis(){
+  // Waehrend der Eingabe bleibt die Starthilfe sichtbar; "Ergebnisse / Keine Suchergebnisse"
+  // erscheint erst nach einer tatsaechlich gestarteten Abfrage.
+  const zeigeStart = !notenkonferenzAktiv && !abfrageGestartet && letzteEintraege.length === 0;
+  document.getElementById('notenkonferenzBereich').classList.toggle('versteckt', !notenkonferenzAktiv);
+  document.getElementById('startHinweis').classList.toggle('versteckt', !zeigeStart);
+  document.getElementById('suchErgebnisBereich').classList.toggle('versteckt', zeigeStart || notenkonferenzAktiv);
+}
+
+document.getElementById('eingabeModus').addEventListener('input', ()=>{
+  eingabeBegonnen = true;
+  aktualisiereStartHinweis();
+});
+document.getElementById('eingabeModus').addEventListener('click', e=>{
+  if (!e.target.closest('.dd-opt')) return;
+  eingabeBegonnen = true;
+  aktualisiereStartHinweis();
+});
+
+function aktualisiereNavigation(){
+  const zeigeEingabe = zustand.modus === 'eingeben';
+  const zeigeAbfrage = zustand.modus === 'abfragen';
+  themenDropdownSynchronisieren();
+  document.getElementById('topContent').classList.toggle('versteckt', !zeigeEingabe);
+  document.getElementById('themenSucheKopf').classList.toggle('abfrage-aktiv', zeigeAbfrage);
+  document.getElementById('abfrageKriteriumNebenThema').classList.toggle('versteckt', !zeigeAbfrage);
+  document.getElementById('eingabeModus').classList.toggle('versteckt', !zeigeEingabe);
+  document.getElementById('abfrageBereich').classList.toggle('versteckt', !zeigeAbfrage);
+  document.getElementById('sucheModus').classList.toggle('versteckt', !zeigeAbfrage);
+  document.getElementById('bottomArea').classList.remove('versteckt');
+  aktualisiereStartHinweis();
+  document.getElementById('letzteEintraege').classList.toggle('versteckt', !zeigeEingabe || letzteEintraege.length === 0);
+}
+
+function startThemenAuswahl(){
+  zustand.modus = null;
+  eingabeBegonnen = false;
+  abfrageGestartet = false;
+  notenkonferenzAktiv = false;
+  themenAuswahl.value = '';
+  setzeFeldStatus(themenAuswahl, false);
+  aktualisiereNavigation();
+  if (!document.getElementById('zeileLehrer').hasChildNodes()) baueLehrerZeile();
+}
+
+themenAuswahl.addEventListener('change', ()=>{
+  setzeFeldStatus(themenAuswahl, !!themenAuswahl.value);
+  themenDropdownSynchronisieren();
+  if (themenAuswahl.value === 'eingeben') startEingabeModus();
+  else if (themenAuswahl.value === 'abrufen') startSucheModus();
+  else startThemenAuswahl();
+});
+
+/* ================= Notenkonferenz ================= */
+let notenkonferenzLaeuft = false;
+const notenkonferenzPin = document.getElementById('notenkonferenzPin');
+const notenkonferenzPinFehler = document.getElementById('notenkonferenzPinFehler');
+
+function notenkonferenzAnsichtZuruecksetzen(){
+  notenkonferenzPin.value = '';
+  notenkonferenzPinFehler.textContent = '';
+  document.getElementById('notenkonferenzPinBox').classList.remove('versteckt');
+  const anzahl = document.getElementById('nkAnzahl');
+  anzahl.textContent = '';
+  anzahl.classList.add('versteckt');
+  const ergebnis = document.getElementById('notenkonferenzErgebnis');
+  ergebnis.classList.add('versteckt');
+  ergebnis.innerHTML = '';
+}
+
+function starteNotenkonferenz(){
+  notenkonferenzAktiv = true;
+  notenkonferenzAnsichtZuruecksetzen();
+  aktualisiereStartHinweis();
+  setTimeout(()=>notenkonferenzPin.focus(), 50);
+}
+
+function beendeNotenkonferenz(){
+  notenkonferenzAktiv = false;
+  notenkonferenzAnsichtZuruecksetzen();
+  aktualisiereStartHinweis();
+}
+
+function nkEintraegeFuerSchueler(s){
+  const eintraege = [];
+  const hinzufuegen = (kategorie, eintrag, rang)=>{
+    if (eintrag) eintraege.push({kategorie, eintrag, rang});
+  };
+  hinzufuegen('🧩 Förderbedarf', s.foerderbedarf, 0);
+  hinzufuegen('✍️📖 LRS', s.lrs, 1);
+  hinzufuegen('🕒 Nachteilsausgleich', s.nachteilsausgleich, 2);
+  (s.merkmale || []).forEach(m=>hinzufuegen('◉ Merkmal', m, 3));
+  return eintraege.sort((a,b)=>
+    (nkDatumMillisekunden(b.eintrag.datum) - nkDatumMillisekunden(a.eintrag.datum)) ||
+    (a.rang - b.rang)
+  );
+}
+
+function notenkonferenzDarstellen(daten){
+  const box = document.getElementById('notenkonferenzErgebnis');
+  box.innerHTML = '';
+  const liste = Array.isArray(daten.schueler) ? daten.schueler : [];
+  const anzahl = document.getElementById('nkAnzahl');
+  anzahl.textContent = liste.length + ' Schüler in der Übersicht';
+  anzahl.classList.remove('versteckt');
+
+  if (!liste.length){
+    el('div', {class:'nk-leer'}, box).textContent = 'Keine Schüler mit den ausgewählten Schüler-ID-Angaben gefunden.';
+  } else {
+    const scroll = el('div', {class:'nk-tabellen-scroll'}, box);
+    const tabelle = el('table', {class:'nk-tabelle', 'aria-label':'Notenkonferenz: Schülerbesonderheiten chronologisch'}, scroll);
+    const kopf = el('thead', {}, tabelle);
+    const kopfzeile = el('tr', {}, kopf);
+    ['Schüler', 'Datum', 'Kategorie', 'Wert / Information'].forEach(text=>{
+      el('th', {scope:'col'}, kopfzeile).textContent = text;
+    });
+
+    liste.forEach(s=>{
+      const eintraege = nkEintraegeFuerSchueler(s);
+      if (!eintraege.length) return;
+      const gruppe = el('tbody', {}, tabelle);
+      eintraege.forEach((eintrag, index)=>{
+        const zeile = el('tr', {}, gruppe);
+        if (index === 0){
+          const name = el('th', {scope:'rowgroup', rowspan:String(eintraege.length)}, zeile);
+          name.textContent = s.schueler;
+        }
+        el('td', {class:'nk-datum'}, zeile).textContent = eintrag.eintrag.datum || '—';
+        el('td', {class:'nk-kategorie'}, zeile).textContent = eintrag.kategorie;
+        const angaben = el('td', {}, zeile);
+        const wert = String(eintrag.eintrag.wert || '');
+        const info = String(eintrag.eintrag.info || '');
+        if (wert) el('span', {class:'nk-wert'}, angaben).textContent = wert;
+        if (info) el('span', {class:'nk-info'}, angaben).textContent = info;
+        if (!wert && !info) el('span', {class:'nk-wert'}, angaben).textContent = 'Vorhanden';
+      });
+    });
+  }
+
+  document.getElementById('notenkonferenzPinBox').classList.add('versteckt');
+  box.classList.remove('versteckt');
+}
+
+function nkDatumMillisekunden(datum){
+  const m = String(datum || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  return m ? Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : 0;
+}
+
+/* Kompatibilitaet mit einer noch nicht neu bereitgestellten Code.gs:
+   eine vorhandene Lesesuche statt vieler Einzelabfragen; kein Schreibzugriff. */
+function notenkonferenzAusBesonderheiten(treffer){
+  const typen = ['Förderbedarf', 'LRS', 'Nachteilsausgleich', 'Merkmal'];
+  const schuelerMap = new Map();
+  const sortiert = (Array.isArray(treffer) ? treffer : []).slice().sort((a,b)=>
+    (nkDatumMillisekunden(a.datum) - nkDatumMillisekunden(b.datum)) ||
+    (Number(a.zeile || 0) - Number(b.zeile || 0))
+  );
+
+  sortiert.forEach(t=>{
+    const typ = String(t.sonderTyp || '');
+    if (t.art !== 'Schülerbesonderheit' || !typen.includes(typ)) return;
+    const namen = [...new Set(
+      (String(t.schueler || '') + ';' + String(t.merkmalSchueler || ''))
+        .split(';').map(n=>n.trim()).filter(Boolean)
+    )];
+    const wert = {
+      wert: String(t.sonderWert || ''),
+      datum: String(t.datum || ''),
+      info: String(t.nachricht || t.planung || '')
+    };
+
+    namen.forEach(name=>{
+      if (!schuelerMap.has(name)) schuelerMap.set(name, {
+        schueler:name, foerderbedarf:null, lrs:null, nachteilsausgleich:null, merkmale:[]
+      });
+      const s = schuelerMap.get(name);
+      if (typ === 'Förderbedarf') s.foerderbedarf = wert;
+      else if (typ === 'LRS') s.lrs = wert;
+      else if (typ === 'Nachteilsausgleich') s.nachteilsausgleich = wert;
+      else s.merkmale.push(wert);
+    });
+  });
+
+  return [...schuelerMap.values()].sort((a,b)=>a.schueler.localeCompare(b.schueler, 'de'));
+}
+
+async function notenkonferenzKompatibilitaet(pin, signal){
+  if (pin !== PASSWORT_SB) throw new Error('Falsche PIN!');
+  const url = SCRIPT_URL + '?modus=art&wert=' + encodeURIComponent('Schülerbesonderheit');
+  const res = await fetch(url, {signal});
+  const text = await res.text();
+  let daten;
+  try { daten = JSON.parse(text); }
+  catch(e){ throw new Error('Das Script hat keine gültige Antwort gesendet.'); }
+  if (daten.fehler) throw new Error(daten.fehler);
+  const schueler = notenkonferenzAusBesonderheiten(daten.treffer);
+  return {ok:true, anzahl:schueler.length, schueler};
+}
+
+async function notenkonferenzLaden(){
+  if (notenkonferenzLaeuft) return;
+  const pin = notenkonferenzPin.value.trim();
+  notenkonferenzPinFehler.textContent = '';
+  if (!/^\d{4}$/.test(pin)){
+    notenkonferenzPinFehler.textContent = 'Falsche PIN!';
+    notenkonferenzPin.focus();
+    return;
+  }
+
+  const btn = document.getElementById('btnNotenkonferenzLaden');
+  notenkonferenzLaeuft = true;
+  btn.disabled = true;
+  btn.textContent = 'PIN wird geprüft …';
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 30000);
+
+  try {
+    const url = SCRIPT_URL + '?aktion=notenkonferenz&pin=' + encodeURIComponent(pin);
+    const res = await fetch(url, {signal:ctrl.signal});
+    const text = await res.text();
+    let daten;
+    try { daten = JSON.parse(text); }
+    catch(e){ throw new Error('Das Script hat keine gültige Antwort gesendet.'); }
+    if (daten.fehler === 'Die Parameter modus und wert sind erforderlich.') {
+      btn.textContent = 'Übersicht wird geladen …';
+      daten = await notenkonferenzKompatibilitaet(pin, ctrl.signal);
+    } else if (daten.fehler) {
+      throw new Error(daten.fehler);
+    }
+    if (!Array.isArray(daten.schueler)) throw new Error('Die Übersicht konnte nicht gelesen werden.');
+    notenkonferenzDarstellen(daten);
+    notenkonferenzPin.value = '';
+  } catch(err){
+    const pinFalsch = /pin/i.test(err.message || '') && /falsch/i.test(err.message || '');
+    notenkonferenzPinFehler.textContent = err.name === 'AbortError'
+      ? 'Die Abfrage dauert zu lange. Bitte erneut versuchen.'
+      : (pinFalsch ? 'Falsche PIN!' : err.message);
+    notenkonferenzPin.focus();
+    notenkonferenzPin.select();
+  } finally {
+    clearTimeout(timer);
+    notenkonferenzLaeuft = false;
+    btn.disabled = false;
+    btn.textContent = 'Übersicht anzeigen';
+  }
+}
+
+document.getElementById('btnNotenkonferenz').addEventListener('click', starteNotenkonferenz);
+document.getElementById('btnNotenkonferenzSchliessen').addEventListener('click', beendeNotenkonferenz);
+document.getElementById('btnNotenkonferenzLaden').addEventListener('click', notenkonferenzLaden);
+notenkonferenzPin.addEventListener('input', ()=>{
+  notenkonferenzPin.value = notenkonferenzPin.value.replace(/\D/g, '').slice(0, 4);
+  notenkonferenzPinFehler.textContent = '';
+});
+notenkonferenzPin.addEventListener('keydown', e=>{
+  if (e.key === 'Enter') notenkonferenzLaden();
+});
+
+/* ================= EINGABEMODUS ================= */
+let ddArt, ddSonder, ddUnter, ddSchueler;
+
+function startEingabeModus(){
+  notenkonferenzAktiv = false;
+  zustand.modus = 'eingeben';
+  themenAuswahl.value = 'eingeben';
+  setzeFeldStatus(themenAuswahl, true);
+  aktualisiereNavigation();
+  document.getElementById('suchKriteriumZeile').classList.add('sichtbar');
+  if (!document.getElementById('zeileLehrer').hasChildNodes()) baueLehrerZeile();
+  document.getElementById('kuerzelInp').focus();
+}
+function baueLehrerZeile(){
+  const zeile = document.getElementById('zeileLehrer');
+  zeile.innerHTML = '';
+  const gruppe = el('div', {class:'feldgruppe'}, zeile);
+
+  // Lehrerkuerzel
+  const f1 = el('div', {class:'feld'}, gruppe);
+  el('label', {class:'feldlabel', for:'kuerzelInp'}, f1).textContent = 'Lehrerkürzel';
+  const inp = el('input', {type:'text', id:'kuerzelInp', class:'blinkt', maxlength:'4', autocomplete:'off', spellcheck:'false'}, f1);
+  inp.addEventListener('input', ()=>{
+    inp.value = inp.value.toUpperCase().replace(/[^A-Z]/g,'');
+    setzeFeldStatus(inp, inp.value.trim().length >= 2 && inp.value.trim().length <= 4);
+  });
+  inp.addEventListener('keydown', e=>{
+    if (e.key === 'Enter'){
+      const v = inp.value.trim();
+      if (v.length < 2 || v.length > 4){ zeigeMeldung('Bitte 2 bis 4 Buchstaben eingeben.', {fehler:true}); return; }
+      e.preventDefault();
+      zustand.kuerzel = v;
+      setzeFeldStatus(inp, true);
+      baueSchulfach(gruppe);
+    }
+  });
+  inp.focus();
+}
+function baueSchulfach(gruppe){
+  if (document.getElementById('fachInp')) return;
+  const f2 = el('div', {class:'feld'}, gruppe);
+  el('label', {class:'feldlabel', for:'fachInp'}, f2).textContent = 'Schulfach/Funktion';
+  const inp = el('input', {type:'text', id:'fachInp', class:'blinkt', autocomplete:'off', spellcheck:'false'}, f2);
+  inp.addEventListener('input', ()=>setzeFeldStatus(inp, !!inp.value.trim()));
+  inp.addEventListener('keydown', e=>{
+    if (e.key === 'Enter'){
+      const v = inp.value.trim();
+      if (!v){ zeigeMeldung('Bitte Schulfach/Funktion eingeben.', {fehler:true}); return; }
+      e.preventDefault();
+      zustand.schulfach = v; // keine Grossschreibungspflicht
+      setzeFeldStatus(inp, true);
+      baueArtDropdown();
+    }
+  });
+  inp.focus();
+}
+
+/* --- Art des Eintrags (eigene Dropdown-Komponente) --- */
+function baueArtDropdown(){
+  if (ddArt) return;
+  const zeile = document.getElementById('zeileArt');
+  ddArt = erstelleDropdown(zeile, {
+    label: 'Art des Eintrags',
+    placeholder: '--- bitte wählen ---',
+    optionen: ARTE.map(a=>({ wert:a.wert, farbe:a.farbe,
+      gesperrt: a.wert==='Schülerbesonderheit' && !zustand.sbFreigeschaltet,
+      freigeschaltet: a.wert==='Schülerbesonderheit' && zustand.sbFreigeschaltet,
+      inaktivIf: a.wert==='Lernentwicklungsplanung' ? () => zustand.kuerzel !== 'GUB' : null })),
+    onChange(arr){
+      const wert = arr[0];
+      if (wert === 'Schülerbesonderheit' && !zustand.sbFreigeschaltet){
+        zeigeMeldung("'Schülerbesonderheit' erfordert ein Passwort");
+        bauePasswortfeld();
+        ddArt.auswahl.length = 0;
+        ddArt.setzeBtnText('--- bitte wählen ---');
+        setzeFeldStatus(ddArt.btn, false);
+        return;
+      }
+      zustand.art = wert;
+      zustand.artFarbe = (ARTE.find(a=>a.wert===wert)||{}).farbe || '';
+      ddArt.setzeRand(zustand.artFarbe);
+      if (zustand.artFarbe === 'blau') ddArt.btn.classList.add('rot-text');
+      entfernePasswortfeld();
+      if (wert === 'Lernentwicklungsplanung'){
+        entferneSonderauswahl();
+        zeigeDreiFelder(true);   // drei Felder (Planung/Maßnahme/Beobachtung) statt Infofeld
+      } else {
+        zeigeDreiFelder(false);
+        if (wert === 'Schülerbesonderheit') baueSonderauswahl();
+        else { entferneSonderauswahl(); }
+      }
+      baueDatumZeile();
+      pruefeVollstaendig();
+    }
+  });
+}
+
+/* --- Passwortabfrage --- */
+function bauePasswortfeld(){
+  if (document.getElementById('passwortFeld')) return;
+  const zeile = document.getElementById('zeileArt');
+  const f = el('div', {class:'feld', id:'passwortFeld'}, zeile);
+  el('label', {class:'feldlabel', for:'pwInp'}, f).textContent = 'Passwort';
+  const pw = el('input', {type:'password', id:'pwInp', class:'blinkt', placeholder:'****', maxlength:'10', autocomplete:'off'}, f);
+  pw.addEventListener('input', ()=>setzeFeldStatus(pw, !!pw.value));
+  pw.addEventListener('keydown', e=>{
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      if (pw.value === PASSWORT_SB){
+        zustand.sbFreigeschaltet = true;
+        entfernePasswortfeld();
+        ddArt.markiereFreigeschaltet('Schülerbesonderheit');
+        ddArt.setzeRand('blau');
+        setzeFeldStatus(ddArt.btn, true);
+        ddArt.btn.textContent = 'Schülerbesonderheit';
+        ddArt.auswahl.length = 0; ddArt.auswahl.push('Schülerbesonderheit');
+        zustand.art = 'Schülerbesonderheit'; zustand.artFarbe = 'blau';
+        zeigeMeldung("Berechtigung für 'Schülerbesonderheit' freigeschaltet");
+        baueSonderauswahl();
+        baueDatumZeile();
+      } else {
+        setzeFeldStatus(pw, false);
+        zeigeMeldung('Falsches Passwort.', {fehler:true, dauerhaft:true});
+      }
+    }
+  });
+  pw.focus();
+}
+function entfernePasswortfeld(){
+  const f = document.getElementById('passwortFeld');
+  if (f) f.remove();
+}
+
+/* --- Lernentwicklungsplanung: drei Felder statt Infofeld --- */
+function zeigeDreiFelder(aktiv){
+  document.getElementById('dreiFelder').classList.toggle('versteckt', !aktiv);
+  document.getElementById('infofeldFeld').style.display = aktiv ? 'none' : '';
+  ['feldPlanung','feldMassnahme','feldBeobachtung'].forEach(id=>{
+    const ta = document.getElementById(id);
+    if (aktiv) pflichtStatus(ta);
+    else ta.classList.remove('blinkt','feld-blink','feld-ok'); // Zustand vollständig zurücksetzen
+  });
+}
+/* rot blinkend (< 5 Zeichen) oder grün (>= 5 Zeichen) */
+function pflichtStatus(ta){
+  setzeFeldStatus(ta, ta.value.trim().length >= 5);
+}
+function dreiFelderWerte(){
+  return {
+    planung: document.getElementById('feldPlanung').value.trim(),
+    massnahme: document.getElementById('feldMassnahme').value.trim(),
+    beobachtung: document.getElementById('feldBeobachtung').value.trim()
+  };
+}
+
+/* --- Datum / Klasse / Schueler --- */
+function baueDatumZeile(){
+  const zeile = document.getElementById('zeileDatum');
+  if (!zustand.art) return;
+  if (document.getElementById('datumInp')) return; // vorhandene Eingaben nicht verwerfen
+  zeile.innerHTML = '';
+
+  const f1 = el('div', {class:'feld datum-feld'}, zeile);
+  el('label', {class:'feldlabel', for:'datumInp'}, f1).textContent = 'Datum des Eintrags';
+  const datum = el('input', {type:'date', id:'datumInp', class:'blinkt'}, f1);
+  datum.addEventListener('change', ()=>{
+    setzeFeldStatus(datum, !!datum.value);
+    if (!datum.value) return;
+    zustand.datum = datum.value;
+    zustand.klasse = berechneKlasse(datum.value);
+    baueSchuelerDropdown();
+    pruefeVollstaendig();
+  });
+}
+function baueSchuelerDropdown(){
+  if (ddSchueler) ddSchueler.element.closest('.feld').remove();
+  const zeile = document.getElementById('zeileDatum');
+  ddSchueler = erstelleDropdown(zeile, {
+    label: 'Schüler (Mehrfachauswahl möglich)',
+    placeholder: '--- bitte wählen ---',
+    multi: true,
+    optionen: SCHUELERLISTE.map(s=>({wert:s})),
+    onChange(arr){
+      zustand.schuelerAuswahl = arr;
+      if (arr.length && !zustand.schuelerBlinkAus){
+        zustand.schuelerBlinkAus = true; // Blinken endet dauerhaft bis Reset
+        ddSchueler.btn.classList.remove('blinkt');
+      }
+      if (arr.length && ddSchueler.btn.classList.contains('blinkt')) ddSchueler.btn.classList.remove('blinkt');
+      pruefeVollstaendig();
+    }
+  });
+  if (!zustand.schuelerBlinkAus) ddSchueler.btn.classList.add('blinkt');
+}
+
+/* --- Sonderauswahl --- */
+function baueSonderauswahl(){
+  entferneSonderauswahl(true);
+  const zeile = document.getElementById('zeileSonder');
+  ddSonder = erstelleDropdown(zeile, {
+    label: 'Sonderauswahl',
+    placeholder: '--- bitte wählen ---',
+    optionen: SONDER.map(s=>({wert:s.wert, farbe:s.farbe})),
+    onChange(arr){
+      const wert = arr[0];
+      zustand.sonderTyp = wert || '';
+      zustand.sonderWert = '';
+      ddSonder.setzeRand((SONDER.find(s=>s.wert===wert)||{}).farbe || '');
+      baueUnterauswahl(wert);
+      pruefeVollstaentlichUndAktualisiere();
+    }
+  });
+}
+function entferneSonderauswahl(beibehalten){
+  const zeile = document.getElementById('zeileSonder');
+  zeile.innerHTML = '';
+  ddSonder = null; ddUnter = null;
+  zustand.sonderTyp = ''; zustand.sonderWert = '';
+}
+function baueUnterauswahl(typ){
+  if (ddUnter) { ddUnter.element.closest('.feld').remove(); ddUnter = null; }
+  if (!typ || typ === 'Merkmal') { pruefeVollstaentlichUndAktualisiere(); return; }
+  const zeile = document.getElementById('zeileSonder');
+
+  if (typ === 'BUT' || typ === 'LRS'){
+    ddUnter = erstelleDropdown(zeile, {
+      label: typ, placeholder: '--- bitte wählen ---',
+      optionen: [{wert:'Ja'},{wert:'Nein'}],
+      onChange(arr){ zustand.sonderWert = arr[0] || ''; pruefeVollstaentlichUndAktualisiere(); }
+    });
+  } else if (typ === 'Nachteilsausgleich'){
+    ddUnter = erstelleDropdown(zeile, {
+      label: 'Nachteilsausgleich', placeholder: '--- bitte wählen ---',
+      optionen: [{wert:'Gewährt'},{wert:'Aufgehoben'}],
+      onChange(arr){ zustand.sonderWert = arr[0] || ''; pruefeVollstaentlichUndAktualisiere(); }
+    });
+  } else if (typ === 'Förderbedarf'){
+    ddUnter = erstelleDropdown(zeile, {
+      label: 'Förderbedarf', placeholder: '--- bitte wählen ---', multi: true,
+      optionen: FOERDER.map(f=>({wert:f})),
+      onChange(arr){ zustand.sonderWert = arr.join("; "); pruefeVollstaentlichUndAktualisiere(); }
+    });
+  }
+}
+function pruefeVollstaentlichUndAktualisiere(){ pruefeVollstaendig(); }
+
+/* --- Vollstaendigkeitspruefung: Infofeld + Anhang freischalten --- */
+function istVollstaendig(){
+  if (!zustand.art || !zustand.datum) return false;
+  if (zustand.schuelerAuswahl.length === 0) return false;
+  if (zustand.art === 'Schülerbesonderheit'){
+    if (!zustand.sonderTyp) return false;
+    if (zustand.sonderTyp !== 'Merkmal' && !zustand.sonderWert) return false;
+    // Merkmal: Schueler bereits ueber Feld Schueler gewaehlt
+  }
+  return true;
+}
+function pruefeVollstaendig(){
+  const block = document.getElementById('infoBlock');
+  if (istVollstaendig()){
+    block.classList.add('sichtbar');
+    buttonsZeigen(); // bei BUT/Förderbedarf/LRS/Nachteilsausgleich: Buttons sofort, Infofeld optional
+  }
+}
+
+/* --- Infofeld / Buttons --- */
+const infofeld = document.getElementById('infofeld');
+function infofeldOptional(){
+  return zustand.art === 'Schülerbesonderheit' &&
+    ['BUT','Förderbedarf','LRS','Nachteilsausgleich'].includes(zustand.sonderTyp);
+}
+function aktualisiereInfofeldStatus(){
+  const optional = infofeldOptional();
+  const laenge = infofeld.value.trim().length;
+  setzeFeldStatus(infofeld, optional ? laenge > 0 : laenge >= 5, optional);
+}
+function buttonsZeigen(){
+  aktualisiereInfofeldStatus();
+  const btnZeile = document.getElementById('btnZeile');
+  let ok;
+  if (zustand.art === 'Lernentwicklungsplanung'){
+    // Buttons erscheinen, sobald mind. eines der drei Felder 5 Zeichen enthält
+    const w = dreiFelderWerte();
+    ok = istVollstaendig() && (w.planung.length >= 5 || w.massnahme.length >= 5 || w.beobachtung.length >= 5);
+  } else if (infofeldOptional() && istVollstaendig()){
+    ok = true;
+  } else {
+    ok = infofeld.value.trim().length >= 5;
+  }
+  if (ok) btnZeile.classList.add('sichtbar');
+  else btnZeile.classList.remove('sichtbar');
+  aktualisiereInfofeldHinweis();
+}
+infofeld.addEventListener('input', buttonsZeigen);
+['feldPlanung','feldMassnahme','feldBeobachtung'].forEach(id=>{
+  const ta = document.getElementById(id);
+  ta.addEventListener('input', ()=>{ pflichtStatus(ta); buttonsZeigen(); });
+});
+
+/* --- Dateianhang --- */
+const anhangInput = document.getElementById('anhangInput');
+document.getElementById('btnAnhangAuswahl').addEventListener('click', ()=>anhangInput.click());
+const MAX_DATEIGROESSE = 10 * 1024 * 1024; // 10 MB - alle gaengigen Formate erlaubt
+let anhangStatusTimer = null;
+function setzeAnhangStatus(){
+  const st = document.getElementById('anhangStatus');
+  if (zustand.anhangFehler){
+    st.className = 'rot'; st.textContent = 'Datei zu groß!';
+    clearTimeout(anhangStatusTimer);
+    anhangStatusTimer = setTimeout(()=>{ // 3 Sekunden anzeigen, dann verschwinden
+      zustand.anhangFehler = false;
+      setzeAnhangStatus();
+    }, 3000);
+  } else if (zustand.anhaenge.length){
+    st.className = 'gruen';
+    st.textContent = zustand.anhaenge.length + (zustand.anhaenge.length === 1 ? ' Datei ausgewählt' : ' Dateien ausgewählt');
+  } else {
+    st.className = 'grau'; st.textContent = 'Keine Datei ausgewählt';
+  }
+}
+anhangInput.addEventListener('change', ()=>{
+  for (const datei of anhangInput.files){
+    if (datei.size >= MAX_DATEIGROESSE){
+      zustand.anhangFehler = true; // roter Hinweis "Datei zu groß!" – Datei wird nicht übernommen
+      setzeAnhangStatus();
+      zeigeMeldung('Datei zu groß (max. 10 MB): ' + datei.name, {fehler:true});
+      continue;
+    }
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      zustand.anhaenge.push({ name: datei.name, typ: datei.type, inhalt: reader.result.split(',')[1] });
+      zustand.anhangFehler = false;
+      zeigeAnhangListe();
+    };
+    reader.readAsDataURL(datei);
+  }
+  anhangInput.value = '';
+});
+function zeigeAnhangListe(){
+  const ul = document.getElementById('anhangListe');
+  ul.innerHTML = '';
+  zustand.anhaenge.forEach((a,i)=>{
+    const li = el('li', {}, ul);
+    const kb = Math.round((a.inhalt.length * 3/4) / 1024);
+    el('span', {}, li).textContent = a.name + ' (' + kb + ' KB)';
+    const b = el('button', {type:'button'}, li); b.textContent = '✕';
+    b.addEventListener('click', ()=>{ zustand.anhaenge.splice(i,1); zeigeAnhangListe(); });
+  });
+  setzeAnhangStatus();
+}
+function aktualisiereInfofeldHinweis(){
+  const hw = document.getElementById('infofeldHinweis');
+  if (!hw) return;
+  hw.textContent = infofeldOptional() ? ' * optional' : ' * mindestens 5 Zeichen';
+}
+
+/* --- Speichern mit stabiler Eintrag-ID und idempotentem Status --- */
+let speichereLaeuft = false;
+let speicherStatusUnklar = false;
+let ausstehendeSpeicherDaten = null;
+
+function neueEintragId(){
+  if (window.crypto && typeof window.crypto.randomUUID === 'function'){
+    return window.crypto.randomUUID();
+  }
+  return 'lb-' + Date.now().toString(36) + '-' +
+    Math.random().toString(36).slice(2, 10) + '-' +
+    Math.random().toString(36).slice(2, 10);
+}
+let aktuelleEintragId = neueEintragId();
+
+/* Duplikat-Warnung nach Art + Datum + Schueler.
+   Sie ersetzt nicht den technischen Schutz ueber die eindeutige Eintrag-ID. */
+async function eintragKopieVorhanden(daten){
+  try {
+    const namen = (daten.schueler && daten.schueler.length) ? daten.schueler
+                : (daten.merkmalSchueler && daten.merkmalSchueler.length) ? daten.merkmalSchueler : [];
+    if (!namen.length) return 0;
+    const url = SCRIPT_URL + '?aktion=pruefeDuplikat&art=' + encodeURIComponent(daten.art) +
+                '&datum=' + encodeURIComponent(daten.datum) +
+                '&schueler=' + encodeURIComponent(namen.join(';'));
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 15000);
+    let res;
+    try { res = await fetch(url, {signal: ctrl.signal}); } finally { clearTimeout(timer); }
+    const j = JSON.parse(await res.text());
+    if (j.fehler || typeof j.anzahl !== 'number') return 0;
+    return j.anzahl;
+  } catch(e){ return 0; }
+}
+
+/* Eindeutige Serverantwort: gespeichert / nicht_gespeichert / unbekannt.
+   Alte oder unlesbare Antworten gelten bewusst nicht als "nicht gespeichert". */
+async function speicherstatusPruefen(eintragId){
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 15000);
+  try {
+    const url = SCRIPT_URL + '?aktion=status&eintragId=' + encodeURIComponent(eintragId);
+    const res = await fetch(url, {signal:ctrl.signal});
+    const j = JSON.parse(await res.text());
+    if (j.fehler) return 'unbekannt';
+    if (j.gefunden === true || j.status === 'gespeichert' || j.status === 'bereits_vorhanden'){
+      return 'gespeichert';
+    }
+    if (j.gefunden === false || j.status === 'nicht_gefunden') return 'nicht_gespeichert';
+    return 'unbekannt';
+  } catch(e){
+    return 'unbekannt';
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function speicherstatusAbwarten(eintragId, versuche){
+  let ausschliesslichNichtGefunden = true;
+  for (let i = 0; i < versuche; i++){
+    const status = await speicherstatusPruefen(eintragId);
+    if (status === 'gespeichert') return status;
+    if (status === 'unbekannt') ausschliesslichNichtGefunden = false;
+    if (i < versuche - 1) await new Promise(r=>setTimeout(r, 1500));
+  }
+  return ausschliesslichNichtGefunden ? 'nicht_gespeichert' : 'unbekannt';
+}
+
+async function speicherAntwortStatus(res){
+  try {
+    const text = await res.text();
+    if (!text.trim()) return 'unbekannt';
+    const j = JSON.parse(text);
+    if (j.fehler) return 'unbekannt';
+    if (j.gespeichert === true || j.ok === true || j.success === true ||
+        j.status === 'gespeichert' || j.status === 'bereits_vorhanden' ||
+        j.status === 'ok' || j.status === 'success'){
+      return 'gespeichert';
+    }
+    return 'unbekannt';
+  } catch(e){
+    return 'unbekannt';
+  }
+}
+
+function speichernAbschliessen(daten){
+  speicherStatusUnklar = false;
+  ausstehendeSpeicherDaten = null;
+  letzteEintraege.unshift(daten);
+  if (letzteEintraege.length > 5) letzteEintraege.pop();
+  zeigeLetzteEintraege();
+  formularZuruecksetzen(); // erzeugt erst jetzt eine neue Eintrag-ID
+  zeigeMeldung('Eintrag wurde gespeichert');
+}
+
+function speicherErgebnisBehandeln(status, daten){
+  if (status === 'gespeichert'){
+    speichernAbschliessen(daten);
+    return;
+  }
+  if (status === 'nicht_gespeichert'){
+    speicherStatusUnklar = false;
+    ausstehendeSpeicherDaten = null;
+    zeigeMeldung('Der Eintrag wurde nachweislich nicht gespeichert. Du kannst mit derselben Eintrag-ID erneut speichern.', {fehler:true, dauerhaft:true});
+    return;
+  }
+  speicherStatusUnklar = true;
+  ausstehendeSpeicherDaten = daten;
+  zeigeMeldung('Der Speicherstatus ist unklar. Bitte „Speicherstatus erneut prüfen“ wählen und den Eintrag nicht erneut senden.', {fehler:true, dauerhaft:true});
+}
+
+document.getElementById('btnSpeichern').addEventListener('click', async ()=>{
+  if (speichereLaeuft) return;
+  const btnSpeichern = document.getElementById('btnSpeichern');
+
+  // Die Sperre gilt sofort – auch waehrend Validierung und Duplikat-Warnung.
+  speichereLaeuft = true;
+  btnSpeichern.disabled = true;
+  btnSpeichern.textContent = speicherStatusUnklar ? 'Prüfe Speicherstatus …' : 'Speichere …';
+
+  try {
+    // Nach einer unklaren Antwort wird ausschliesslich gelesen, nie erneut geschrieben.
+    if (speicherStatusUnklar){
+      const daten = ausstehendeSpeicherDaten;
+      if (!daten || !daten.eintragId){
+        speicherStatusUnklar = false;
+        throw new Error('Die ausstehenden Speicherdaten fehlen. Bitte Eingaben prüfen.');
+      }
+      zeigeMeldung('Bitte warten! … Speicherstatus wird geprüft', {blinkend:false, dauerhaft:true});
+      const status = await speicherstatusAbwarten(daten.eintragId, 3);
+      speicherErgebnisBehandeln(status, daten);
+      return;
+    }
+
+    if (!istVollstaendig()){
+      zeigeMeldung('Bitte alle Pflichtangaben vervollständigen.', {fehler:true, dauerhaft:true});
+      return;
+    }
+    if (!infofeldOptional() && zustand.art !== 'Lernentwicklungsplanung' && infofeld.value.trim().length < 5){
+      zeigeMeldung('Infofeld muss mindestens 5 Zeichen enthalten.', {fehler:true, dauerhaft:true});
+      return;
+    }
+    const istLEP = zustand.art === 'Lernentwicklungsplanung';
+    const lepWerte = istLEP ? dreiFelderWerte() : { planung:'', massnahme:'', beobachtung:'' };
+    if (istLEP && lepWerte.planung.length < 5 && lepWerte.massnahme.length < 5 && lepWerte.beobachtung.length < 5){
+      zeigeMeldung('Bitte in mindestens einem der drei Felder (Planung, Maßnahme, Beobachtung) 5 Zeichen eingeben.', {fehler:true, dauerhaft:true});
+      return;
+    }
+    const istMerkmal = zustand.sonderTyp === 'Merkmal';
+    const daten = {
+      lehrerkuerzel: zustand.kuerzel,
+      schulfach: zustand.schulfach,
+      art: zustand.art,
+      datum: zustand.datum,
+      klasse: zustand.klasse,
+      schueler: zustand.art === 'Schülerbesonderheit' && istMerkmal ? [] : zustand.schuelerAuswahl.slice(),
+      sonderTyp: zustand.art === 'Schülerbesonderheit' ? zustand.sonderTyp : '',
+      sonderWert: zustand.art === 'Schülerbesonderheit' ? (istMerkmal ? '' : zustand.sonderWert) : '',
+      merkmalSchueler: istMerkmal ? zustand.schuelerAuswahl.slice() : [],
+      nachricht: istLEP ? lepWerte.planung : infofeld.value,
+      planung: lepWerte.planung,
+      massnahme: lepWerte.massnahme,
+      beobachtung: lepWerte.beobachtung,
+      anhaenge: zustand.anhaenge.slice(),
+      eintragId: aktuelleEintragId
+    };
+
+    const kopien = await eintragKopieVorhanden(daten);
+    if (kopien > 0){
+      const okWeiter = confirm('Achtung: Für diese Auswahl (Art, Datum, Schüler) existiert bereits ' + kopien +
+        (kopien === 1 ? ' Eintrag' : ' Einträge') + ' im LogBuch.\nTrotzdem speichern?');
+      if (!okWeiter){ zeigeMeldung('Speichern abgebrochen.'); return; }
+    }
+
+    ausstehendeSpeicherDaten = daten;
+    zeigeMeldung('Bitte warten! … Speichervorgang kann bis zu 30 s dauern', {blinkend:false, dauerhaft:true});
+
+    // Genau ein Schreibversuch. Kein GET-Fallback und kein zweiter POST.
+    let antwortStatus = 'unbekannt';
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 60000);
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method:'POST',
+        body:JSON.stringify(daten),
+        signal:ctrl.signal
+      });
+      antwortStatus = await speicherAntwortStatus(res);
+    } catch(e) {
+      // Auch bei Netzwerkfehler oder Timeout entscheidet ausschliesslich die ID-Statusabfrage.
+    } finally {
+      clearTimeout(timer);
+    }
+
+    const status = antwortStatus === 'gespeichert'
+      ? 'gespeichert'
+      : await speicherstatusAbwarten(daten.eintragId, 3);
+    speicherErgebnisBehandeln(status, daten);
+  } catch(err){
+    zeigeMeldung('Fehler beim Speichern: ' + err.message, {fehler:true, dauerhaft:true});
+  } finally {
+    speichereLaeuft = false;
+    btnSpeichern.disabled = false;
+    btnSpeichern.textContent = speicherStatusUnklar
+      ? 'Speicherstatus erneut prüfen'
+      : 'Eintrag speichern';
+  }
+});
+
+/* --- Loeschen --- */
+document.getElementById('btnLoeschen').addEventListener('click', ()=>{
+  if (confirm('Eingaben wirklich löschen? Alle Eingaben in diesem Formular gehen verloren.')){
+    formularZuruecksetzen();
+    zeigeMeldung('Eintrag wurde verworfen');
+  }
+});
+
+function formularZuruecksetzen(){
+  aktuelleEintragId = neueEintragId();
+  speicherStatusUnklar = false;
+  ausstehendeSpeicherDaten = null;
+  ['zeileLehrer','zeileArt','zeileDatum','zeileSonder'].forEach(id=>document.getElementById(id).innerHTML='');
+  ddArt = null; ddSonder = null; ddUnter = null; ddSchueler = null;
+  zustand = { modus:'eingeben', kuerzel:"", schulfach:"", art:"", artFarbe:"",
+    sbFreigeschaltet:zustand.sbFreigeschaltet, sonderTyp:"", sonderWert:"",
+    schuelerAuswahl:[], datum:"", klasse:"", anhaenge:[], schuelerBlinkAus:false };
+  infofeld.value = '';
+  infofeld.classList.remove('blinkt','feld-blink','feld-ok');
+  ['feldPlanung','feldMassnahme','feldBeobachtung'].forEach(id=>{
+    const ta = document.getElementById(id);
+    ta.value = '';
+    ta.classList.remove('blinkt','feld-blink','feld-ok');
+  });
+  zeigeDreiFelder(false);
+  document.getElementById('infoBlock').classList.remove('sichtbar');
+  document.getElementById('btnZeile').classList.remove('sichtbar');
+  document.getElementById('anhangListe').innerHTML = '';
+  zustand.anhangFehler = false;
+  clearTimeout(anhangStatusTimer);
+  setzeAnhangStatus();
+  aktualisiereInfofeldHinweis();
+  eingabeBegonnen = false;
+  aktualisiereStartHinweis();
+  baueLehrerZeile();
+}
+function zeigeLetzteEintraege(){
+  document.getElementById('letzteEintraege').classList.remove('versteckt');
+  aktualisiereNavigation(zustand.modus);
+  const box = document.getElementById('letzteListe');
+  box.innerHTML = '';
+  letzteEintraege.forEach(e=>{
+    const karte = el('div', {class:'eintrag '+(FARBE_KLASSE[e.art==='Schülerbesonderheit'?'blau':({Inklusion:'gruen','Vorfallmelder':'rot','Elterngespräch':'gelb'}[e.art])]||'')}, box);
+    karte.innerHTML = '<div class="zeile-art">' + e.art + '</div>' +
+      '<div>' + isoZuDeutsch(e.datum) + '</div>' +
+      '<div>' + e.lehrerkuerzel + ' (' + e.schulfach + ') (' + e.klasse + ') – ' + e.schueler.join('; ') + '</div>' +
+      '<div>' + e.nachricht.replace(/</g,'&lt;') + '</div>' +
+      (e.art === 'Lernentwicklungsplanung'
+        ? '<div><strong>Planung:</strong> ' + (e.planung||'').replace(/</g,'&lt;') + '</div>' +
+          '<div><strong>Maßnahme:</strong> ' + (e.massnahme||'').replace(/</g,'&lt;') + '</div>' +
+          '<div><strong>Beobachtung:</strong> ' + (e.beobachtung||'').replace(/</g,'&lt;') + '</div>'
+        : '');
+  });
+}
+
+/* ================= ABFRAGEMODUS ================= */
+let ddSuchWert = null;
+const suchenNachSel = document.getElementById('suchenNachSel');
+
+function startSucheModus(){
+  notenkonferenzAktiv = false;
+  zustand.modus = 'abfragen';
+  themenAuswahl.value = 'abrufen';
+  setzeFeldStatus(themenAuswahl, true);
+  aktualisiereNavigation();
+  document.getElementById('suchKriteriumZeile').classList.add('sichtbar');
+}
+suchenNachSel.addEventListener('change', ()=>{
+  const wert = suchenNachSel.value;
+  setzeFeldStatus(suchenNachSel, !!wert);
+  const zeile = document.getElementById('suchWertZeile');
+  zeile.innerHTML = ''; ddSuchWert = null;
+  document.getElementById('ergebnisListe').innerHTML = '';
+  document.getElementById('schuelerIdFeld').classList.remove('sichtbar');
+  document.getElementById('berichtBtnZeile').classList.add('versteckt');
+  abfrageGestartet = false;
+  letzteTreffer = [];
+  aktualisiereStartHinweis();
+  if (!wert) { document.getElementById('suchBtnZeile').classList.remove('sichtbar'); return; }
+
+  if (wert === 'schueler'){
+    ddSuchWert = erstelleDropdown(zeile, {
+      label: 'Schülerliste', placeholder: '--- bitte wählen ---',
+      optionen: SCHUELERLISTE.map(s=>({wert:s})),
+      onChange(arr){ pruefeSuchButtons(); }
+    });
+    const f = el('div', {class:'feld'}, zeile);
+    el('label', {class:'feldlabel', for:'eintragAbInp'}, f).textContent = 'Einträge ab:';
+    const ab = el('input', {type:'date', id:'eintragAbInp'}, f);
+    const aktualisiereAbStatus = ()=>setzeFeldStatus(ab, !!ab.value, true);
+    ab.addEventListener('input', aktualisiereAbStatus);
+    ab.addEventListener('change', aktualisiereAbStatus);
+  } else {
+    ddSuchWert = erstelleDropdown(zeile, {
+      label: 'Art des Eintrags', placeholder: '--- bitte wählen ---',
+      optionen: ARTE_SUCHE.map(a=>({wert:a.wert, farbe:a.farbe})),
+      onChange(arr){
+        ddSuchWert.setzeRand((ARTE_SUCHE.find(a=>a.wert===arr[0])||{}).farbe || '');
+        pruefeSuchButtons();
+      }
+    });
+    const f = el('div', {class:'feld'}, zeile);
+    el('label', {class:'feldlabel', for:'eintragAbInp'}, f).textContent = 'Einträge ab:';
+    const ab = el('input', {type:'date', id:'eintragAbInp'}, f);
+    const aktualisiereAbStatus = ()=>setzeFeldStatus(ab, !!ab.value, true);
+    ab.addEventListener('input', aktualisiereAbStatus);
+    ab.addEventListener('change', aktualisiereAbStatus);
+  }
+  document.getElementById('suchBtnZeile').classList.add('sichtbar');
+  pruefeSuchButtons();
+});
+function pruefeSuchButtons(){
+  const ok = ddSuchWert && ddSuchWert.wert().length > 0;
+  document.getElementById('btnSuchen').disabled = !ok;
+}
+
+document.getElementById('btnVerwerfen').addEventListener('click', ()=>{
+  suchenNachSel.value = '';
+  setzeFeldStatus(suchenNachSel, false);
+  document.getElementById('suchWertZeile').innerHTML = ''; ddSuchWert = null;
+  document.getElementById('suchBtnZeile').classList.remove('sichtbar');
+  document.getElementById('ergebnisListe').innerHTML = '';
+  document.getElementById('schuelerIdFeld').classList.remove('sichtbar');
+  document.getElementById('berichtBtnZeile').classList.add('versteckt');
+  abfrageGestartet = false;
+  letzteTreffer = [];
+  aktualisiereStartHinweis();
+});
+
+document.getElementById('btnSuchen').addEventListener('click', async ()=>{
+  const modus = suchenNachSel.value;
+  const wert = ddSuchWert ? ddSuchWert.wert()[0] : '';
+  if (!modus || !wert){ zeigeMeldung('Bitte Suchkriterium und Wert auswählen.', {fehler:true, dauerhaft:true}); return; }
+  abfrageGestartet = true;
+  aktualisiereStartHinweis();
+  const ab = document.getElementById('eintragAbInp') ? document.getElementById('eintragAbInp').value : '';
+  const btnSuchen = document.getElementById('btnSuchen');
+  btnSuchen.disabled = true;
+  btnSuchen.textContent = 'Suche läuft …';
+  zeigeMeldung('Bitte warten! … Suchvorgang kann bis zu 15 s dauern', {blinkend:false, dauerhaft:true});
+  try {
+    const url = SCRIPT_URL + '?modus=' + encodeURIComponent(modus) + '&wert=' + encodeURIComponent(wert); // Filterung 'ab' clientseitig
+    const ctrl = new AbortController();                    // Timeout, damit die Meldung nicht endlos haengt
+    const timer = setTimeout(()=>ctrl.abort(), 30000);
+    let res;
+    try { res = await fetch(url, {signal: ctrl.signal}); }
+    finally { clearTimeout(timer); }
+    const antwortText = await res.text();
+    let json;
+    try {
+      json = JSON.parse(antwortText);
+    } catch (parseErr){
+      // Das Script hat eine HTML-Seite statt JSON gesendet (meist: URL passt nicht zur Bereitstellung)
+      throw new Error('Das Script hat keine gültige Antwort gesendet. Bitte prüfen: (1) Stimmt die Web-App-URL in der HTML (SCRIPT_URL) mit der aktuellen Bereitstellung überein? (2) Ist der Zugriff auf "Jeder mit Google-Konto" gesetzt?');
+    }
+    if (json.fehler) throw new Error(json.fehler);
+    zeigeErgebnisse(json, modus);
+    document.getElementById('meldung').className = '';
+  } catch(err){
+    if (err.name === 'AbortError'){
+      zeigeMeldung('Die Abfrage dauert zu lange. Bitte Internetverbindung prüfen und erneut suchen.', {fehler:true, dauerhaft:true});
+    } else {
+      zeigeMeldung('Fehler bei der Abfrage: ' + err.message, {fehler:true, dauerhaft:true});
+    }
+  } finally {
+    btnSuchen.disabled = false;
+    btnSuchen.textContent = 'Suchen';
+  }
+});
+
+/* --- LEP: klickbare Felder (ein-/ausklappbar) + gemeinsame Leiste --- */
+/* Text escapen und – falls ein Suchmuster vorliegt – Treffer markieren */
+function markiereHtml(s, rx){
+  s = String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return rx ? s.replace(rx, '<span class="treffer-markierung">$1</span>') : s;
+}
+
+/* Den Abschluss (KUERZEL_TT.MM.JJJJ) einer Ergaenzungszeile fett auszeichnen. */
+function lepZeileHtml(z, rx){
+  const treffer = String(z).match(/\([A-Z]{2,4}_\d{2}\.\d{2}\.\d{4}\)(?=\s*$)/);
+  if (!treffer) return markiereHtml(z, rx);
+  const pos = treffer.index;
+  return markiereHtml(z.slice(0, pos), rx) +
+    '<strong class="lep-kuerzel-datum">' + markiereHtml(treffer[0], null) + '</strong>' +
+    markiereHtml(z.slice(pos + treffer[0].length), rx);
+}
+
+/* LEP-Inhalt zeilenweise aufbauen; Zeilen, die mit "-" beginnen, erhalten einen hängenden Einzug.
+   rx (optional): markiert den gesuchten Schuelernamen im Text. */
+function lepInhaltSetzen(inhalt, text, rx){
+  inhalt.innerHTML = '';
+  const zeilen = String(text || '').trim().split('\n');
+  if (!zeilen[0]){ inhalt.textContent = '\u2013'; return; }
+  zeilen.forEach(z=>{
+    if (z.trim().startsWith('-')){
+      const zDiv = el('div', {class:'lep-zeile'}, inhalt);
+      zDiv.innerHTML = lepZeileHtml(z, rx);
+    } else {
+      const span = el('span', {}, inhalt);
+      span.innerHTML = lepZeileHtml(z, rx) + '\n';
+    }
+  });
+}
+
+function lepFeldBlock(t, trefferRx, feldDefinitionen){
+  const nachrichtModus = !!feldDefinitionen;
+  const definitionen = feldDefinitionen || [['Planung','planung'],['Maßnahme','massnahme'],['Beobachtung','beobachtung']];
+  const wrap = el('div', {class:'lep-block' + (nachrichtModus ? ' nachricht-block' : '')}, null);
+  wrap._editors = {};
+  wrap._rx = trefferRx || null; // Markierung des gesuchten Schuelernamens
+
+  // Gemeinsame Leiste (unten mittig, nur EINMAL): Verwerfen + Hinweis/Speichern + Kürzel + Upload
+  const controls = el('div', {class:'lep-controls versteckt'}, wrap);
+  const btnVerwerfen = el('button', {type:'button', class:'lep-verwerfen'}, controls);
+  btnVerwerfen.textContent = 'Verwerfen';
+  const hinweis = el('span', {class:'lep-hinweis', role:'button', tabindex:'0'}, controls);
+  const kzInp = el('input', {type:'text', class:'lep-kuerzel', maxlength:'4', placeholder:'Kürzel', autocomplete:'off', spellcheck:'false'}, controls);
+
+  const TEXT_WARTEN = '💾 Deine Ergänzungen werden gespeichert, sobald du dein Lehrerkürzel eingegeben hast';
+  const TEXT_BEREIT = 'Klick um Ergänzungen zu speichern';
+  hinweis.textContent = TEXT_WARTEN;
+
+  const neuText = (ta, alt)=> (ta.value.startsWith(alt) ? ta.value.slice(alt.length) : ta.value);
+  const update = ()=>{
+    const anyGenug = Object.keys(wrap._editors).some(f =>
+      neuText(wrap._editors[f].ta, wrap._editors[f].alt).trim().length >= 5);
+    controls.classList.toggle('versteckt', !anyGenug);
+    const okKz = /^[A-Z]{2,4}$/.test(kzInp.value.trim());
+    setzeFeldStatus(kzInp, okKz);
+    hinweis.textContent = okKz ? TEXT_BEREIT : TEXT_WARTEN;
+    hinweis.classList.toggle('bereit', okKz); // grüner Button mit dezent rot blinkender Umrandung
+  };
+
+  kzInp.addEventListener('input', ()=>{
+    kzInp.value = kzInp.value.toUpperCase().replace(/[^A-Z]/g,'');
+    update();
+  });
+  kzInp.addEventListener('keydown', e=>{ if (e.key === 'Enter') hinweis.click(); });
+
+  btnVerwerfen.addEventListener('click', ()=>{
+    Object.keys(wrap._editors).forEach(f=>{
+      wrap._editors[f].editor.remove();
+      delete wrap._editors[f];
+    });
+    controls.classList.add('versteckt');
+    zeigeMeldung('Ergänzungen verworfen');
+  });
+
+  hinweis.addEventListener('click', async ()=>{
+    const kz = kzInp.value.trim();
+    if (!/^[A-Z]{2,4}$/.test(kz)){
+      zeigeMeldung('Bitte zuerst Ihr Lehrerkürzel eingeben (2–4 Großbuchstaben).', {fehler:true});
+      return;
+    }
+    const heute = new Date();
+    const datumStr = String(heute.getDate()).padStart(2,'0') + '.' + String(heute.getMonth()+1).padStart(2,'0') + '.' + heute.getFullYear();
+    const tag = ' (' + kz + '_' + datumStr + ')'; // z. B. (HAR_06.11.2026)
+    const jobs = [];
+    let uebersprungen = 0; // bereits vorhandene Zeilen (Doppelungen)
+    Object.keys(wrap._editors).forEach(feld=>{
+      const ed = wrap._editors[feld];
+      const zeilen = neuText(ed.ta, ed.alt).split('\n')
+        .map(z => z.replace(/^\s*-\s*/, '').trim())
+        .filter(z => z.length > 0)
+        .map(z => '  - ' + z + tag);
+      // Doppelungen vermeiden: Zeilen, deren Text bereits in der Zelle steht, werden nicht erneut angehaengt
+      const altInhalt = ed.alt || '';
+      const wirklichNeu = zeilen.filter(z => altInhalt.indexOf(z.slice(0, z.length - tag.length).trim()) === -1);
+      uebersprungen += zeilen.length - wirklichNeu.length;
+      if (!wirklichNeu.length) return;
+      jobs.push({ feld: feld, ed: ed, neuerInhalt: (ed.alt ? ed.alt + "\n" : "") + wirklichNeu.join("\n") });
+    });
+    if (!jobs.length){
+      zeigeMeldung(uebersprungen > 0
+        ? 'Diese Zeile(n) sind bereits gespeichert – nichts wurde doppelt angehängt.'
+        : 'Keine Ergänzung zum Speichern vorhanden.');
+      return;
+    }
+    hinweis.style.pointerEvents = 'none';
+    try {
+      for (const job of jobs){
+        const serverFeld = job.feld === 'nachricht' ? 'planung' : job.feld; // Nachricht und LEP-Planung liegen beide in Spalte K
+        const url = SCRIPT_URL + '?aktion=zelleAktualisieren&zeile=' + encodeURIComponent(t.zeile) +
+                    '&feld=' + encodeURIComponent(serverFeld) + '&wert=' + encodeURIComponent(job.neuerInhalt);
+        const ctrl = new AbortController();
+        const timer = setTimeout(()=>ctrl.abort(), 30000);
+        let res;
+        try { res = await fetch(url, {signal: ctrl.signal}); } finally { clearTimeout(timer); }
+        let json;
+        try { json = JSON.parse(await res.text()); }
+        catch(e){ throw new Error('Das Script hat keine gültige Antwort gesendet. Bitte Code.gs prüfen (Aktion „zelleAktualisieren").'); }
+        if (json.fehler) throw new Error(json.fehler);
+        t[job.feld] = job.neuerInhalt; // auch für den Druckbericht aktualisieren
+        lepInhaltSetzen(job.ed.feldDiv.querySelector('.lep-inhalt'), job.neuerInhalt, wrap._rx);
+        job.ed.editor.remove();
+        delete wrap._editors[job.feld];
+      }
+      if (!Object.keys(wrap._editors).length) controls.classList.add('versteckt');
+      zeigeMeldung((jobs.length > 1 ? 'Ergänzungen wurden gespeichert' : 'Ergänzung wurde gespeichert') +
+        (uebersprungen > 0 ? ' (' + uebersprungen + ' bereits vorhandene Zeile(n) übersprungen)' : ''));
+    } catch(err){
+      zeigeMeldung('Fehler beim Speichern: ' + err.message, {fehler:true, dauerhaft:true});
+    } finally {
+      hinweis.style.pointerEvents = '';
+    }
+  });
+
+  wrap._schliessen = {};
+  definitionen.forEach(pair=>{
+    const feldDiv = el('div', {class:'lep-feld', 'data-feld':pair[1]}, wrap);
+    // Bei normalen Nachrichten steht der gespeicherte Text oben; Notizlabel und Pfeil
+    // bilden eine eigene Zeile ganz am Ende des Eintrags. LEP bleibt unveraendert.
+    let inhalt = null;
+    let notizZeile = feldDiv;
+    if (nachrichtModus){
+      inhalt = el('span', {class:'lep-inhalt'}, feldDiv);
+      notizZeile = el('div', {class:'nachricht-notizzeile'}, feldDiv);
+    }
+    const lab = el('span', {class:'lep-label'}, notizZeile);
+    lab.textContent = nachrichtModus ? pair[0] : pair[0] + ': ';
+    const toggle = el('span', {class:'lep-toggle', title:'Feld aufklappen/zuklappen'}, notizZeile);
+    toggle.textContent = '\u25BC'; // dunkelrotes Dreieck nach unten = aufklappen
+    if (!inhalt) inhalt = el('span', {class:'lep-inhalt'}, feldDiv);
+    lepInhaltSetzen(inhalt, t[pair[1]], wrap._rx); // kursiv & ausgegraut, "-"-Zeilen mit hängendem Einzug, Treffer markiert
+    const schliessen = ()=>{
+      if (!wrap._editors[pair[1]]) return;
+      wrap._editors[pair[1]].editor.remove();
+      delete wrap._editors[pair[1]];
+      toggle.textContent = '\u25BC'; // wieder Dreieck nach unten
+      update(); // Speicherleiste ausblenden, falls kein Feld mehr offen
+    };
+    wrap._schliessen[pair[1]] = schliessen;
+    feldDiv.addEventListener('click', e=>{
+      if (e.target.closest('.lep-editor')) return; // Klick ins Textfeld darf den Editor nicht schließen
+      // ▼ klappt das leere Feld nach unten auf, ▲ (Dachsymbol) schließt es samt Speicherleiste
+      if (wrap._editors[pair[1]]) schliessen();
+      else { oeffneLepEditor(wrap, feldDiv, pair[1], t, update); toggle.textContent = '\u25B2'; }
+    });
+  });
+  if (nachrichtModus) wrap.appendChild(controls); // Speicherleiste ebenfalls unter dem Notizbereich
+  return wrap;
+}
+
+function aktualisiereAnhangAnzeige(karte, t){
+  const links = String(t.anhaenge || '').split('\n').filter(x=>x.trim());
+  if (!links.length) return;
+  let div = karte.querySelector('.eintrag-anhang');
+  if (!div) div = el('div', {class:'eintrag-anhang'}, karte);
+  div.innerHTML = links.map((u,i)=>'<a href="'+u+'" target="_blank" rel="noopener">Dateianhang'+(links.length>1?' '+(i+1):'')+'</a>').join('<br>');
+}
+
+function oeffneLepEditor(wrap, feldDiv, feld, t, update){
+  if (wrap._editors[feld]) return;
+  if (!t.zeile){
+    zeigeMeldung('Ergänzungen benötigen eine aktualisierte Code.gs: Bitte „zeile" in den Suchergebnissen mitgeben.', {fehler:true, dauerhaft:true});
+    return;
+  }
+  const alt = (t[feld] || '').trim();
+  const editor = el('div', {class:'lep-editor'}, feldDiv);
+  const ta = el('textarea', {class:'lep-ta', rows:'5', spellcheck:'true'}, editor);
+  ta.value = ''; // leer starten; gespeicherter Inhalt bleibt oben sichtbar und wird beim Speichern angehängt
+  wrap._editors[feld] = { feldDiv: feldDiv, editor: editor, ta: ta, alt: alt };
+  setzeFeldStatus(ta, false);
+  ta.addEventListener('input', ()=>{
+    setzeFeldStatus(ta, ta.value.trim().length >= 5);
+    update();
+  });
+  ta.addEventListener('keydown', e=>{
+    if (e.key === 'Escape' && wrap._schliessen && wrap._schliessen[feld]) wrap._schliessen[feld]();
+  });
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+
+function zeigeErgebnisse(json, modus){
+  const box = document.getElementById('ergebnisListe');
+  box.innerHTML = '';
+  document.getElementById('schuelerIdFeld').classList.remove('sichtbar');
+  const liste = json.treffer || json;
+  let treffer = Array.isArray(liste) ? liste : [];
+  const ab = document.getElementById('eintragAbInp') ? document.getElementById('eintragAbInp').value : '';
+  if (ab) treffer = treffer.filter(t => alsIsoDatum(t.datum) >= ab); // beide Datumsformate korrekt vergleichen
+  treffer.sort((a,b)=> alsIsoDatum(b.datum).localeCompare(alsIsoDatum(a.datum))); // absteigend: neueste Einträge oben
+
+  letzteTreffer = treffer;
+  document.getElementById('berichtBtnZeile').classList.toggle('versteckt', treffer.length === 0);
+  if (treffer.length === 0){
+    const idBlock = modus === 'schueler' && json.schuelerId && Object.keys(json.schuelerId).length;
+    box.innerHTML = '<div class="hinweis">' +
+      (idBlock ? "<span class=\"keine-weiteren-eintraege\">Keine weiteren Einträge</span> -- Schülerbesonderheit siehe Feld 'Schüler-ID'"
+               : 'Keine Einträge gefunden.') + '</div>';
+  } else {
+    // Gesuchter Schuelername (voller Name und Vorname) wird im Protokolltext markiert
+    const suchName = (modus === 'schueler' && ddSuchWert) ? (ddSuchWert.wert()[0] || '') : '';
+    const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let trefferRx = null;
+    if (suchName){
+      const teile = suchName.split(',');
+      const vorname = teile.length > 1 ? teile[1].trim() : '';
+      const muster = [escRx(suchName)];
+      if (vorname && vorname !== suchName) muster.push(escRx(vorname));
+      trefferRx = new RegExp('(' + muster.join('|') + ')', 'g');
+    }
+    const markiereTreffer = (text)=> markiereHtml(text, trefferRx);
+    const karteEintrag = (t, parent)=>{
+      const farbe = (ARTE.find(a=>a.wert===t.art)||{}).farbe || '';
+      const karte = el('div', {class:'eintrag '+(FARBE_KLASSE[farbe]||'')}, parent || box);
+      const d = isoZuDeutsch(t.datum);
+      const lepName = String(t.schueler || '').trim()
+        .replace(/\s*,\s*/, ', ')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const lepEinleitung = modus === 'art' && lepName
+        ? 'Erstellt für <strong class="lep-name">' + lepName + '</strong> am '
+        : 'Erstellt am ';
+      karte.innerHTML =
+        (t.art === 'Lernentwicklungsplanung'
+          ? '<div class="lep-kopfzeile">' + lepEinleitung + d + ' durch ' +
+            (t.lehrerkuerzel||'') + ' (' + (t.schulfach||'') + ') (' + (t.klasse||'') + ')</div>'
+          : '<div class="zeile-art">' + (t.art||'') + '</div>' +
+            '<div>' + d + '</div>' +
+            '<div>' + (t.lehrerkuerzel||'') + ' (' + (t.schulfach||'') + ') (' + (t.klasse||'') + ')' +
+              (modus==='art' && t.schueler ? ' – ' + t.schueler : '') + '</div>') +
+        (t.art !== 'Lernentwicklungsplanung' && !NACHRICHT_ERGAENZBAR.includes(t.art)
+          ? '<div>' + (t.nachricht||'').replace(/</g,'&lt;') + '</div>' : '') +
+        (t.anhaenge ? '<div class="eintrag-anhang"><a href="' + t.anhaenge + '" target="_blank" rel="noopener">Dateianhang</a></div>' : '');
+      if (t.art === 'Lernentwicklungsplanung') {
+        karte.appendChild(lepFeldBlock(t, null)); // Markierung nur in Inklusion
+      } else if (NACHRICHT_ERGAENZBAR.includes(t.art)) {
+        karte.appendChild(lepFeldBlock(t, t.art === 'Inklusion' ? trefferRx : null,
+          [['📝 Ergänzende Notiz','nachricht']]));
+      }
+    };
+    // Kategorie-Block: rote iOS-Badge mit Anzahl ueber dem Namen, dezent blinkender Pfeil (ein-/ausklappbar)
+    const kategorieBlock = (kat, eintraege, parent)=>{
+      const farbe = (ARTE.find(a=>a.wert===kat)||{}).farbe || '';
+      const gruppe = el('div', {class:'kat-gruppe ' + (FARBE_KLASSE[farbe] || '')}, parent);
+      const kopf = el('div', {class:'kat-kopf2', role:'button', tabindex:'0', 'aria-expanded':'false'}, gruppe);
+      const nameZeile = el('div', {class:'kat-namezeile'}, kopf);
+      el('span', {class:'kat-name'}, nameZeile).textContent = kat;
+      const symWrap = el('span', {class:'kat-sym-wrap'}, nameZeile);
+      el('span', {class:'kat-sym'}, symWrap).textContent = KATEGORIE_SYMBOL[kat] || '';
+      const badge = el('span', {class:'kat-badge blinkt-sanft', style:'background:' + (BADGE_FARBE[farbe] || '#dc2626')}, symWrap); // Farbe des Kategorienamens, blinkt nur zugeklappt
+      badge.textContent = eintraege.length;
+      const pfeil = el('span', {class:'kat-pfeil', title:'Kategorie ein-/ausklappen'}, nameZeile);
+      pfeil.textContent = '\u25BC'; // nach der Suche zunaechst zugeklappt
+      const body = el('div', {class:'kat-body zugeklappt'}, gruppe);
+      eintraege.forEach(t => karteEintrag(t, body));
+      const umschalten = ()=>{
+        const zugeklappt = body.classList.toggle('zugeklappt');
+        pfeil.textContent = zugeklappt ? '\u25BC' : '\u25B2';
+        badge.classList.toggle('blinkt-sanft', zugeklappt); // Aufklappen beendet das Blinken
+        kopf.setAttribute('aria-expanded', zugeklappt ? 'false' : 'true');
+      };
+      kopf.addEventListener('click', umschalten);
+      kopf.addEventListener('keydown', e=>{
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); umschalten(); }
+      });
+    };
+    if (modus === 'schueler'){
+      // Kategorien in einer Zeile, geordnet nach KATEGORIE_REIHENFOLGE
+      const gruppen = {};
+      treffer.forEach(t=>{ (gruppen[t.art] = gruppen[t.art] || []).push(t); });
+      const zeileKat = el('div', {class:'kat-zeile'}, box);
+      KATEGORIE_REIHENFOLGE.forEach(kat=>{
+        if (!gruppen[kat] || !gruppen[kat].length) return;
+        kategorieBlock(kat, gruppen[kat], zeileKat);
+      });
+    } else {
+      // Art-Suche: gleiche Darstellung wie Schuelersuche (Kategorie-Block mit Badge + Pfeil)
+      if (ddSuchWert && treffer.length){
+        kategorieBlock(ddSuchWert.wert()[0], treffer, el('div', {class:'kat-zeile'}, box));
+      }
+    }
+  }
+  // Schueler-ID
+  if (modus === 'schueler' && json.schuelerId){
+    const id = json.schuelerId;
+    const zeilen = [];
+    function idZeile(symbol, label, obj){
+      if (!obj || !obj.wert) return;
+      const d = isoZuDeutsch(obj.datum);
+      zeilen.push('<div><span class="idLabel">' + symbol + ' ' + label + ':</span> ' + obj.wert +
+        (d ? ' <span class="idInfo">(' + d + ')</span>' : '') +
+        (obj.info ? ' <span class="idInfo">' + obj.info.replace(/</g,'&lt;') + '</span>' : '') + '</div>');
+    }
+    idZeile('📚','BUT', id.but);
+    idZeile('🧩','Förderbedarf', id.foerderbedarf);
+    idZeile('✍️📖','LRS', id.lrs);
+    idZeile('🕒','Nachteilsausgleich', id.nachteilsausgleich);
+    if (id.merkmale && id.merkmale.length){
+      id.merkmale.forEach(mk=>{
+        const d = isoZuDeutsch(mk.datum);
+        zeilen.push('<div><span class="idLabel">◉ Merkmal:</span> ' +
+          (d ? '<span class="idInfo">(' + d + ')</span> ' : '') +
+          '<span class="idInfo">' + (mk.info||'').replace(/</g,'&lt;') + '</span></div>');
+      });
+    }
+    if (zeilen.length){
+      document.getElementById('schuelerIdInhalt').innerHTML = zeilen.join('');
+      document.getElementById('schuelerIdFeld').classList.add('sichtbar');
+    }
+  }
+}
+
+/* ================= Bericht drucken (PDF) ================= */
+const KATEGORIE_REIHENFOLGE = ['Lernentwicklungsplanung', 'Vorfallmelder', 'Inklusion', 'Elterngespräch'];
+const KATEGORIE_SYMBOL = { 'Inklusion':'\u{1F9E9}', 'Vorfallmelder':'\u{1F6A8}', 'Elterngespräch':'\u{1F468}\u200D\u{1F469}\u200D\u{1F467}', 'Lernentwicklungsplanung':'\u{1F4DD}' };
+const BADGE_FARBE = { gruen:'#16a34a', rot:'#dc2626', gelb:'#eab308', violett:'#7c3aed', blau:'#2563eb' };
+
+/* Stile des Berichts fuer den eigenstaendigen Tab (iOS) */
+const REPORT_CSS = `
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 10.5pt; color: #111; background: #fff; max-width: 180mm; margin: 0 auto; padding: 8mm 4mm; }
+  #druckKopfZeile { display: flex; justify-content: space-between; align-items: flex-start; }
+  #druckLinks { flex: 1; padding-right: 6mm; }
+  #druckLogo { width: 50mm; height: 50mm; flex: none; }
+  #druckLogo svg { width: 100%; height: 100%; }
+  #druckCopyright { font-size: 8pt; color: #9aa4b0; }
+  #druckKopf { margin-top: 2mm; }
+  #druckKopf h1 { font-size: 20pt; margin-bottom: 2mm; color: #2f4a68; }
+  #druckMeta { font-size: 10pt; color: #444; line-height: 1.55; }
+  #druckSchueler { margin: 5mm 0 6mm 0; }
+  #druckSchueler h2 { font-size: 13pt; margin-bottom: 2mm; }
+  #druckSchueler ul { margin-left: 6mm; }
+  .druck-kat { font-size: 13pt; font-weight: bold; margin: 5mm 0 3mm 0; padding-bottom: 1mm; border-bottom: 0.5mm solid #c8d4e0; page-break-after: avoid; }
+  .druck-kat.k-gruen { color: #15803d; } .druck-kat.k-rot { color: #dc2626; }
+  .druck-kat.k-gelb { color: #a16207; } .druck-kat.k-blau { color: #2563eb; }
+  .druck-kat.k-violett { color: #7c3aed; }
+  .druck-eintrag { border: 1px solid #c0c8d2; border-left: 1.5mm solid #999; border-radius: 2mm; padding: 3mm 4mm; margin-bottom: 4mm; page-break-inside: avoid; line-height: 1.45; }
+  .druck-eintrag .d-art { font-weight: bold; }
+  .druck-eintrag.k-gruen { border-left-color: #16a34a; } .druck-eintrag.k-gruen .d-art { color: #15803d; }
+  .druck-eintrag.k-rot { border-left-color: #dc2626; } .druck-eintrag.k-rot .d-art { color: #dc2626; }
+  .druck-eintrag.k-gelb { border-left-color: #eab308; } .druck-eintrag.k-gelb .d-art { color: #a16207; }
+  .druck-eintrag.k-blau { border-left-color: #2563eb; } .druck-eintrag.k-blau .d-art { color: #2563eb; }
+  .druck-eintrag.k-violett { border-left-color: #7c3aed; } .druck-eintrag.k-violett .d-art { color: #7c3aed; }
+  #iosHinweis { background: #eff6ff; color: #1e3a5f; border: 1px solid #93c5fd; border-radius: 3mm; padding: 3mm 4mm; font-size: 9.5pt; margin-bottom: 5mm; }
+  @page { size: A4; margin: 15mm; }
+`;
+
+document.getElementById('btnBericht').addEventListener('click', ()=>{
+  const modus = suchenNachSel.value;
+  const suchWert = ddSuchWert ? ddSuchWert.wert()[0] : '';
+  if (!modus || !suchWert || !letzteTreffer.length){
+    zeigeMeldung('Keine Einträge für den Bericht vorhanden. Bitte zuerst suchen.', {fehler:true});
+    return;
+  }
+  const ab = document.getElementById('eintragAbInp') ? document.getElementById('eintragAbInp').value : '';
+  const heute = new Date();
+  const heuteIso = heute.getFullYear() + '-' + String(heute.getMonth()+1).padStart(2,'0') + '-' + String(heute.getDate()).padStart(2,'0');
+  const aktuelleKlasse = berechneKlasse(heuteIso); // "jetzige Klasse" am Tag des Ausdrucks
+
+  const druck = document.getElementById('druckBereich');
+  druck.innerHTML = '';
+
+  // Kopfzeile (nur erste Seite): links Copyright + Berichtsblock, rechts Logo – beide auf gleicher Hoehe
+  const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
+  const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
+  const copy = el('div', {id:'druckCopyright'}, linksBox);
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_131226-14:18';
+  const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
+  logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
+
+
+  // Kopf: Suchparameter + Ausdruckdatum + "Einträge ab" nur wenn ein Datum gewählt ist
+  let meta = '<strong>Ausgedruckt am:</strong> ' + isoZuDeutsch(heuteIso) + '<br>';
+  if (ab) meta += '<strong>Einträge ab:</strong> ' + isoZuDeutsch(ab) + '<br>';
+  meta += '<strong>Anzahl der Einträge:</strong> ' + letzteTreffer.length;
+  const kopf = el('div', {id:'druckKopf'}, linksBox);
+  kopf.innerHTML = '<h1>LogBuch-Bericht</h1><div id="druckMeta">' + meta + '</div>';
+
+  // Schüler (nur bei Schülersuche) / Klasse
+  const schBox = el('div', {id:'druckSchueler'}, linksBox);
+  if (modus === 'schueler'){
+    schBox.innerHTML = '<h2>Schüler: ' + suchWert.replace(/</g,'&lt;') +
+                       ' Klasse: ' + aktuelleKlasse + '</h2>';
+  } else {
+    schBox.innerHTML = '<h2>Jetzige Klasse: ' + aktuelleKlasse + '</h2>';
+  }
+
+  // Einträge ohne Schüler-ID, geordnet untereinander
+  const eintragKarte = (t)=>{
+    const farbe = (ARTE.find(a=>a.wert===t.art)||{}).farbe || '';
+    const karte = el('div', {class:'druck-eintrag ' + (FARBE_KLASSE[farbe] || '')}, druck);
+    const d = (t.datum && t.datum.indexOf('-') > -1) ? isoZuDeutsch(t.datum) : (t.datum || '');
+    karte.innerHTML =
+      '<div class="d-art">' + (t.art || '') + '</div>' +
+      '<div>' + d + '</div>' +
+      '<div>' + (t.lehrerkuerzel || '') + ' (' + (t.schulfach || '') + ') (' + (t.klasse || '') + ')' +
+        (modus === 'art' && t.schueler ? ' &ndash; ' + t.schueler.replace(/</g,'&lt;') : '') + '</div>' +
+      (t.art !== 'Lernentwicklungsplanung' ? '<div>' + (t.nachricht || '').replace(/</g,'&lt;').replace(/\n/g,'<br>') + '</div>' : '') +
+      (t.art === 'Lernentwicklungsplanung'
+        ? '<div><strong>Planung:</strong> ' + (t.planung || '').replace(/</g,'&lt;') + '</div>' +
+          '<div><strong>Ma&szlig;nahme:</strong> ' + (t.massnahme || '').replace(/</g,'&lt;') + '</div>' +
+          '<div><strong>Beobachtung:</strong> ' + (t.beobachtung || '').replace(/</g,'&lt;') + '</div>'
+        : '');
+  };
+
+  if (modus === 'schueler'){
+    // Nach Kategorien geordnet: Vorfallmelder, Inklusion, Elterngespräch (innerhalb: Datum absteigend)
+    const liste = letzteTreffer.slice();
+    liste.sort((a,b)=> KATEGORIE_REIHENFOLGE.indexOf(a.art) - KATEGORIE_REIHENFOLGE.indexOf(b.art));
+    const anzahl = {};
+    liste.forEach(t=>{ anzahl[t.art] = (anzahl[t.art] || 0) + 1; });
+    let aktuelleKat = null;
+    liste.forEach(t=>{
+      if (t.art !== aktuelleKat){
+        aktuelleKat = t.art;
+        const farbe = (ARTE.find(a=>a.wert===t.art)||{}).farbe || '';
+        const h = el('h2', {class:'druck-kat ' + (FARBE_KLASSE[farbe] || '')}, druck);
+        const n = anzahl[t.art];
+        h.textContent = t.art === 'Lernentwicklungsplanung' ? t.art : t.art + ' (' + n + (n === 1 ? ' Eintrag' : ' Einträge') + ')';
+      }
+      eintragKarte(t);
+    });
+  } else {
+    // Art-Suche: chronologisch absteigend untereinander auflisten
+    letzteTreffer.forEach(eintragKarte);
+  }
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Der Bericht wird immer als eigenes HTML-Dokument geöffnet. Dadurch kann der
+  // Webseitenkopf mit Logo, Autor und Versionsstand nicht in den PDF-Druck gelangen.
+  const hinweis = isIOS
+    ? '<div id="iosHinweis"><strong>PDF speichern (iPhone/iPad):</strong> Teilen-Symbol ' +
+      '(&#8593;) &rarr; Optionen / &bdquo;Als PDF sichern&ldquo; (alternativ: Drucken &rarr; Vorschau mit ' +
+      'zwei Fingern aufziehen).</div>'
+    : '';
+  const autoDruck = isIOS
+    ? ''
+    : '<script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print();},300);});<\/script>';
+  const htmlDokument = '<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&amp;display=swap">' +
+    '<title>LogBuch-Bericht</title><style>' + REPORT_CSS + '</style></head><body>' +
+    hinweis + druck.innerHTML + autoDruck + '</body></html>';
+  const blobUrl = URL.createObjectURL(new Blob([htmlDokument], {type: 'text/html'}));
+  const berichtFenster = window.open(blobUrl, '_blank');
+  if (!berichtFenster){
+    URL.revokeObjectURL(blobUrl);
+    zeigeMeldung('Der Bericht-Tab wurde blockiert. Bitte Pop-ups für diese Seite erlauben und erneut versuchen.', {fehler:true});
+    return;
+  }
+  setTimeout(()=>URL.revokeObjectURL(blobUrl), 120000);
+  zeigeMeldung(isIOS
+    ? 'Bericht im neuen Tab geöffnet → Teilen-Symbol für PDF.'
+    : 'Bericht in separatem Tab geöffnet. Der Druckdialog wird geöffnet.');
+});
+
+/* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
+const VERSION_STAND = '131226-16:37'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
+function aktualisiereFusszeile(){
+  document.getElementById('appCopyrightName').innerHTML =
+    '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
+  document.getElementById('appCopyrightAuthor').textContent = 'Dipl.-Ing HARBI';
+  document.getElementById('appVersion').textContent = 'Ver_' + VERSION_STAND;
+  document.getElementById('appTagline').innerHTML =
+    '<span class="tagline-i">I</span>nklusion, <span class="tagline-v">V</span>orfallmelder, ' +
+    '<span class="tagline-d">D</span>okumentation und <span class="tagline-lep">L</span>ernentwicklungsplanung';
+  const heute = new Date();
+  const heuteIso = heute.getFullYear() + '-' + String(heute.getMonth()+1).padStart(2,'0') + '-' + String(heute.getDate()).padStart(2,'0');
+  document.getElementById('appKlasse').textContent = 'Klasse: ' + berechneKlasse(heuteIso);
+}
+document.getElementById('logoTopLeft').src = document.querySelector('link[rel="icon"]').href;
+startThemenAuswahl();
+aktualisiereFusszeile();
+
+/* App-Oberfläche für den Home-Bildschirm bereitstellen. Externe Google-Abfragen
+   und Schülerdaten werden vom Service Worker ausdrücklich nicht gespeichert. */
+const appServiceWorkerErlaubt = location.protocol === 'https:' ||
+  (location.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(location.hostname));
+if ('serviceWorker' in navigator && appServiceWorkerErlaubt){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{
+      // Die Anwendung funktioniert auch ohne Offline-App-Cache vollständig weiter.
+    });
+  });
+}
+</script>
+</body>
+</html>

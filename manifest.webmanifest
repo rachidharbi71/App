@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "LogBuch – HARBI",
+  "short_name": "LogBuch",
+  "description": "Inklusion, Vorfallmelder, Dokumentation und Lernentwicklungsplanung",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#edf1f3",
+  "theme_color": "#edf1f3",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./logbuch-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logbuch-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
