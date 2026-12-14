@@ -117,6 +117,14 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 #meldung.aktiv { display: block; color: #d32f2f; border: 1.5px solid #d32f2f; font-size: 15px; }
 #meldung.blinkend { animation: blinkFeld 1s ease-in-out infinite; }
+@keyframes warteRahmenSchnell {
+  0%, 100% { border-color: #d32f2f; box-shadow: 0 0 0 rgba(211,47,47,0); }
+  50% { border-color: #f3aaaa; box-shadow: 0 0 8px rgba(211,47,47,0.28); }
+}
+#meldung.schnell-blinkend { animation: warteRahmenSchnell 0.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  #meldung.schnell-blinkend { animation: none; }
+}
 #meldung.fehler { color: #d32f2f; border-color: #d32f2f; }
 
 /* ============ Eigene Dropdown-Komponente ============ */
@@ -1538,7 +1546,7 @@ function zeigeMeldung(text, opt){
   opt = opt || {};
   const m = document.getElementById('meldung');
   m.textContent = text;
-  m.className = 'aktiv' + (opt.blinkend !== false ? ' blinkend' : '') + (opt.fehler ? ' fehler' : '');
+  m.className = 'aktiv' + (opt.blinkend !== false ? ' blinkend' : '') + (opt.schnellBlinkend ? ' schnell-blinkend' : '') + (opt.fehler ? ' fehler' : '');
   clearTimeout(m._t);
   if (!opt.dauerhaft) m._t = setTimeout(()=>{ m.className=''; m.textContent=''; }, opt.ms || 4000);
 }
@@ -2740,7 +2748,7 @@ document.getElementById('btnSuchen').addEventListener('click', async ()=>{
   const btnSuchen = document.getElementById('btnSuchen');
   btnSuchen.disabled = true;
   btnSuchen.textContent = 'Suche läuft …';
-  zeigeMeldung('Bitte warten! … Suchvorgang kann bis zu 15 s dauern', {blinkend:false, dauerhaft:true});
+  zeigeMeldung('Bitte warten! … Suchvorgang kann bis zu 15 s dauern', {blinkend:false, schnellBlinkend:true, dauerhaft:true});
   try {
     const url = SCRIPT_URL + '?modus=' + encodeURIComponent(modus) + '&wert=' + encodeURIComponent(wert); // Filterung 'ab' clientseitig
     const ctrl = new AbortController();                    // Timeout, damit die Meldung nicht endlos haengt
@@ -3251,7 +3259,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '141226-16:54'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '141226-17:38'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
