@@ -804,19 +804,6 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
 #themenDropdown .dd-opt:hover, #themenDropdown .dd-opt:focus-visible { background: #eef3f8; }
 #themenDropdown .dd-opt:focus-visible { outline: 2px solid #7b8b95; outline-offset: -2px; }
 #themenSucheKopf { width: 100%; }
-#themenBlock, #abfrageKriteriumNebenThema { min-width: 0; }
-#themenSucheKopf.abfrage-aktiv {
-  display: grid; grid-template-columns: minmax(0, calc(50% - 1ch)) minmax(0, calc(50% - 1ch));
-  column-gap: 2ch; align-items: start;
-}
-#themenSucheKopf.abfrage-aktiv #suchKriteriumZeile { height: auto; margin: 0; padding: 0; }
-#themenSucheKopf.abfrage-aktiv #suchKriteriumZeile > .feld {
-  width: 100%; height: auto; display: flex; flex-direction: column; gap: 0;
-}
-#themenSucheKopf.abfrage-aktiv #suchKriteriumZeile .feldlabel {
-  flex: none; min-height: 47px; margin: 0; display: flex; align-items: center;
-}
-#themenSucheKopf.abfrage-aktiv #suchenNachSel { width: 100%; margin-bottom: 8px; }
 #suchWertZeile > .feld:first-child { flex: 5 1 0; min-width: 0; }
 #suchWertZeile > .feld:nth-child(2) { flex: 3 1 0; min-width: 0; }
 @keyframes notenkonferenzBlink {
@@ -1119,7 +1106,6 @@ button:not(:disabled):active,
 }
 @media (max-width: 600px) {
   #zeileDatum { flex-wrap: wrap; }
-  #themenSucheKopf.abfrage-aktiv { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   #suchWertZeile > .feld:first-child,
   #suchWertZeile > .feld:nth-child(2),
   #zeileDatum > .datum-feld,
@@ -1185,6 +1171,62 @@ button, .dd-btn, .dd-opt, [role="button"] { touch-action: manipulation; }
 @media (pointer: coarse) {
   input[type="text"], input[type="password"], input[type="date"], textarea, select, .dd-btn { font-size: 16px; }
 }
+/* ============ Inhaltsabhaengige, kompakte Formularbreiten ============ */
+/* Die Formularspalte waechst mit ihrem Inhalt, bleibt aber begrenzt.
+   Der Ergebnisbereich erhaelt automatisch den gesamten uebrigen Platz. */
+#mainContent.workspace { grid-template-columns: fit-content(430px) minmax(0, 1fr); }
+#topArea.entry-panel { min-width: 310px; }
+.zeile > .feld { flex: 0 1 auto; width: fit-content; max-width: 100%; }
+.feldgruppe {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+  width: fit-content; max-width: 100%;
+}
+.feldgruppe > .feld { flex: 0 1 auto; width: fit-content; max-width: 100%; }
+#kuerzelInp { width: 8ch; min-width: 8ch; }
+#fachInp { width: 24ch; min-width: 12ch; max-width: 100%; }
+#pwInp { width: 12ch; min-width: 12ch; max-width: 100%; }
+#zeileDatum { flex-wrap: wrap; }
+#zeileDatum > .datum-feld,
+#zeileDatum > .feld:not(.datum-feld) {
+  flex: 0 1 auto; width: fit-content; min-width: 0; max-width: 100%;
+}
+input[type="date"] {
+  width: 14ch; width: fit-content;
+  min-width: 14ch; max-width: 100%;
+}
+.dd { width: fit-content; max-width: 100%; }
+.dd-btn { width: fit-content; min-width: 12ch; max-width: 100%; }
+#themenDropdown, #themenDropdown .dd-btn { width: fit-content; min-width: 22ch; max-width: 100%; }
+#themenDropdown .dd-liste { width: 100%; }
+#suchenNachSel { width: fit-content; min-width: 16ch; max-width: 100%; }
+#suchKriteriumZeile > .feld { flex: 0 1 auto; width: fit-content; }
+#suchWertZeile > .feld:first-child,
+#suchWertZeile > .feld:nth-child(2) {
+  flex: 0 1 auto; width: fit-content; min-width: 0; max-width: 100%;
+}
+#suchWertZeile .dd-btn { min-width: 20ch; }
+#eintragAbInp { width: 14ch; width: fit-content; min-width: 14ch; }
+
+@media (max-width: 900px) {
+  #topArea.entry-panel { width: 100%; min-width: 0; }
+}
+@media (max-width: 600px) {
+  .zeile > .feld,
+  .feldgruppe,
+  .feldgruppe > .feld,
+  #zeileDatum > .datum-feld,
+  #zeileDatum > .feld:not(.datum-feld),
+  #suchKriteriumZeile > .feld,
+  #suchWertZeile > .feld:first-child,
+  #suchWertZeile > .feld:nth-child(2) {
+    flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%;
+  }
+  .dd, .dd-btn, #suchenNachSel, #fachInp, #kuerzelInp, #pwInp,
+  input[type="date"], #suchWertZeile .dd-btn, #eintragAbInp,
+  #themenDropdown, #themenDropdown .dd-btn {
+    width: 100%; min-width: 0; max-width: 100%;
+  }
+}
 </style>
 </head>
 <body>
@@ -1210,18 +1252,6 @@ button, .dd-btn, .dd-opt, [role="button"] { touch-action: manipulation; }
               <option value="eingeben">✏️  Daten eingeben</option>
               <option value="abrufen">🔍  Daten abrufen</option>
             </select>
-          </div>
-        </div>
-        <div id="abfrageKriteriumNebenThema" class="versteckt">
-          <div class="zeile sichtbar" id="suchKriteriumZeile">
-            <div class="feld">
-              <label class="feldlabel" for="suchenNachSel">Suchen nach</label>
-              <select id="suchenNachSel" class="blinkt">
-                <option value="">--- bitte w&auml;hlen ---</option>
-                <option value="schueler">Sch&uuml;ler</option>
-                <option value="art">Art des Eintrags</option>
-              </select>
-            </div>
           </div>
         </div>
       </div>
@@ -1278,6 +1308,16 @@ button, .dd-btn, .dd-opt, [role="button"] { touch-action: manipulation; }
       <section id="abfrageBereich" class="query-panel versteckt" aria-label="Abfrage">
         <!-- ===== ABFRAGEMODUS ===== -->
         <div id="sucheModus">
+          <div class="zeile sichtbar" id="suchKriteriumZeile">
+            <div class="feld">
+              <label class="feldlabel" for="suchenNachSel">Suchen nach</label>
+              <select id="suchenNachSel" class="blinkt">
+                <option value="">--- bitte w&auml;hlen ---</option>
+                <option value="schueler">Sch&uuml;ler</option>
+                <option value="art">Art des Eintrags</option>
+              </select>
+            </div>
+          </div>
           <div class="zeile" id="suchWertZeile"></div>
           <div id="suchBtnZeile">
             <button id="btnSuchen" class="gruen" disabled>Suchen</button>
@@ -1764,8 +1804,6 @@ function aktualisiereNavigation(){
   const zeigeAbfrage = zustand.modus === 'abfragen';
   themenDropdownSynchronisieren();
   document.getElementById('topContent').classList.toggle('versteckt', !zeigeEingabe);
-  document.getElementById('themenSucheKopf').classList.toggle('abfrage-aktiv', zeigeAbfrage);
-  document.getElementById('abfrageKriteriumNebenThema').classList.toggle('versteckt', !zeigeAbfrage);
   document.getElementById('eingabeModus').classList.toggle('versteckt', !zeigeEingabe);
   document.getElementById('abfrageBereich').classList.toggle('versteckt', !zeigeAbfrage);
   document.getElementById('sucheModus').classList.toggle('versteckt', !zeigeAbfrage);
@@ -3137,7 +3175,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const schBox = el('div', {id:'druckSchueler'}, linksBox);
   if (modus === 'schueler'){
     schBox.innerHTML = '<h2>Schüler: ' + suchWert.replace(/</g,'&lt;') +
-                       ' Klasse: ' + aktuelleKlasse + '</h2>';
+                       '<br>Klasse: ' + aktuelleKlasse + '</h2>';
   } else {
     schBox.innerHTML = '<h2>Jetzige Klasse: ' + aktuelleKlasse + '</h2>';
   }
@@ -3213,7 +3251,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '131226-16:37'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '141226-16:54'; /* Format: TTMMJJ-HH:MM; bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
