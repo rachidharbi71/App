@@ -3333,7 +3333,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
   const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
   const copy = el('div', {id:'druckCopyright'}, linksBox);
-  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_261226  21:06';
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_261226  22:13';
   const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
   logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
 
@@ -3425,7 +3425,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '261226  21:06'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '261226  22:13'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
@@ -3759,17 +3759,14 @@ document.getElementById('btnQnNotenAendern').addEventListener('click',()=>{
   document.getElementById('qnPin').focus();
 });
 const qnPinEl=document.getElementById('qnPin');
-qnPinEl.addEventListener('input',()=>{
-  qnPinEl.value=qnPinEl.value.replace(/\D/g,'').slice(0,4);
-  document.getElementById('qnPinFehler').textContent='';
-});
-qnPinEl.addEventListener('keydown',e=>{
-  if(e.key!=='Enter')return;
+/* Prueft PIN und zeigt/versteckt die Werkzeuge. */
+function qnPinPruefen(){
   if(qnPinEl.value==='1971'){
     qnFreigegeben=true;
     qnPinEl.classList.add('feld-ok');
     document.getElementById('qnPinFehler').textContent='';
     document.getElementById('qnWerkzeuge').classList.remove('versteckt');
+    qnPinEl.blur(); /* iPhone-Tastatur schließen, damit die Werkzeuge sichtbar sind */
   } else {
     qnFreigegeben=false;
     qnPinEl.classList.remove('feld-ok');
@@ -3777,6 +3774,14 @@ qnPinEl.addEventListener('keydown',e=>{
     document.getElementById('qnPinFehler').textContent='🚫 Du bist nicht berechtigt, auf diesen Bereich zuzugreifen.';
     qnPinEl.select();
   }
+}
+qnPinEl.addEventListener('input',()=>{
+  qnPinEl.value=qnPinEl.value.replace(/\D/g,'').slice(0,4);
+  document.getElementById('qnPinFehler').textContent='';
+  if(qnPinEl.value.length===4) qnPinPruefen(); /* iPhone/iPad: keine Enter-Taste -> bei 4. Ziffer automatisch pruefen */
+});
+qnPinEl.addEventListener('keydown',e=>{
+  if(e.key==='Enter') qnPinPruefen();
 });
 
 /* ✏️: Noten wackeln dezent und sind überschreibbar */
