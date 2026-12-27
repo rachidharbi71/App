@@ -301,6 +301,22 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 #schuelerIdFeld h3 { font-size: 18px; margin-bottom: 8px; }
 #schuelerIdFeld .idLabel { font-weight: bold; color: #111; }
 #schuelerIdFeld .idInfo { color: #444; }
+.idLink { color: #2563eb; text-decoration: underline; word-break: break-all; }
+/* Bueroklammer am Event: +20% groesser, dezentes Wackeln, Klick oeffnet die Datei */
+.idClip {
+  font-size: 1.2em;
+  text-decoration: none;
+  display: inline-block;
+  transform-origin: 50% 80%;
+  animation: idClipWackeln 2.2s ease-in-out infinite;
+}
+@keyframes idClipWackeln {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+.idClip:hover { animation-play-state: paused; }
+/* Schueler-ID: Bueroklammern nochmals +20% gegenueber den Karten */
+#schuelerIdFeld .idClip { font-size: 1.44em; }
 @media (max-width: 900px) {
   #ergebnisWrap { flex-direction: column; }
   #schuelerIdFeld { width: 100%; min-width: 0; }
@@ -914,7 +930,7 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
   .nk-pinzeile { align-items: stretch; }
   #btnNotenkonferenzLaden { flex: 1 1 190px; }
 }
-#berichtBtnZeile button { min-height: 36px; padding: 7px 11px; font-size: 12px; }
+#berichtBtnZeile button { min-height: 42px; padding: 8px 13px; font-size: 14px; }
 #ergebnisWrap { flex-direction: column; align-items: stretch; gap: 12px; }
 #ergebnisListe { width: 100%; }
 #ergebnisListe:empty::before { content: 'Keine Suchergebnisse.'; padding: 16px 0; font-size: 13px; }
@@ -1237,7 +1253,10 @@ input[type="date"] {
   --line:oklch(0.88 0.012 255);--surface:oklch(0.985 0.004 255);--paper:oklch(1 0 0);
   --green:oklch(0.48 0.11 155);--green-light:oklch(0.50 0.10 155);--gold:oklch(0.70 0.15 82);
   --orange:oklch(0.56 0.16 45);--red:oklch(0.48 0.19 20);--brown:oklch(0.32 0.055 55);--neutral:oklch(0.48 0.025 255);
-}#quartalsnotenBereich *{box-sizing:border-box}#quartalsnotenBereich select, #quartalsnotenBereich button{font:inherit}#quartalsnotenBereich button{cursor:pointer}#quartalsnotenBereich button:disabled{cursor:default;opacity:.4}#quartalsnotenBereich :focus-visible{outline:3px solid var(--blue);outline-offset:3px}#quartalsnotenBereich .topbar{border-bottom:1px solid var(--line);background:var(--paper)}#quartalsnotenBereich .topbar-inner{max-width:1280px;margin:0 auto;padding:20px 24px}#quartalsnotenBereich .brand-title{margin:0;font-size:22.08px;line-height:1.2;letter-spacing:-.02em;border:1.5px solid #111;border-radius:8px;padding:4px 12px;background:#fff;width:fit-content}#quartalsnotenBereich .brand-subtitle{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.4}#quartalsnotenBereich .qn-main{max-width:1280px;margin:0 auto;padding:40px 24px}#quartalsnotenBereich .controls{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:16px;text-align:left}#quartalsnotenBereich .control label, #quartalsnotenBereich .control-label{display:block;margin-bottom:8px;font-size:16px;font-weight:650}#quartalsnotenBereich select{display:block;width:190px;min-height:52px;padding:10px 40px 10px 14px;border:1px solid oklch(0.72 0.03 255);border-radius:8px;background:var(--paper);color:var(--ink);font-size:17px;font-weight:600;cursor:pointer;transition:border-color .18s ease}#quartalsnotenBereich select:hover{border-color:var(--blue)}#quartalsnotenBereich .student-control select{width:min(420px,calc(100vw - 48px))}#quartalsnotenBereich .quarter-switch{display:flex;gap:4px}#quartalsnotenBereich .quarter-button{min-width:52px;min-height:52px;padding:8px 12px;border:1px solid oklch(0.72 0.03 255);background:var(--paper);color:var(--ink);font-weight:700;transition:background-color .18s ease,color .18s ease,border-color .18s ease}#quartalsnotenBereich .quarter-button:first-child{border-radius:8px 0 0 8px}#quartalsnotenBereich .quarter-button:last-child{border-radius:0 8px 8px 0}#quartalsnotenBereich .quarter-button:not(:first-child){margin-left:-1px}#quartalsnotenBereich .quarter-button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);position:relative}#quartalsnotenBereich .quarter-button.active, #quartalsnotenBereich .quarter-button.active:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:var(--paper);position:relative}#quartalsnotenBereich .overview{margin-top:48px;text-align:center}#quartalsnotenBereich .student-name{margin:0;font-size:clamp(25px,3vw,36px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}#quartalsnotenBereich .summary{display:inline-block;margin:0 0 0 2ch;color:var(--muted);font-size:32px;line-height:1.2;vertical-align:baseline}#quartalsnotenBereich .summary.has-deficit{color:var(--red);font-weight:650}#quartalsnotenBereich .grades{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,154.4px);grid-auto-rows:auto;justify-content:center;background:#f4f6f9;text-align:left}#quartalsnotenBereich .grade-cell{display:flex;flex-direction:column;width:154.4px;min-height:95.2px;padding:3px 5px 4px;background:var(--paper);box-shadow:0 0 0 1px rgba(148,178,224,.5)}#quartalsnotenBereich .grade-cell.has-history{min-height:95.2px}#quartalsnotenBereich .subject{flex:none;max-width:100%;font-size:30px;font-weight:750;line-height:.9;letter-spacing:-.035em;overflow-wrap:normal;word-break:normal}#quartalsnotenBereich .very-long-subject .subject{letter-spacing:-.08em;overflow-wrap:anywhere}#quartalsnotenBereich .grade{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 2px;font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;font-size:45px;font-weight:800;line-height:.8;font-variant-numeric:tabular-nums;white-space:nowrap;background:transparent}#quartalsnotenBereich .deficit-history{flex:none;align-self:flex-end;max-width:100%;color:var(--red);font-size:16px;font-weight:650;line-height:1.2;text-align:right;animation:history-blink 2.6s ease-in-out infinite}#quartalsnotenBereich .g1{color:var(--green)}#quartalsnotenBereich .g2{color:var(--green-light)}#quartalsnotenBereich .g3{color:var(--gold)}#quartalsnotenBereich .g4{color:var(--orange)}#quartalsnotenBereich .deficit{color:var(--red);animation:deficit-blink 1.5s ease-in-out infinite}#quartalsnotenBereich .nb{color:var(--brown)}#quartalsnotenBereich .nt{color:var(--neutral)}#quartalsnotenBereich .e3{color:var(--blue)}#quartalsnotenBereich .empty{color:var(--muted)}@keyframes deficit-blink{0%,42%,100%{opacity:1}58%,78%{opacity:.25}}@keyframes history-blink{0%,100%{color:var(--red);opacity:.9}50%{color:var(--blue);opacity:.65}}@media (max-width:700px){#quartalsnotenBereich .qn-main{padding-top:32px}}@media (max-width:560px){#quartalsnotenBereich .topbar-inner{padding:16px}#quartalsnotenBereich .brand-title{font-size:22.08px}#quartalsnotenBereich .qn-main{padding:28px 16px}#quartalsnotenBereich .controls{gap:12px}#quartalsnotenBereich .control label, #quartalsnotenBereich .control-label{font-size:15px}#quartalsnotenBereich .student-control{width:100%}#quartalsnotenBereich .student-control select{width:100%;font-size:16px}#quartalsnotenBereich .quarter-button{min-width:48px;padding:8px 10px}}@media (prefers-reduced-motion:reduce){#quartalsnotenBereich *, #quartalsnotenBereich *::before, #quartalsnotenBereich *::after{scroll-behavior:auto!important;transition:none!important}#quartalsnotenBereich .deficit, #quartalsnotenBereich .deficit-history{animation:none}}@media print{#quartalsnotenBereich .topbar{border:0}#quartalsnotenBereich .qn-main{padding-top:24px}#quartalsnotenBereich .grades{grid-template-columns:repeat(auto-fit,154.4px)}#quartalsnotenBereich .deficit, #quartalsnotenBereich .deficit-history{animation:none}}
+}#quartalsnotenBereich *{box-sizing:border-box}#quartalsnotenBereich select, #quartalsnotenBereich button{font:inherit}#quartalsnotenBereich button{cursor:pointer}#quartalsnotenBereich button:disabled{cursor:default;opacity:.4}#quartalsnotenBereich :focus-visible{outline:3px solid var(--blue);outline-offset:3px}#quartalsnotenBereich .topbar{border-bottom:1px solid var(--line);background:var(--paper)}#quartalsnotenBereich .topbar-inner{max-width:1280px;margin:0 auto;padding:20px 24px}#quartalsnotenBereich .brand-title{margin:0;font-size:22.08px;line-height:1.2;letter-spacing:-.02em;border:1.5px solid #111;border-radius:8px;padding:4px 12px;background:#fff;width:fit-content}#quartalsnotenBereich .brand-subtitle{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.4}#quartalsnotenBereich .qn-main{max-width:1280px;margin:0 auto;padding:40px 24px}#quartalsnotenBereich .controls{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:16px;text-align:left}#quartalsnotenBereich .control label, #quartalsnotenBereich .control-label{display:block;margin-bottom:8px;font-size:16px;font-weight:650}#quartalsnotenBereich select{display:block;width:190px;min-height:52px;padding:10px 40px 10px 14px;border:1px solid oklch(0.72 0.03 255);border-radius:8px;background:var(--paper);color:var(--ink);font-size:17px;font-weight:600;cursor:pointer;transition:border-color .18s ease}#quartalsnotenBereich select:hover{border-color:var(--blue)}#quartalsnotenBereich .student-control select{width:min(420px,calc(100vw - 48px))}#quartalsnotenBereich .quarter-switch{display:flex;gap:4px}#quartalsnotenBereich .quarter-button{min-width:52px;min-height:52px;padding:8px 12px;border:1px solid oklch(0.72 0.03 255);background:var(--paper);color:var(--ink);font-weight:700;transition:background-color .18s ease,color .18s ease,border-color .18s ease}#quartalsnotenBereich .quarter-button:first-child{border-radius:8px 0 0 8px}#quartalsnotenBereich .quarter-button:last-child{border-radius:0 8px 8px 0}#quartalsnotenBereich .quarter-button:not(:first-child){margin-left:-1px}#quartalsnotenBereich .quarter-button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);position:relative}#quartalsnotenBereich .quarter-button.active, #quartalsnotenBereich .quarter-button.active:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:var(--paper);position:relative}
+@keyframes qnQuartalRandBlink{0%,100%{border-color:#111}50%{border-color:var(--blue)}}
+#quartalsnotenBereich .quarter-button.active{animation:qnQuartalRandBlink 1.8s ease-in-out infinite}
+#quartalsnotenBereich .quarter-button,#quartalsnotenBereich .quarter-button:first-child,#quartalsnotenBereich .quarter-button:last-child{border-radius:8px}#quartalsnotenBereich .overview{margin-top:48px;text-align:center}#quartalsnotenBereich .student-name{margin:0;font-size:clamp(25px,3vw,36px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}#quartalsnotenBereich .summary{display:inline-block;margin:0 0 0 2ch;color:var(--muted);font-size:32px;line-height:1.2;vertical-align:baseline}#quartalsnotenBereich .summary.has-deficit{color:var(--red);font-weight:650}#quartalsnotenBereich .grades{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,154.4px);grid-auto-rows:auto;justify-content:center;background:#f4f6f9;text-align:left}#quartalsnotenBereich .grade-cell{display:flex;flex-direction:column;width:154.4px;min-height:95.2px;padding:3px 5px 4px;background:var(--paper);box-shadow:0 0 0 1px rgba(148,178,224,.5)}#quartalsnotenBereich .grade-cell.has-history{min-height:95.2px}#quartalsnotenBereich .subject{flex:none;max-width:100%;font-size:30px;font-weight:750;line-height:.9;letter-spacing:-.035em;overflow-wrap:normal;word-break:normal}#quartalsnotenBereich .very-long-subject .subject{letter-spacing:-.08em;overflow-wrap:anywhere}#quartalsnotenBereich .grade{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 2px;font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;font-size:45px;font-weight:800;line-height:.8;font-variant-numeric:tabular-nums;white-space:nowrap;background:transparent}#quartalsnotenBereich .deficit-history{flex:none;align-self:flex-end;max-width:100%;color:var(--red);font-size:16px;font-weight:650;line-height:1.2;text-align:right;animation:history-blink 2.6s ease-in-out infinite}#quartalsnotenBereich .g1{color:var(--green)}#quartalsnotenBereich .g2{color:var(--green-light)}#quartalsnotenBereich .g3{color:var(--gold)}#quartalsnotenBereich .g4{color:var(--orange)}#quartalsnotenBereich .deficit{color:var(--red);animation:deficit-blink 1.5s ease-in-out infinite}#quartalsnotenBereich .nb{color:var(--brown)}#quartalsnotenBereich .nt{color:var(--neutral)}#quartalsnotenBereich .e3{color:var(--blue)}#quartalsnotenBereich .empty{color:var(--muted)}@keyframes deficit-blink{0%,42%,100%{opacity:1}58%,78%{opacity:.25}}@keyframes history-blink{0%,100%{color:var(--red);opacity:.9}50%{color:var(--blue);opacity:.65}}@media (max-width:700px){#quartalsnotenBereich .qn-main{padding-top:32px}}@media (max-width:560px){#quartalsnotenBereich .topbar-inner{padding:16px}#quartalsnotenBereich .brand-title{font-size:22.08px}#quartalsnotenBereich .qn-main{padding:28px 16px}#quartalsnotenBereich .controls{gap:12px}#quartalsnotenBereich .control label, #quartalsnotenBereich .control-label{font-size:15px}#quartalsnotenBereich .student-control{width:100%}#quartalsnotenBereich .student-control select{width:100%;font-size:16px}#quartalsnotenBereich .quarter-button{min-width:48px;padding:8px 10px}}@media (prefers-reduced-motion:reduce){#quartalsnotenBereich *, #quartalsnotenBereich *::before, #quartalsnotenBereich *::after{scroll-behavior:auto!important;transition:none!important}#quartalsnotenBereich .deficit, #quartalsnotenBereich .deficit-history{animation:none}}@media print{#quartalsnotenBereich .topbar{border:0}#quartalsnotenBereich .qn-main{padding-top:24px}#quartalsnotenBereich .grades{grid-template-columns:repeat(auto-fit,154.4px)}#quartalsnotenBereich .deficit, #quartalsnotenBereich .deficit-history{animation:none}}
 /* PDF-Upload im QN-Kopf */
 #quartalsnotenBereich .qn-upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 #quartalsnotenBereich .qn-pdf-status{color:#9ca3af;font-style:italic;font-size:13.77px}
@@ -1345,6 +1364,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.dd-btn:focus-vi
 input:disabled,input.ausgegraut{background:#e8edf4}
 .dd.auf .dd-btn{border-radius:10px 10px 0 0}
 .dd-liste{border-color:#b7c5d8;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(46,74,104,.18)}
+/* Button „Zu den Quartalsnoten“: Inhalt +15% (14 px -> 16 px), Feld angepasst */
+#berichtBtnZeile button#btnZuQuartalsnoten { font-size: 16px; min-height: 46px; padding: 10px 18px; }
+/* Offene Dropdown-Liste: immer so breit wie die breiteste Option (sonst Abschneiden langer Woerter) */
+.dd-liste { width: max-content; max-width: min(92vw, 60ch); }
 .dd-opt{padding:9px 12px;border-left-width:4px}
 .dd-opt:hover{filter:brightness(.96)}
 
@@ -1477,7 +1500,7 @@ button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
     <section id="bottomArea" class="results-panel" aria-label="Informationen und Suchergebnisse">
       <div id="startHinweis" class="start-hinweis">
         <section class="start-notenkonferenz">
-          <button id="btnNotenkonferenz" type="button">📌 Notenkonferenz</button>
+          <button id="btnNotenkonferenz" type="button">👥💬 Notenkonferenz</button>
         </section>
       </div>
       <div id="notenkonferenzBereich" class="versteckt" aria-label="Notenkonferenz">
@@ -1518,7 +1541,7 @@ button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
           <h2 id="ergebnisTitel">Ergebnisse</h2>
           <div id="berichtBtnZeile" class="versteckt">
             <button id="btnZuQuartalsnoten" type="button" class="hellgrau" style="margin-right:3ch">📝 Zu den Quartalsnoten</button>
-            <button id="btnBericht" type="button" class="hellgrau">Bericht drucken (PDF)</button>
+            <button id="btnBericht" type="button" class="hellgrau">Bericht drucken 🖨️</button>
           </div>
         </div>
         <div id="ergebnisWrap">
@@ -1650,7 +1673,7 @@ button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
 <script>
 "use strict";
 /* ================= Konfiguration ================= */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_3v6wOL3Fk1ZvXSOFwGKqGAw3TAm_dsd1RIwQ7HXNrESILALbLA5OBjYOuRy4ieGGFw/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZZMJL-aY-EHTN7ivIPEa9615Wlg5l6rSSnh9M1ltfufzNVsT1gkt4A0uGAMvm6Bcw0Q/exec';
 const PASSWORT_SB = "1971";
 
 const SCHUELERLISTE = [
@@ -1672,9 +1695,9 @@ const ARTE = [
 const ARTE_SUCHE = ARTE.filter(a => a.wert !== 'Schülerbesonderheit'); // inkl. Lernentwicklungsplanung, weiterhin ohne Schülerbesonderheit
 const NACHRICHT_ERGAENZBAR = ['Inklusion', 'Vorfallmelder', 'Elterngespräch'];
 const SONDER = [
-  { wert:"BUT", farbe:"gruen" }, { wert:"Förderbedarf", farbe:"orange" },
-  { wert:"LRS", farbe:"violett" }, { wert:"Nachteilsausgleich", farbe:"petrol" },
-  { wert:"Merkmal", farbe:"blau" }
+  { wert:"Beschluss", farbe:"rot" }, { wert:"BUT", farbe:"gruen" },
+  { wert:"Förderbedarf", farbe:"orange" }, { wert:"LRS", farbe:"violett" },
+  { wert:"Merkmal", farbe:"blau" }, { wert:"Nachteilsausgleich", farbe:"petrol" }
 ];
 const FOERDER = ["LE","GE","ESE","SQ","KME","ASS"];
 const FARBE_KLASSE = { gruen:"k-gruen", rot:"k-rot", gelb:"k-gelb", blau:"k-blau", violett:"k-violett" };
@@ -2430,7 +2453,7 @@ function entferneSonderauswahl(beibehalten){
 }
 function baueUnterauswahl(typ){
   if (ddUnter) { ddUnter.element.closest('.feld').remove(); ddUnter = null; }
-  if (!typ || typ === 'Merkmal') { pruefeVollstaentlichUndAktualisiere(); return; }
+  if (!typ || typ === 'Merkmal' || typ === 'Beschluss') { pruefeVollstaentlichUndAktualisiere(); return; }
   const zeile = document.getElementById('zeileSonder');
 
   if (typ === 'BUT' || typ === 'LRS'){
@@ -2461,8 +2484,8 @@ function istVollstaendig(){
   if (zustand.schuelerAuswahl.length === 0) return false;
   if (zustand.art === 'Schülerbesonderheit'){
     if (!zustand.sonderTyp) return false;
-    if (zustand.sonderTyp !== 'Merkmal' && !zustand.sonderWert) return false;
-    // Merkmal: Schueler bereits ueber Feld Schueler gewaehlt
+    if (zustand.sonderTyp !== 'Merkmal' && zustand.sonderTyp !== 'Beschluss' && !zustand.sonderWert) return false;
+    // Merkmal und Beschluss: Schueler bereits ueber Feld Schueler gewaehlt
   }
   return true;
 }
@@ -2979,6 +3002,13 @@ function lepInhaltSetzen(inhalt, text, rx){
   });
 }
 
+// Bueroklammer(n) fuer Anhaenge einer Trefferkarte (+15%, Wackeln, Klick oeffnet Datei)
+function anhangClipsHtml(anhaenge){
+  const links = String(anhaenge || '').split('\n').map(x=>x.trim()).filter(Boolean);
+  if (!links.length) return '';
+  return '&nbsp;&nbsp;' + links.map(u=>'<a href="'+u.replace(/"/g,'%22')+'" target="_blank" rel="noopener" class="idClip" title="Anhang öffnen">📎</a>').join(' ');
+}
+
 function lepFeldBlock(t, trefferRx, feldDefinitionen){
   const nachrichtModus = !!feldDefinitionen;
   const definitionen = feldDefinitionen || [['Planung','planung'],['Maßnahme','massnahme'],['Beobachtung','beobachtung']];
@@ -3099,6 +3129,9 @@ function lepFeldBlock(t, trefferRx, feldDefinitionen){
     toggle.textContent = '\u25BC'; // dunkelrotes Dreieck nach unten = aufklappen
     if (!inhalt) inhalt = el('span', {class:'lep-inhalt'}, feldDiv);
     lepInhaltSetzen(inhalt, t[pair[1]], wrap._rx); // kursiv & ausgegraut, "-"-Zeilen mit hängendem Einzug, Treffer markiert
+    if (nachrichtModus && t.anhaenge){
+      inhalt.innerHTML = inhalt.innerHTML.replace(/\s+$/, '') + anhangClipsHtml(t.anhaenge);
+    }
     const schliessen = ()=>{
       if (!wrap._editors[pair[1]]) return;
       wrap._editors[pair[1]].editor.remove();
@@ -3192,14 +3225,14 @@ function zeigeErgebnisse(json, modus){
       karte.innerHTML =
         (t.art === 'Lernentwicklungsplanung'
           ? '<div class="lep-kopfzeile">' + lepEinleitung + d + ' durch ' +
-            (t.lehrerkuerzel||'') + ' (' + (t.schulfach||'') + ') (' + (t.klasse||'') + ')</div>'
+            (t.lehrerkuerzel||'') + ' (' + (t.schulfach||'') + ') (' + (t.klasse||'') + ')' +
+            anhangClipsHtml(t.anhaenge) + '</div>'
           : '<div class="zeile-art">' + (t.art||'') + '</div>' +
             '<div>' + d + '</div>' +
             '<div>' + (t.lehrerkuerzel||'') + ' (' + (t.schulfach||'') + ') (' + (t.klasse||'') + ')' +
               (modus==='art' && t.schueler ? ' – ' + t.schueler : '') + '</div>') +
         (t.art !== 'Lernentwicklungsplanung' && !NACHRICHT_ERGAENZBAR.includes(t.art)
-          ? '<div>' + (t.nachricht||'').replace(/</g,'&lt;') + '</div>' : '') +
-        (t.anhaenge ? '<div class="eintrag-anhang"><a href="' + t.anhaenge + '" target="_blank" rel="noopener">Dateianhang</a></div>' : '');
+          ? '<div>' + (t.nachricht||'').replace(/</g,'&lt;') + anhangClipsHtml(t.anhaenge) + '</div>' : '');
       if (t.art === 'Lernentwicklungsplanung') {
         karte.appendChild(lepFeldBlock(t, null)); // Markierung nur in Inklusion
       } else if (NACHRICHT_ERGAENZBAR.includes(t.art)) {
@@ -3253,12 +3286,26 @@ function zeigeErgebnisse(json, modus){
   if (modus === 'schueler' && json.schuelerId){
     const id = json.schuelerId;
     const zeilen = [];
+    // Anhaenge (Bueroklammer) direkt an der Eventzeile mit gleichem Datum
+    const genutzteAnhaenge = new Set();
+    function clipsFuer(datum){
+      if (!id.anhaenge || !id.anhaenge.length) return '';
+      const d = isoZuDeutsch(datum);
+      const links = [];
+      id.anhaenge.forEach((a, idx)=>{
+        if (genutzteAnhaenge.has(idx) || isoZuDeutsch(a.datum) !== d) return;
+        genutzteAnhaenge.add(idx);
+        links.push('<a href="' + String(a.url||'').replace(/"/g,'%22') + '" target="_blank" rel="noopener" class="idClip" title="Anhang oeffnen">📎</a>');
+      });
+      return links.length ? ' ' + links.join(' ') : '';
+    }
     function idZeile(symbol, label, obj){
       if (!obj || !obj.wert) return;
       const d = isoZuDeutsch(obj.datum);
       zeilen.push('<div><span class="idLabel">' + symbol + ' ' + label + ':</span> ' + obj.wert +
         (d ? ' <span class="idInfo">(' + d + ')</span>' : '') +
-        (obj.info ? ' <span class="idInfo">' + obj.info.replace(/</g,'&lt;') + '</span>' : '') + '</div>');
+        (obj.info ? ' <span class="idInfo">' + obj.info.replace(/</g,'&lt;') + '</span>' : '') +
+        clipsFuer(obj.datum) + '</div>');
     }
     idZeile('📚','BUT', id.but);
     idZeile('🧩','Förderbedarf', id.foerderbedarf);
@@ -3269,7 +3316,17 @@ function zeigeErgebnisse(json, modus){
         const d = isoZuDeutsch(mk.datum);
         zeilen.push('<div><span class="idLabel">◉ Merkmal:</span> ' +
           (d ? '<span class="idInfo">(' + d + ')</span> ' : '') +
-          '<span class="idInfo">' + (mk.info||'').replace(/</g,'&lt;') + '</span></div>');
+          '<span class="idInfo">' + (mk.info||'').replace(/</g,'&lt;') + '</span>' +
+          clipsFuer(mk.datum) + '</div>');
+      });
+    }
+    if (id.beschluesse && id.beschluesse.length){
+      id.beschluesse.forEach(b=>{
+        const d = isoZuDeutsch(b.datum);
+        zeilen.push('<div><span class="idLabel">📌 Beschluss:</span> ' +
+          (d ? '<span class="idInfo">(' + d + ')</span> ' : '') +
+          '<span class="idInfo">' + (b.info||'').replace(/</g,'&lt;') + '</span>' +
+          clipsFuer(b.datum) + '</div>');
       });
     }
     if (zeilen.length){
@@ -3333,7 +3390,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
   const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
   const copy = el('div', {id:'druckCopyright'}, linksBox);
-  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_261226  22:13';
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  12:40';
   const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
   logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
 
@@ -3425,7 +3482,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '261226  22:13'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '271226  12:40'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
@@ -3888,7 +3945,7 @@ async function qnNotenaenderungenVomServer(){
     if (uebernommen > 0){
       qnSpeichern();
       if (qnAktiv){ updateHeader(); fillStudents(); renderStudent(Number(studentSelect.value)); }
-      qnStatusSetzen('\uD83D\uDD01 ' + uebernommen + (uebernommen === 1 ? ' Note\u00e4nderung' : ' Note\u00e4nderungen') + ' aus dem Google Sheet \u00fcbernommen (jeweils die letzte).');
+      qnStatusSetzen('\uD83D\uDD01 ' + uebernommen + (uebernommen === 1 ? ' ber\u00fccksichtigte Note\u00e4nderung' : ' ber\u00fccksichtigte Note\u00e4nderungen'));
     }
   }catch(err){}
 }
