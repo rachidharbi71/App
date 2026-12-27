@@ -915,6 +915,9 @@ textarea, #dreiFelder .feld textarea { min-height: 112px; }
 .nk-tabelle th[scope="rowgroup"] { background: #f7f9fa; color: #172b35; font-size: 14px; font-weight: 700; }
 .nk-datum { white-space: nowrap; }
 .nk-kategorie { font-weight: 700; }
+/* Kategorie-Emojis in der Notenkonferenz: blasen sich auf (bis +15%) und entspannen wieder */
+@keyframes nkEmojiAufblasen{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.nk-emoji{display:inline-block;transform-origin:center;animation:nkEmojiAufblasen 2s ease-in-out infinite}
 .nk-wert { display: block; color: #111827; }
 .nk-info { display: block; margin-top: 3px; color: #5f6b76; font-style: italic; white-space: pre-wrap; }
 .nk-leer { padding: 18px 0; color: #6b7280; font-size: 14px; }
@@ -2115,7 +2118,12 @@ function notenkonferenzDarstellen(daten){
           name.textContent = s.schueler;
         }
         el('td', {class:'nk-datum'}, zeile).textContent = eintrag.eintrag.datum || '—';
-        el('td', {class:'nk-kategorie'}, zeile).textContent = eintrag.kategorie;
+        const katTd = el('td', {class:'nk-kategorie'}, zeile);
+        const katText = String(eintrag.kategorie || '');
+        const katLeer = katText.indexOf(' ');
+        katTd.innerHTML = katLeer > 0
+          ? '<span class="nk-emoji">' + katText.slice(0, katLeer) + '</span>' + katText.slice(katLeer)
+          : katText;
         const angaben = el('td', {}, zeile);
         const wert = String(eintrag.eintrag.wert || '');
         const info = String(eintrag.eintrag.info || '');
@@ -3392,7 +3400,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
   const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
   const copy = el('div', {id:'druckCopyright'}, linksBox);
-  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  16:36';
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  16:49';
   const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
   logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
 
@@ -3484,7 +3492,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '271226  16:36'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '271226  16:49'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
