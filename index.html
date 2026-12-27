@@ -1284,21 +1284,23 @@ input[type="date"] {
 #quartalsnotenBereich #qnAbbrechen{background:#fee2e2;border:2px solid #dc2626}
 #quartalsnotenBereich #qnDrucken{background:#e5e7eb;border:2px solid #6b7280}
 #qnDruckBereich{display:none}
-.qn-druck-schueler{break-inside:avoid;page-break-inside:avoid;height:5.5cm;overflow:hidden;margin-bottom:1.5cm;padding-top:0.35cm;border-top:1.5px dashed #9ca3af}
+.qn-druck-schueler{break-inside:avoid;page-break-inside:avoid;height:auto;overflow:visible;margin-bottom:0.5cm;padding-top:0.25cm;border-top:1.5px dashed #9ca3af}
 .qn-druck-schueler:first-child{border-top:none;padding-top:0}
 .qn-druck-schueler:nth-child(4n){page-break-after:always;margin-bottom:0}
-.qn-druck-name{text-align:center;font-weight:700;font-size:14pt;margin-bottom:0.25cm}
+.qn-druck-name{position:relative;text-align:right;font-weight:700;font-size:14pt;margin-bottom:0.15cm}
+.qn-druck-klasse{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:9pt;font-weight:700;color:#374151;white-space:nowrap}
 .qn-druck-def{margin-left:2ch;font-weight:700}
 .qn-druck-def-rot{color:#b91c1c}
 .qn-druck-grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #c9d6ea;background:#c9d6ea;gap:1px}
-.qn-druck-zelle{background:#fff;padding:2px 6px;min-height:1.1cm;min-width:0;overflow:hidden}
+.qn-druck-zelle{background:#fff;padding:1px 5px;min-height:1.05cm;min-width:0;overflow:hidden}
 .qn-druck-fach{font-weight:700;font-size:10pt}
-.qn-druck-note{display:block;text-align:center;font-size:15pt;font-weight:700;margin-top:1px}
+.qn-druck-note{display:block;text-align:center;font-size:14.5pt;font-weight:700;margin-top:0}
 #qnDruckBereich .qn-druck-note.g1{color:#b91c1c}
 #qnDruckBereich .qn-druck-note.g2{color:#15803d}
 #qnDruckBereich .qn-druck-note.g3{color:#b45309}
 #qnDruckBereich .qn-druck-note.g4{color:#c2410c}
 #qnDruckBereich .qn-druck-note.nt{color:#2563eb}
+#qnDruckBereich .qn-druck-note.deficit{color:#b91c1c;display:block;width:fit-content;margin:1px auto 0;border:1.2pt solid #b91c1c;border-radius:999px;padding:0 4px;line-height:1.15}
 @page{size:A4 portrait;margin:1.2cm}
 @media print{
   html.qn-druckmodus #appShell, html.qn-druckmodus #quartalsnotenBereich, html.qn-druckmodus #notenkonferenzBereich, html.qn-druckmodus #druckBereich, html.qn-druckmodus #meldung, html.qn-druckmodus #startHinweis, html.qn-druckmodus #logoFixed { display: none !important; }
@@ -3400,7 +3402,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
   const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
   const copy = el('div', {id:'druckCopyright'}, linksBox);
-  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  16:49';
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  17:26';
   const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
   logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
 
@@ -3492,7 +3494,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '271226  16:49'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '271226  17:26'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
@@ -3908,12 +3910,13 @@ document.getElementById('qnDrucken').addEventListener('click',()=>{
   const data=currentData();
   const box=document.getElementById('qnDruckBereich');
   box.innerHTML='';
+  const druckLabel='Quartalsnoten ('+CLASSES[currentClass].label+'_'+currentQuarter+')';
   data.students.forEach(stu=>{
     const dc=stu.grades.filter(g=>DEFICITS.has(g)).length;
     const defTxt=dc===0?'(Keine Defizite)':dc===1?'(1 Defizit)':'('+dc+' Defizite)';
     const bl=document.createElement('div');
     bl.className='qn-druck-schueler';
-    bl.innerHTML='<div class="qn-druck-name">'+escapeHTML(stu.name)+'<span class="qn-druck-def'+(dc>0?' qn-druck-def-rot':'')+'">'+defTxt+'</span></div>'
+    bl.innerHTML='<div class="qn-druck-name"><span class="qn-druck-klasse">'+druckLabel+'</span>'+escapeHTML(stu.name)+'<span class="qn-druck-def'+(dc>0?' qn-druck-def-rot':'')+'">'+defTxt+'</span></div>'
       +'<div class="qn-druck-grid">'+data.subjects.map((s,si)=>{
         const g=stu.grades[si]||'–';
         return '<div class="qn-druck-zelle"><span class="qn-druck-fach">'+escapeHTML(s)+'</span><span class="qn-druck-note '+gradeClass(g)+'">'+escapeHTML(g)+'</span></div>';
