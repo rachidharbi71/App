@@ -2077,7 +2077,8 @@ function nkEintraegeFuerSchueler(s){
   hinzufuegen('🧩 Förderbedarf', s.foerderbedarf, 0);
   hinzufuegen('✍️📖 LRS', s.lrs, 1);
   hinzufuegen('🕒 Nachteilsausgleich', s.nachteilsausgleich, 2);
-  (s.merkmale || []).forEach(m=>hinzufuegen('◉ Merkmal', m, 3));
+  (s.beschluesse || []).forEach(b=>hinzufuegen('📌 Beschluss', b, 3));
+  (s.merkmale || []).forEach(m=>hinzufuegen('◉ Merkmal', m, 4));
   return eintraege.sort((a,b)=>
     (nkDatumMillisekunden(b.eintrag.datum) - nkDatumMillisekunden(a.eintrag.datum)) ||
     (a.rang - b.rang)
@@ -2136,7 +2137,7 @@ function nkDatumMillisekunden(datum){
 /* Kompatibilitaet mit einer noch nicht neu bereitgestellten Code.gs:
    eine vorhandene Lesesuche statt vieler Einzelabfragen; kein Schreibzugriff. */
 function notenkonferenzAusBesonderheiten(treffer){
-  const typen = ['Förderbedarf', 'LRS', 'Nachteilsausgleich', 'Merkmal'];
+  const typen = ['Förderbedarf', 'LRS', 'Nachteilsausgleich', 'Merkmal', 'Beschluss'];
   const schuelerMap = new Map();
   const sortiert = (Array.isArray(treffer) ? treffer : []).slice().sort((a,b)=>
     (nkDatumMillisekunden(a.datum) - nkDatumMillisekunden(b.datum)) ||
@@ -2158,12 +2159,13 @@ function notenkonferenzAusBesonderheiten(treffer){
 
     namen.forEach(name=>{
       if (!schuelerMap.has(name)) schuelerMap.set(name, {
-        schueler:name, foerderbedarf:null, lrs:null, nachteilsausgleich:null, merkmale:[]
+        schueler:name, foerderbedarf:null, lrs:null, nachteilsausgleich:null, beschluesse:[], merkmale:[]
       });
       const s = schuelerMap.get(name);
       if (typ === 'Förderbedarf') s.foerderbedarf = wert;
       else if (typ === 'LRS') s.lrs = wert;
       else if (typ === 'Nachteilsausgleich') s.nachteilsausgleich = wert;
+      else if (typ === 'Beschluss') s.beschluesse.push(wert);
       else s.merkmale.push(wert);
     });
   });
@@ -3390,7 +3392,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
   const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
   const copy = el('div', {id:'druckCopyright'}, linksBox);
-  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  12:40';
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  16:36';
   const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
   logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
 
@@ -3482,7 +3484,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '271226  12:40'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '271226  16:36'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
