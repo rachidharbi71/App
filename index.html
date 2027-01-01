@@ -1404,6 +1404,55 @@ button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
 @media screen and (prefers-reduced-motion:reduce){button,input,select,textarea,.dd-btn{transition:none}}
 </style>
 
+<style id="startKartenStil">
+#themenBlock .themen-auswahl{display:none}
+#startKarten{display:grid;gap:10px;padding:4px 0 10px}
+.sk-gruss p{margin:0}
+#skGruss{font-size:20px;font-weight:700;color:#2f4763}
+#skDatum{font-size:13px;color:#5b6777;margin-top:2px}
+#startKarten .sk-karte{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:12px 14px;text-align:left;border:1px solid #d5dbe6;border-left:6px solid var(--sk);border-radius:12px;background:#fff;color:#1f2d3d;box-shadow:none;animation:none;transition:transform .15s,box-shadow .15s,background-color .15s}
+.sk-karte>span:first-child{font-size:22px}
+.sk-karte b{display:block;font-size:16px}
+.sk-karte small{display:block;font-size:12.5px;font-weight:500;color:#5b6777}
+#startKarten .sk-karte:hover:not(:disabled){background:var(--sk-bg);transform:translateY(-2px);box-shadow:0 6px 14px rgba(23,43,53,.12)}
+#startKarten .sk-karte:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.sk-ein{--sk:#16a34a;--sk-bg:#eefaf2}
+.sk-ab{--sk:#2563eb;--sk-bg:#eef4ff}
+#startKarten .sk-karte[aria-pressed="true"]{background:var(--sk-bg);border-color:var(--sk)}
+#skKonferenz{border-top:1px solid #d5dbe6;padding-top:8px;margin-top:6px}
+#skKonferenz p{margin:0 0 8px;font-size:12.5px;color:#5b6777}
+#startKarten #btnNotenkonferenz{--sk:#d7a04a;--sk-bg:#fff2d7;background-color:#fff8e9;color:#6b4415}
+.sk-punkte{display:flex;gap:8px}
+.sk-punkte i{width:9px;height:9px;border-radius:50%;background:#16a34a}
+.sk-punkte i:nth-child(2){background:#dc2626}.sk-punkte i:nth-child(3){background:#eab308}.sk-punkte i:nth-child(4){background:#2563eb}
+@media (prefers-reduced-motion:reduce){#startKarten .sk-karte{transition:none;transform:none!important}}
+#themenBlock .panel-header{display:none}
+#skKonferenz{border:0;padding:0;margin:0}
+#startKarten #btnNotenkonferenz{--sk:#8e1b1b;--sk-bg:#b71c1c;background-color:#d32f2f;border-color:#8e1b1b;color:#fff}
+#startKarten #btnNotenkonferenz small{color:#fff}
+@keyframes skBlink{50%{border-color:transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--sk) 28%,transparent)}}
+#startKarten .sk-karte[aria-pressed="true"]{animation:skBlink 1.8s ease-in-out infinite}
+main:has(#notenkonferenzBereich:not(.versteckt)) #startKarten [data-thema]{animation:none}
+main:has(#notenkonferenzBereich:not(.versteckt)) #startKarten #btnNotenkonferenz{animation:skBlink 1.8s ease-in-out infinite}
+label[for="suchenNachSel"]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (min-width:601px){
+  #zeileLehrer .feldgruppe{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:8px}
+  #zeileLehrer .feldgruppe>.feld{min-width:0}
+  #zeileLehrer #kuerzelInp{width:6.4ch;min-width:6.4ch;padding-left:8px;padding-right:6px}
+  #zeileLehrer #fachInp{width:13.2ch;min-width:0}
+  #zeileLehrer #datumInp{width:15ch;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){#startKarten .sk-karte{animation:none!important}}
+#startKarten{position:relative}
+#skDatum{font-size:15px;color:#8e99a8}
+#startKarten #btnNotenkonferenz{--sk:#e57373;--sk-bg:#ffcaca;background-color:#ffdada;border-color:#ef9a9a;color:#8e1b1b}
+#startKarten #btnNotenkonferenz small{color:#8e1b1b}
+#themenHinweis,#btnNotenkonferenzSchliessen,#quartalsnotenBereich #btnQnZurueck{display:none!important}
+#skX{position:absolute;right:8px;width:30px;height:30px;min-height:0;padding:0;border:0;border-radius:50%;background:#fff;color:#d00000;font-size:22px;font-weight:700;line-height:30px;cursor:pointer;z-index:2;animation:skXBlink 1.2s ease-in-out infinite}
+#skX[hidden]{display:none}
+@keyframes skXBlink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){#skX{animation:none}}
+</style>
 </head>
 <body>
 
@@ -1429,6 +1478,13 @@ button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
               <option value="abrufen">🔍  Daten abrufen</option>
             </select>
           </div>
+        </div>
+      </div>
+      <div id="startKarten">
+        <div class="sk-gruss"><p id="skGruss">Hallo! 👋</p><p id="skDatum"></p></div>
+        <button type="button" class="sk-karte sk-ein" data-thema="eingeben" aria-pressed="false"><span aria-hidden="true">✏️</span><span><b>Daten eingeben</b><small>Neuen Eintrag erfassen</small></span></button>
+        <button type="button" class="sk-karte sk-ab" data-thema="abrufen" aria-pressed="false"><span aria-hidden="true">🔍</span><span><b>Daten abrufen</b><small>Einträge suchen</small></span></button>
+        <div id="skKonferenz">          <button id="btnNotenkonferenz" type="button" class="sk-karte"><span aria-hidden="true">👥</span><span><b>Notenkonferenz</b><small>Konferenzmodus starten</small></span></button>
         </div>
       </div>
       <p id="themenHinweis" class="versteckt" role="status" aria-live="polite"></p>
@@ -1488,7 +1544,7 @@ button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
             <div class="feld">
               <label class="feldlabel" for="suchenNachSel">Suchen nach</label>
               <select id="suchenNachSel" class="blinkt">
-                <option value="">--- bitte w&auml;hlen ---</option>
+                <option value="">--Suchen nach 🔎--</option>
                 <option value="schueler">Sch&uuml;ler</option>
                 <option value="art">Art des Eintrags</option>
               </select>
@@ -1505,7 +1561,7 @@ button.hellgrau{background:#e4ebf5;color:var(--lb-ink)}
     <section id="bottomArea" class="results-panel" aria-label="Informationen und Suchergebnisse">
       <div id="startHinweis" class="start-hinweis">
         <section class="start-notenkonferenz">
-          <button id="btnNotenkonferenz" type="button">👥💬 Notenkonferenz</button>
+          
         </section>
       </div>
       <div id="notenkonferenzBereich" class="versteckt" aria-label="Notenkonferenz">
@@ -2264,7 +2320,7 @@ function baueLehrerZeile(){
 
   // Lehrerkuerzel
   const f1 = el('div', {class:'feld'}, gruppe);
-  el('label', {class:'feldlabel', for:'kuerzelInp'}, f1).textContent = 'Lehrerkürzel';
+  el('label', {class:'feldlabel', for:'kuerzelInp'}, f1).textContent = 'Kürzel';
   const inp = el('input', {type:'text', id:'kuerzelInp', class:'blinkt', maxlength:'4', autocomplete:'off', spellcheck:'false'}, f1);
   inp.addEventListener('input', ()=>{
     inp.value = inp.value.toUpperCase().replace(/[^A-Z]/g,'');
@@ -2295,7 +2351,7 @@ function baueSchulfach(gruppe){
       e.preventDefault();
       zustand.schulfach = v; // keine Grossschreibungspflicht
       setzeFeldStatus(inp, true);
-      baueArtDropdown();
+      baueDatumZeile();
     }
   });
   inp.focus();
@@ -2335,7 +2391,7 @@ function baueArtDropdown(){
         if (wert === 'Schülerbesonderheit') baueSonderauswahl();
         else { entferneSonderauswahl(); }
       }
-      baueDatumZeile();
+      if (!ddSchueler) baueSchuelerDropdown();
       pruefeVollstaendig();
     }
   });
@@ -2363,7 +2419,7 @@ function bauePasswortfeld(){
         zustand.art = 'Schülerbesonderheit'; zustand.artFarbe = 'blau';
         zeigeMeldung("Berechtigung für 'Schülerbesonderheit' freigeschaltet");
         baueSonderauswahl();
-        baueDatumZeile();
+        if (!ddSchueler) baueSchuelerDropdown();
       } else {
         setzeFeldStatus(pw, false);
         zeigeMeldung('Falsches Passwort.', {fehler:true, dauerhaft:true});
@@ -2402,7 +2458,7 @@ function dreiFelderWerte(){
 /* --- Datum / Klasse / Schueler --- */
 function baueDatumZeile(){
   const zeile = document.getElementById('zeileDatum');
-  if (!zustand.art) return;
+  if (!zustand.schulfach) return;
   if (document.getElementById('datumInp')) return; // vorhandene Eingaben nicht verwerfen
   zeile.innerHTML = '';
 
@@ -2414,7 +2470,8 @@ function baueDatumZeile(){
     if (!datum.value) return;
     zustand.datum = datum.value;
     zustand.klasse = berechneKlasse(datum.value);
-    baueSchuelerDropdown();
+    baueArtDropdown();
+    if (zustand.art) baueSchuelerDropdown();
     pruefeVollstaendig();
   });
 }
@@ -3402,7 +3459,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
   const kopfZeile = el('div', {id:'druckKopfZeile'}, druck);
   const linksBox = el('div', {id:'druckLinks'}, kopfZeile);
   const copy = el('div', {id:'druckCopyright'}, linksBox);
-  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_271226  17:26';
+  copy.innerHTML = '\u00A9 LogBuch Dipl.-Ing HARBI<br>Ver_' + VERSION_STAND;
   const logoBox = el('div', {id:'druckLogo', 'aria-hidden':'true'}, kopfZeile);
   logoBox.appendChild(document.querySelector('#druckLogoVorlage svg').cloneNode(true));
 
@@ -3494,7 +3551,7 @@ document.getElementById('btnBericht').addEventListener('click', ()=>{
 });
 
 /* ================= Fusszeile: Versions-Kennung (fest, wird beim Anpassen der Datei gesetzt) ================= */
-const VERSION_STAND = '271226  17:26'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
+const VERSION_STAND = '010127  18:02'; /* Format: TTMMJJ  HH:MM (zwei Leerzeichen); bei jeder HTML-Anpassung aktualisieren */
 function aktualisiereFusszeile(){
   document.getElementById('appCopyrightName').innerHTML =
     '<span class="logo-copy">©</span> <span class="logo-l">L</span>og<span class="logo-b">B</span>uch';
@@ -4004,6 +4061,69 @@ if ('serviceWorker' in navigator && appServiceWorkerErlaubt){
     });
   });
 }
+</script>
+<script>
+/* Nur Oberfläche der Startkarten: nutzt die vorhandene Themenauswahl */
+(function(){
+  const auswahl = document.getElementById('themenAuswahl');
+  const karten = document.querySelectorAll('#startKarten [data-thema]');
+  karten.forEach(k=>k.addEventListener('click', ()=>{
+    const opt = document.querySelector('.dd-opt[data-wert="' + k.dataset.thema + '"]');
+    if (opt) opt.click();
+  }));
+  const markieren = ()=>karten.forEach(k=>k.setAttribute('aria-pressed', String(k.dataset.thema === auswahl.value)));
+  const knopf = document.getElementById('themenDropdownButton');
+  if (knopf) new MutationObserver(markieren).observe(knopf, {childList:true, attributes:true, subtree:true});
+  markieren();
+  function gruss(){
+    const d = new Date(), h = d.getHours();
+    document.getElementById('skGruss').textContent = (h >= 5 && h < 11 ? 'Guten Morgen!' : h >= 11 && h < 17 ? 'Guten Tag!' : 'Guten Abend!') + ' 👋';
+    document.getElementById('skDatum').textContent = d.toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'long'});
+  }
+  gruss();
+  document.addEventListener('change', gruss);
+  window.addEventListener('focus', gruss);
+  setInterval(gruss, 60000);
+})();
+</script>
+<script>
+/* Nur Anordnung: Datumsfeld rechts neben Schulfach/Funktion setzen */
+(function(){
+  const quelle = document.getElementById('zeileDatum');
+  new MutationObserver(()=>{
+    const feld = quelle.querySelector('.datum-feld');
+    const ziel = document.querySelector('#zeileLehrer .feldgruppe');
+    if (feld && ziel) ziel.appendChild(feld);
+  }).observe(quelle, {childList:true});
+})();
+</script>
+<script>
+/* Rotes Kreuz auf der aktiven Karte: Abbrechen und zurück zum Hauptfenster */
+(function(){
+  const box = document.getElementById('startKarten');
+  const nk = document.getElementById('notenkonferenzBereich');
+  const qn = document.getElementById('quartalsnotenBereich');
+  const konf = document.getElementById('btnNotenkonferenz');
+  const x = document.createElement('button');
+  x.type = 'button'; x.id = 'skX'; x.textContent = '✕'; x.hidden = true;
+  x.title = 'Abbrechen'; x.setAttribute('aria-label', 'Abbrechen und zum Hauptfenster');
+  box.appendChild(x);
+  x.addEventListener('click', ()=>location.reload());
+  function setzen(){
+    const karte = (!nk.classList.contains('versteckt') || !qn.classList.contains('versteckt'))
+      ? konf : box.querySelector('[data-thema][aria-pressed="true"]');
+    x.hidden = !karte;
+    if (karte) x.style.top = (karte.offsetTop + 6) + 'px';
+  }
+  const beobachter = new MutationObserver(setzen);
+  [nk, qn].forEach(e=>beobachter.observe(e, {attributes:true, attributeFilter:['class']}));
+  box.querySelectorAll('.sk-karte').forEach(k=>{
+    beobachter.observe(k, {attributes:true, attributeFilter:['aria-pressed']});
+    k.addEventListener('click', ()=>{ if (!qn.classList.contains('versteckt')) beendeQuartalsnoten(); }, true);
+  });
+  window.addEventListener('resize', setzen);
+  setzen();
+})();
 </script>
 </body>
 </html>
